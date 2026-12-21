@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Hành trình an toàn 360° · Ngân hàng tình huống</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--pri:#4f46e5;--ok:#16a34a;--bad:#dc2626;--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+header.hero{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 45%,#ec4899 100%);color:#fff;padding:28px 20px 70px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero h1{margin:6px 0 4px;font-size:clamp(26px,7vw,38px);line-height:1.15;letter-spacing:-.5px}
+.hero p{margin:0;opacity:.92;max-width:560px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero .road{position:absolute;left:-10%;right:-10%;bottom:18px;height:26px;background:rgba(15,23,42,.35);transform:rotate(-3deg)}
+.hero .road:after{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 28px,transparent 28px 52px);animation:mv 2.4s linear infinite;opacity:.8}
+@keyframes mv{to{background-position:52px 0}}
+.hero .scoot{position:absolute;bottom:34px;font-size:30px;animation:drive 9s linear infinite;transform:scaleX(-1)}
+@keyframes drive{from{left:-12%}to{left:105%}}
+.stats{display:flex;gap:10px;margin:-46px 0 18px;position:relative}
+.stat{flex:1;background:var(--card);border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(15,23,42,.08);text-align:center}
+.stat b{display:block;font-size:22px;color:var(--pri)}.stat span{font-size:12px;color:var(--mut)}
+h2.sec{font-size:18px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{background:var(--card);border:0;border-radius:var(--r);padding:0;text-align:left;box-shadow:0 6px 18px rgba(15,23,42,.07);overflow:hidden;transition:transform .15s;position:relative;color:inherit}
+.tile:active{transform:scale(.97)}
+.tile .pic{aspect-ratio:5/3;overflow:hidden;background:#e2e8f0}.tile .pic svg{width:100%;height:100%;display:block}
+.tile .body{padding:10px 12px 12px}
+.tile .num{position:absolute;top:8px;left:8px;background:var(--c);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tile .t{font-weight:700;font-size:15px;line-height:1.25}
+.tile .s{font-size:12px;color:var(--mut);margin-top:4px}
+.tile .done{position:absolute;top:8px;right:8px;background:#fff;color:var(--ok);font-weight:800;font-size:12px;padding:3px 8px;border-radius:999px}
+.note{background:#eef2ff;border-radius:16px;padding:14px 16px;font-size:14px;color:#3730a3;margin-top:18px}
+.note.warn{background:#fff7ed;color:#9a3412}
+/* trang tình huống */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(244,246,251,.92);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.back{border:0;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.topbar .code{font-weight:800;color:var(--c)}
+.banner{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.banner svg{display:block;width:100%;height:auto}
+.banner .cap{padding:14px 16px 16px;border-top:6px solid var(--c)}
+.banner h1{margin:0;font-size:24px;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;background:#f1f5f9;border-radius:999px;padding:3px 10px;color:#334155}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 10px;padding-bottom:4px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;border:0;border-radius:999px;padding:9px 14px;background:#fff;font-weight:700;font-size:14px;color:#334155;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.tabs button.on{background:var(--c);color:#fff}
+.panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.panel h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+.panel p{margin:0 0 10px}
+ul.lst{list-style:none;margin:0;padding:0}
+ul.lst li{position:relative;padding:10px 12px 10px 44px;margin-bottom:8px;border-radius:14px;background:#f8fafc}
+ul.lst li:before{position:absolute;left:12px;top:9px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+ul.risk li{background:#fef2f2}ul.risk li:before{content:"!";background:var(--bad)}
+ul.act{counter-reset:a}ul.act li{background:#f0fdf4}ul.act li:before{counter-increment:a;content:counter(a);background:var(--ok)}
+.tip{margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--c),#0f172a);color:#fff;font-weight:600}
+.tip small{display:block;opacity:.8;font-weight:500;margin-bottom:2px}
+.meta{font-size:13px;color:#475569;margin-top:14px}
+.meta table{width:100%;border-collapse:collapse}.meta td{padding:6px 4px;border-top:1px solid #e2e8f0;vertical-align:top}.meta td:first-child{font-weight:700;width:38%;color:#334155}
+.next{display:flex;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:var(--c);color:#fff;flex:1;box-shadow:0 6px 16px rgba(15,23,42,.15)}
+.btn.ghost{background:#fff;color:var(--ink)}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--c);transition:width .25s}
+.q{border-radius:18px;background:#f8fafc;padding:14px;margin-bottom:12px;border:2px solid transparent}
+.q .qt{font-weight:700;margin-bottom:10px}.q .qt span{color:var(--c);margin-right:4px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;color:inherit}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;background:#f1f5f9;display:grid;place-items:center;font-weight:800;font-size:13px}
+.opt.sel{border-color:var(--c);background:#eef2ff}.opt.sel .k{background:var(--c);color:#fff}
+.graded .opt{pointer-events:none}
+.opt.right{border-color:var(--ok);background:#f0fdf4}.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}.opt.wrong .k{background:var(--bad);color:#fff}
+.q.ok{border-color:#86efac}.q.no{border-color:#fca5a5}
+.exp{display:none;font-size:14px;background:#fff;border-radius:12px;padding:10px 12px;border-left:4px solid var(--c);margin-top:4px}
+.graded .exp{display:block}
+.res{text-align:center;padding:20px 16px;border-radius:22px;background:linear-gradient(135deg,var(--c),#0f172a);color:#fff;margin-bottom:14px}
+.res .big{font-size:44px;font-weight:900;line-height:1}.res .stars{font-size:28px;letter-spacing:4px;margin:6px 0}
+.submitbar{position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90%}
+.toast.on{opacity:1}
+footer{font-size:12px;color:var(--mut);text-align:center;margin-top:26px}
+.fade{animation:fd .25s ease}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d91">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA=[];
+// Mỗi câu: [câu hỏi, ĐÁP ÁN ĐÚNG, sai 1, sai 2, sai 3, lời giải]. Trang sẽ tự xáo thứ tự lựa chọn.
+DATA.push({
+id:"T01", title:"Chọn xe đi học", icon:"🛵", color:"#7c3aed",
+vehicle:"Xe đạp, xe đạp điện (xe đạp máy), xe máy điện, xe gắn máy",
+legal:["Luật số 36/2024/QH15, Điều 34 (phân loại xe đạp máy, xe gắn máy) và Điều 59 khoản 1 (đủ 16 tuổi mới được điều khiển xe gắn máy)","Văn bản hợp nhất số 55/VBHN-VPQH năm 2026"],
+desc:["Minh học lớp 9, năm nay 15 tuổi. Nhà cách trường gần 5 km nên bố mẹ định mua xe cho Minh tự đi học. Ở cửa hàng, nhân viên giới thiệu một chiếc xe máy điện kiểu dáng đẹp: \"Xe điện thì không cần bằng lái, em nào đi cũng được, chạy được 50 km/h, sạc một lần đi cả tuần\".","Bên cạnh là một chiếc xe đạp điện có bàn đạp, chạy chậm hơn. Minh rất thích chiếc xe máy điện vì nhiều bạn trong lớp cũng đang đi loại xe này."],
+risks:["Xe máy điện có công suất động cơ đến 4 kW và vận tốc thiết kế đến 50 km/h được xếp vào nhóm xe gắn máy. Người chưa đủ 16 tuổi không được điều khiển loại xe này.","Câu \"xe điện ai đi cũng được\" là cách nói sai, dễ khiến gia đình mua nhầm loại xe không phù hợp với tuổi của con.","Xe nhanh và nặng hơn khả năng xử lý của người mới đi: quãng đường phanh dài, va chạm gây chấn thương nặng hơn.","Gia đình giao xe cho người không đủ điều kiện điều khiển cũng là hành vi vi phạm, không chỉ riêng người đi xe."],
+actions:["Không điều khiển xe máy điện hay xe gắn máy khi chưa đủ 16 tuổi, dù người bán nói gì.","Cùng bố mẹ kiểm tra phân loại xe: xem giấy tờ, thông số công suất và vận tốc thiết kế ghi trên xe hoặc trong hồ sơ của nhà sản xuất.","Chọn phương tiện phù hợp với tuổi: xe đạp, xe đạp điện (xe đạp máy) có động cơ ngắt khi đạt 25 km/h, hoặc xe buýt, xe đưa đón.","Khi đi xe đạp điện vẫn phải đội mũ bảo hiểm, đi đúng phần đường và giữ tốc độ an toàn."],
+tip:"Nhìn vào thông số kỹ thuật, không nhìn vào lời quảng cáo. Chưa đủ 16 tuổi thì không lái xe gắn máy, kể cả xe chạy bằng điện.",
+q:[
+["Minh 15 tuổi. Theo Luật Trật tự, an toàn giao thông đường bộ 2024, Minh có được điều khiển xe gắn máy không?","Không, phải đủ 16 tuổi mới được điều khiển xe gắn máy","Được, nếu xe chạy bằng điện","Được, nếu có bố mẹ đồng ý","Được, nếu chỉ đi trong ngõ gần nhà","Điều 59 khoản 1 Luật 36/2024/QH15: người đủ 16 tuổi trở lên mới được điều khiển xe gắn máy. Xe chạy xăng hay điện đều như nhau."],
+["Một chiếc xe máy điện có công suất 3 kW, vận tốc thiết kế 45 km/h thuộc nhóm phương tiện nào?","Xe gắn máy","Xe đạp máy (xe đạp điện)","Xe thô sơ","Đồ chơi, không phải phương tiện giao thông","Xe có động cơ điện công suất không quá 4 kW và vận tốc thiết kế không quá 50 km/h được xếp vào nhóm xe gắn máy."],
+["Điểm khác nhau quan trọng giữa xe đạp điện (xe đạp máy) và xe máy điện là gì?","Động cơ của xe đạp máy ngắt khi người lái ngừng đạp hoặc khi xe đạt 25 km/h","Xe đạp điện luôn có màu sáng hơn","Xe máy điện không cần sạc pin","Hai loại xe hoàn toàn giống nhau, chỉ khác tên gọi","Theo Điều 34, xe đạp máy (kể cả xe đạp điện) chỉ có động cơ trợ lực, ngắt khi dừng đạp hoặc khi đạt 25 km/h. Xe máy điện chạy hoàn toàn bằng động cơ và nhanh hơn."],
+["Nhân viên bán hàng nói \"xe điện không cần bằng, em nào đi cũng được\". Em nên hiểu câu này thế nào?","Đây là thông tin sai, cần kiểm tra phân loại xe và quy định về độ tuổi","Đây là thông tin đúng vì người bán hiểu xe nhất","Chỉ cần xe có pin là ai cũng đi được","Nếu người bán nói vậy thì công an sẽ không kiểm tra","Không cần giấy phép lái xe không có nghĩa là không giới hạn tuổi. Xe máy điện thuộc nhóm xe gắn máy nên người điều khiển phải đủ 16 tuổi."],
+["Cách đáng tin cậy nhất để biết một chiếc xe điện thuộc loại nào là gì?","Xem thông số công suất, vận tốc thiết kế trong giấy tờ của nhà sản xuất","Hỏi bạn bè trong lớp","Nhìn kiểu dáng xe có giống xe máy hay không","Xem giá bán đắt hay rẻ","Phân loại dựa vào thông số kỹ thuật (công suất, vận tốc thiết kế, có bàn đạp trợ lực hay không), không dựa vào kiểu dáng hay giá."],
+["Vì sao xe gắn máy được quy định độ tuổi tối thiểu?","Vì xe nhanh, nặng, cần khả năng phán đoán và xử lý tình huống tốt hơn","Vì để bán được nhiều xe đạp hơn","Vì người lớn muốn hạn chế học sinh đi chơi","Vì xe gắn máy dễ hỏng hơn xe đạp","Tốc độ cao và khối lượng lớn làm quãng đường phanh dài hơn, va chạm nặng hơn. Độ tuổi tối thiểu giúp người lái có đủ kỹ năng phán đoán."],
+["Bố mẹ đồng ý cho bạn 14 tuổi đi xe máy điện 50 km/h đến trường. Điều nào đúng?","Cả người điều khiển và người giao xe đều có thể bị xử lý vi phạm","Có bố mẹ đồng ý thì không vi phạm","Chỉ vi phạm khi đi trên quốc lộ","Chỉ vi phạm nếu xe chạy bằng xăng","Pháp luật xử phạt cả hành vi giao xe cho người không đủ điều kiện điều khiển, không chỉ người trực tiếp lái."],
+["Lựa chọn phương tiện nào phù hợp nhất cho học sinh 15 tuổi, nhà cách trường 5 km?","Xe đạp, xe đạp điện đúng loại, hoặc xe buýt, xe đưa đón","Xe máy điện 50 km/h","Xe gắn máy 50 cm³ mượn của anh trai","Xe mô tô 110 cm³ nếu đi chậm","Ở tuổi 15, các lựa chọn hợp pháp là xe đạp, xe đạp máy (xe đạp điện) hoặc phương tiện công cộng, xe đưa đón."],
+["Đi xe đạp điện có cần đội mũ bảo hiểm không?","Có, nên luôn đội mũ bảo hiểm đạt chuẩn và cài quai đúng","Không, vì xe đạp điện chạy chậm","Chỉ cần đội khi trời mưa","Chỉ cần đội khi đi đường dài","Xe đạp điện vẫn có thể ngã ở tốc độ 25 km/h, đủ gây chấn thương đầu. Mũ bảo hiểm đạt chuẩn là bảo vệ quan trọng nhất."],
+["Một bạn nói: \"Tớ có tháo bộ giới hạn tốc độ của xe đạp điện, giờ chạy được 40 km/h\". Nguy cơ là gì?","Xe không còn đúng loại xe đạp máy, phanh và khung không thiết kế cho tốc độ đó","Không có nguy cơ, xe chạy nhanh thì về nhà sớm","Chỉ tốn pin hơn một chút","Chỉ nguy hiểm khi đi ban đêm","Can thiệp làm xe vượt 25 km/h khiến xe không còn là xe đạp máy, đồng thời phanh, lốp và khung không đảm bảo ở tốc độ cao."],
+["Vì sao không nên chọn xe chỉ vì \"các bạn trong lớp đều đi\"?","Vì số đông không thay đổi quy định và mức an toàn của phương tiện","Vì đi giống bạn bè sẽ bị chê","Vì xe phổ biến thường đắt hơn","Vì nhà trường cấm đi xe giống nhau","Áp lực bạn bè là yếu tố dễ dẫn đến quyết định sai. Việc chọn xe cần dựa trên tuổi, quy định và an toàn."],
+["Học sinh đủ 16 tuổi được điều khiển loại xe nào sau đây?","Xe gắn máy (dưới 50 cm³ hoặc động cơ điện không quá 4 kW)","Xe mô tô 125 cm³","Xe ô tô con","Mọi loại xe hai bánh","Từ đủ 16 tuổi được điều khiển xe gắn máy. Xe mô tô cần giấy phép lái xe hạng A1 trở lên và phải đủ 18 tuổi."],
+["Khi đi mua xe cùng gia đình, câu hỏi nào em nên hỏi người bán?","Công suất động cơ và vận tốc thiết kế của xe là bao nhiêu, xe thuộc loại nào?","Xe này có mấy màu?","Xe có kèm móc treo đồ không?","Bạn nào trong trường đã mua xe này?","Hỏi thông số kỹ thuật giúp xác định đúng loại xe và độ tuổi được phép điều khiển."],
+["Nguy cơ nào lớn nhất khi học sinh chưa đủ tuổi lái xe máy điện trên đường đông?","Không đủ kỹ năng xử lý khi có tình huống bất ngờ ở tốc độ cao","Xe dễ bị bẩn","Hết pin giữa đường","Bị bạn bè trêu","Ở tốc độ cao, thời gian phản ứng ngắn. Người thiếu kinh nghiệm dễ phanh gấp, mất lái hoặc va chạm."],
+["Nếu được bạn lớp trên cho mượn xe máy điện để \"thử một vòng\", em nên làm gì?","Từ chối lịch sự, vì chưa đủ tuổi điều khiển loại xe này","Thử một vòng ngắn trong ngõ thì không sao","Thử nếu bạn ngồi sau hướng dẫn","Thử khi không có ai nhìn thấy","Một vòng ngắn vẫn là điều khiển xe trái quy định và vẫn có thể gây tai nạn."],
+["Phương án nào thể hiện \"chọn phương tiện phù hợp\" đúng nhất?","Phù hợp tuổi, đúng quy định, có thiết bị an toàn và phù hợp quãng đường","Đẹp nhất trong tầm giá","Nhanh nhất có thể","Giống xe của thần tượng","Phương tiện phù hợp phải thỏa đủ: hợp pháp với tuổi, an toàn, và phù hợp nhu cầu đi lại."],
+["Sau khi được giải thích, Minh vẫn muốn xe máy điện. Cách thuyết phục bản thân hợp lý nhất là:","Chờ đến đủ 16 tuổi, trong lúc đó đi xe đạp điện đúng loại và rèn kỹ năng","Mua trước, cất trong nhà, thỉnh thoảng đi","Đi xe máy điện nhưng tránh chốt công an","Đi xe máy điện nhưng chỉ chạy 30 km/h","Chạy chậm hay tránh kiểm tra không làm hành vi trở nên hợp pháp. Chờ đủ tuổi là lựa chọn đúng."],
+["\"Kiểm tra phân loại\" xe có ý nghĩa gì với người mua?","Giúp biết ai được điều khiển xe và cần những điều kiện gì","Giúp xe chạy nhanh hơn","Giúp được giảm giá","Không có ý nghĩa gì","Phân loại xe quyết định điều kiện về tuổi, giấy tờ và quy tắc khi tham gia giao thông."],
+["Câu nào sau đây là ĐÚNG?","Xe máy điện có thể thuộc nhóm xe gắn máy, nên có giới hạn độ tuổi","Mọi xe điện đều là xe đạp điện","Xe điện không phải là phương tiện giao thông","Học sinh cấp 2 được đi mọi loại xe điện","Không thể đánh đồng mọi xe điện. Cần căn cứ thông số để xác định đúng loại."],
+["Thông điệp chính của tình huống T01 là gì?","Chọn xe theo quy định và tuổi, không theo quảng cáo hay trào lưu","Xe điện luôn an toàn hơn xe xăng","Nên mua xe đắt để an toàn","Chỉ cần bố mẹ đồng ý là đủ","An toàn bắt đầu từ trước khi lên xe: chọn đúng phương tiện phù hợp với tuổi và quy định."]
+]});
+
+DATA.push({
+id:"T02", title:"Xe dừng sát cổng trường", icon:"🏫", color:"#ea580c",
+vehicle:"Xe đạp, xe đạp điện; người đi bộ",
+legal:["Luật số 36/2024/QH15 (quy tắc chung: chú ý quan sát, giảm tốc độ khi tầm nhìn bị hạn chế, nhường đường cho người đi bộ)","Bài học mẫu 45 phút trong hồ sơ sáng kiến: T02 – Điểm khuất cổng trường"],
+desc:["Giờ tan học, Lan đạp xe đạp điện về hướng cổng trường. Một chiếc xe ô tô tải lớn đang dừng sát lề, ngay trước cổng, che gần hết tầm nhìn về phía cổng và con ngõ bên cạnh.","Phía sau Lan có vài bạn bấm chuông giục đi nhanh. Giữa xe tải và dòng xe đang chạy chỉ còn một khe hẹp vừa đủ một chiếc xe đạp lách qua."],
+risks:["Xe lớn tạo ra \"điểm khuất\": người đi bộ, nhất là học sinh nhỏ, có thể bất ngờ bước ra từ đầu xe tải.","Xe máy hoặc xe đạp từ con ngõ có thể lao ra mà cả hai bên đều không nhìn thấy nhau.","Luồn qua khe hẹp khiến không còn chỗ tránh, chỉ cần một người bước ra là va chạm.","Áp lực từ bạn phía sau khiến người lái vội vàng, quên quan sát."],
+actions:["Giảm tốc từ sớm khi thấy xe lớn dừng phía trước, không đợi đến sát mới phanh.","Giữ khoảng cách ngang với xe đang dừng để có thêm thời gian nhìn thấy người bước ra.","Đặt tay lên phanh, sẵn sàng dừng hẳn; quan sát gầm xe và đầu xe để phát hiện chân người.","Không luồn qua khe hẹp. Nếu cần, dừng chờ dòng xe thưa rồi mới đi qua.","Bỏ qua áp lực bấm chuông phía sau: an toàn của mình và người đi bộ quan trọng hơn vài giây."],
+tip:"Không nhìn thấy người không có nghĩa là không có người. Xe lớn đứng che thì giảm tốc và sẵn sàng dừng.",
+q:[
+["Khi một xe ô tô tải lớn đứng ngay trước cổng trường, nguy cơ chính là gì?","Có thể có người hoặc xe khác bị che khuất phía sau xe tải","Xe tải có thể bị hỏng","Đường bị bẩn","Không có nguy cơ vì xe tải đang đứng yên","Xe đứng yên vẫn tạo điểm khuất. Người đi bộ có thể bước ra từ đầu xe mà người lái không kịp thấy."],
+["Hành động ĐẦU TIÊN Lan nên làm khi thấy xe tải đứng phía trước là gì?","Giảm tốc độ từ sớm và quan sát","Tăng tốc để qua nhanh","Bấm chuông liên tục rồi đi tiếp","Nhìn xuống điện thoại xem giờ","Giảm tốc từ sớm cho Lan thêm thời gian để nhìn thấy và phản ứng với người bất ngờ xuất hiện."],
+["Vì sao không nên luồn qua khe hẹp giữa xe tải và dòng xe đang chạy?","Vì không còn khoảng trống để tránh nếu có người bước ra","Vì khe hẹp làm trầy xe","Vì sẽ bị bạn bè chê","Vì luồn qua tốn nhiều sức hơn","Trong khe hẹp, người lái mất đường thoát. Một người bước ra đột ngột là gần như chắc chắn va chạm."],
+["Có thể nhìn vào đâu để sớm phát hiện người đi bộ sau xe lớn?","Khoảng trống dưới gầm xe và phía đầu xe để thấy chân người","Biển số xe tải","Bầu trời phía trên xe","Gương chiếu hậu của xe mình","Chân người đi bộ thường lộ ra dưới gầm xe trước khi họ bước ra. Đây là dấu hiệu cảnh báo sớm hữu ích."],
+["Nhóm người nào dễ bị che khuất nhất trước cổng trường?","Học sinh nhỏ tuổi, vì thấp và hay chạy vội","Người lớn đi xe máy","Tài xế xe tải","Bảo vệ trường","Học sinh nhỏ thấp hơn thân xe, dễ bị che hoàn toàn và thường chạy sang đường không quan sát."],
+["Các bạn phía sau bấm chuông giục. Lan nên làm gì?","Vẫn giữ tốc độ chậm và quan sát, không để bị giục","Tăng tốc để không làm phiền các bạn","Tạt sang trái đột ngột để nhường","Dừng lại cãi nhau với các bạn","Áp lực từ người phía sau không làm giảm nguy cơ phía trước. Hành động an toàn vẫn là giảm tốc và sẵn sàng dừng."],
+["\"Sẵn sàng dừng\" nghĩa là gì?","Tốc độ đủ chậm và tay đặt sẵn trên phanh để có thể dừng ngay","Biết vị trí nút phanh","Chỉ dừng khi có biển báo","Đi nhanh để kịp dừng ở chỗ khác","Sẵn sàng dừng gồm cả tốc độ chậm và tư thế tay chân để phanh ngay khi thấy nguy hiểm."],
+["Nếu thấy một bạn nhỏ bất ngờ chạy ra từ đầu xe tải, phản ứng đúng là gì?","Phanh đều cả hai phanh để dừng, giữ thẳng tay lái","Đánh lái gấp sang dòng xe đang chạy","Bấm chuông và đi tiếp","Nhắm mắt lại","Phanh dừng thẳng hướng là an toàn nhất. Đánh lái gấp ra dòng xe có thể gây tai nạn thứ hai."],
+["Giữ khoảng cách ngang với xe đang dừng giúp gì?","Có thêm thời gian và không gian để thấy người bước ra và phản ứng","Giúp xe chạy nhanh hơn","Giúp tài xế xe tải nhìn thấy mình rõ hơn trong gương","Không có tác dụng gì","Cách xe đỗ xa hơn một chút, người bước ra sẽ hiện ra sớm hơn trong tầm nhìn của mình."],
+["Điều nào sau đây là suy nghĩ SAI?","Xe tải đứng yên thì phía sau chắc chắn trống","Phía sau xe lớn có thể có người","Điểm khuất là nơi người lái không nhìn thấy","Cần giảm tốc khi tầm nhìn bị che","Đây chính là sai lầm được hồ sơ sáng kiến nêu rõ: thấy xe lớn đứng trước cổng không có nghĩa phía sau xe trống."],
+["Trường hợp có con ngõ cạnh cổng trường bị xe tải che. Nguy cơ thêm là gì?","Xe từ ngõ lao ra mà hai bên đều không thấy nhau","Ngõ có thể bị ngập","Ngõ làm đường rộng hơn","Không có nguy cơ thêm","Điểm khuất che cả người đi bộ lẫn phương tiện từ ngõ, nên phải giảm tốc và quan sát cả hai phía."],
+["Theo cách chấm điểm trong hồ sơ, câu trả lời 10/10 cho T02 cần có những gì?","Nhận ra nguy cơ sau xe, chọn giảm tốc sẵn sàng dừng, giải thích được điểm khuất","Chỉ cần nói \"đi chậm\"","Chỉ cần nói \"bấm chuông\"","Chỉ cần nêu biển số xe tải","Rubric chấm 3 phần: nhận diện nguy cơ (3), hành động (4), giải thích (3)."],
+["Khi đi bộ ra cổng trường và phải đi qua đầu một xe tải đang đỗ, em nên làm gì?","Dừng ở mép xe, nhìn hai phía trước khi bước ra","Chạy nhanh qua đầu xe","Bước ra trong lúc nghe nhạc","Đi sát ngay đầu xe rồi nhảy ra","Người đi bộ cũng bị che khuất. Dừng ở mép xe để nhìn và để người lái nhìn thấy mình trước khi qua."],
+["Tốc độ ảnh hưởng thế nào khi đi qua vùng có điểm khuất?","Tốc độ càng cao, quãng đường phanh càng dài, càng khó dừng kịp","Tốc độ không ảnh hưởng","Đi nhanh giúp ra khỏi điểm khuất nên an toàn hơn","Chỉ ảnh hưởng khi trời mưa","Quãng đường dừng tăng theo tốc độ. Ở vùng điểm khuất cần tốc độ thấp để kịp dừng."],
+["Một bạn nói: \"Tớ bấm chuông thật to rồi cứ đi thẳng, ai nghe thì tự tránh\". Nhận xét nào đúng?","Sai, chuông không thay thế được giảm tốc và quan sát","Đúng, chuông là đủ","Đúng, nếu chuông đủ to","Chỉ sai khi trời mưa","Người đi bộ, nhất là trẻ nhỏ, có thể không nghe hoặc phản ứng sai. Trách nhiệm tránh va chạm thuộc về người lái."],
+["Nơi nào sau đây cũng có nguy cơ \"điểm khuất\" giống T02?","Chỗ xe buýt đang dừng đón khách","Đoạn đường thẳng, rộng, vắng xe","Sân bóng trong trường","Bãi gửi xe trong nhà","Xe buýt dừng đón khách che khuất hành khách bước xuống, đi vòng qua đầu xe."],
+["Khi đi qua xe tải đỗ trước cổng trường, nên giữ vị trí nào trên đường?","Cách xe đang đỗ một khoảng an toàn, vẫn ở phần đường của mình, không lấn sang dòng xe ngược chiều","Sát thân xe tải","Giữa tim đường hoặc lấn sang chiều ngược lại","Trên vỉa hè","Giữ khoảng cách vừa đủ với xe đỗ nhưng không lấn sang chiều ngược lại để tránh xung đột mới."],
+["Nếu khe đường quá hẹp, dòng xe đông, cách xử lý nào hợp lý?","Dừng chờ cho dòng xe thưa rồi đi qua với tốc độ chậm","Lên vỉa hè đi tạm","Lách qua khe hẹp thật nhanh","Đi ngược chiều cho nhanh","Chờ thêm vài giây giúp có đủ khoảng trống và tầm nhìn an toàn."],
+["Điều gì khiến tình huống T02 nguy hiểm hơn vào giờ tan học?","Nhiều học sinh cùng ra một lúc, nhiều người vội vàng","Trời tối hơn buổi sáng","Đường rộng hơn","Xe tải chạy nhanh hơn","Mật độ người đông và tâm lý vội vàng làm tăng khả năng có người bước ra bất ngờ."],
+["Cam kết hành vi phù hợp nhất sau bài học T02 là:","\"Thấy xe lớn đỗ che tầm nhìn, mình sẽ giảm tốc và sẵn sàng dừng\"","\"Mình sẽ đi nhanh qua cổng trường\"","\"Mình sẽ bấm chuông thật to\"","\"Mình sẽ đi sau xe tải\"","Một cam kết tốt cần cụ thể: tình huống nào và làm gì."]
+]});
+
+DATA.push({
+id:"T03", title:"Nút giao đèn xanh", icon:"🚦", color:"#16a34a",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy",
+legal:["Luật số 36/2024/QH15 (chấp hành tín hiệu đèn; khi qua nơi giao nhau phải giảm tốc độ, quan sát và nhường đường theo quy định)"],
+desc:["Hùng đi xe đạp điện đến một nút giao. Đèn bên phía Hùng vừa chuyển sang xanh. Hùng định giữ nguyên tốc độ đi thẳng.","Tuy nhiên, giữa giao lộ vẫn còn một chiếc xe máy chạy chậm chưa thoát ra, và ở vạch kẻ đường bên phải có một cụ già đang đi bộ chậm, chưa qua hết đường."],
+risks:["Xe của hướng khác có thể chưa kịp thoát khỏi giao lộ khi đèn đã chuyển, hoặc cố vượt khi đèn vàng chuyển đỏ.","Người đi bộ, nhất là người già, trẻ em, có thể vẫn còn trên vạch kẻ đường.","Tâm lý \"đèn xanh là đi\" khiến người lái quên quan sát, không giảm tốc.","Xe rẽ phải, rẽ trái cùng chiều có thể cắt ngang hướng đi thẳng."],
+actions:["Đèn xanh là \"được phép đi\", không phải \"chắc chắn an toàn\": vẫn nhìn trái, phải, phía trước trước khi vào giao lộ.","Giảm tốc khi đến gần nút giao để kịp xử lý.","Chờ xe còn trong giao lộ thoát hẳn, nhường người đi bộ đang ở trên vạch kẻ đường.","Chỉ đi khi đã thấy an toàn, giữ đúng làn và không tranh thủ vượt."],
+tip:"Đèn xanh cho phép đi, đôi mắt mới quyết định khi nào an toàn.",
+q:[
+["Đèn bên phía em vừa chuyển xanh, nhưng giữa giao lộ còn một xe máy chưa thoát ra. Em nên làm gì?","Chờ xe đó thoát hẳn rồi mới đi","Đi ngay vì đèn đã xanh","Bấm còi buộc xe đó tránh","Vượt lên phía trước xe đó","Đèn xanh không cho quyền đâm vào xe khác. Chờ giao lộ trống mới đi."],
+["Câu nào đúng nhất về đèn xanh?","Đèn xanh cho phép đi nhưng vẫn phải quan sát và chỉ đi khi an toàn","Đèn xanh nghĩa là chắc chắn không có nguy hiểm","Đèn xanh thì được đi với mọi tốc độ","Đèn xanh thì người đi bộ phải tránh mình","Tín hiệu đèn là quy định, nhưng người lái vẫn phải quan sát vì người khác có thể sai hoặc chậm."],
+["Có một cụ già vẫn đang đi trên vạch kẻ đường khi đèn của em xanh. Em nên:","Dừng lại, nhường cụ đi hết vạch kẻ","Đi vòng qua phía sau cụ cho nhanh","Bấm chuông giục cụ đi nhanh","Đi sát qua phía trước cụ","Người đi bộ đang ở trên vạch kẻ đường cần được nhường. Người già đi chậm, dễ hoảng khi bị giục."],
+["Vì sao cần giảm tốc khi đến gần nút giao dù đèn đang xanh?","Để kịp dừng nếu có xe vượt đèn, người đi bộ hoặc đèn chuyển màu","Để tiết kiệm pin","Để được người khác khen","Không cần giảm tốc khi đèn xanh","Nút giao là nơi nhiều hướng xe giao cắt. Tốc độ thấp giúp xử lý được tình huống bất ngờ."],
+["Nguy cơ nào thường gặp ngay lúc đèn vừa chuyển xanh?","Xe hướng khác cố vượt khi đèn của họ đã chuyển đỏ","Đèn bị hỏng","Đường bị ngập","Mặt trời chói","Ngay khi đèn chuyển, xe hướng ngang có thể cố vượt cuối pha. Quan sát trái phải trước khi vào giao lộ."],
+["Thứ tự quan sát hợp lý trước khi đi vào giao lộ là gì?","Nhìn trái, nhìn phải, nhìn phía trước rồi mới đi","Chỉ nhìn đèn tín hiệu","Chỉ nhìn phía trước","Nhìn điện thoại xem bản đồ","Quan sát đủ các hướng giúp phát hiện xe vượt đèn, xe rẽ và người đi bộ."],
+["Đèn vàng bật khi em còn cách vạch dừng một đoạn khá xa. Em nên:","Giảm tốc và dừng trước vạch","Tăng tốc để vượt qua","Giữ nguyên tốc độ","Bấm còi rồi đi tiếp","Đèn vàng báo hiệu sắp chuyển đỏ. Nếu còn đủ khoảng cách để dừng an toàn thì phải dừng trước vạch."],
+["Một xe ô tô cùng chiều bên trái chuẩn bị rẽ phải cắt ngang hướng em đi thẳng. Em nên:","Giảm tốc, quan sát tín hiệu xe và giữ khoảng cách, không chen lên","Tăng tốc vượt lên trước xe","Đi sát vào thân xe","Bỏ qua vì mình đi thẳng","Xe lớn rẽ có thể không thấy em. Giữ khoảng cách và không chen vào phía xe đang rẽ."],
+["Ý nghĩa của câu \"không mặc định đèn xanh là không có nguy cơ\"?","Phải luôn tự quan sát vì người khác có thể không tuân thủ hoặc chậm","Đèn xanh thường bị hỏng","Không cần tuân thủ đèn tín hiệu","Đèn xanh chỉ dành cho ô tô","Tuân thủ tín hiệu là bắt buộc, nhưng an toàn còn phụ thuộc vào việc quan sát hành vi của người khác."],
+["Khi có cảnh sát giao thông điều khiển tại nút giao có đèn, em phải chấp hành theo:","Hiệu lệnh của người điều khiển giao thông","Đèn tín hiệu","Biển báo","Theo ý mình","Hiệu lệnh của người điều khiển giao thông có thứ tự ưu tiên cao hơn đèn tín hiệu và biển báo."],
+["Tại sao người già và trẻ em cần được đặc biệt chú ý ở nút giao?","Họ đi chậm, phản ứng chậm hoặc khó dự đoán","Họ hay đi xe nhanh","Họ luôn đi đúng luật nên không cần chú ý","Không cần chú ý đặc biệt","Người già đi chậm, trẻ nhỏ có thể chạy bất ngờ. Người lái phải chủ động nhường và giảm tốc."],
+["Đèn đỏ đếm ngược còn 3 giây, các bạn xung quanh đã bắt đầu đi. Em nên:","Chờ đèn chuyển xanh và quan sát rồi mới đi","Đi theo các bạn","Đi trước để không bị kẹt","Đi lên vạch kẻ đường để chờ","Đi khi chưa có đèn xanh là vi phạm và dễ va chạm với xe hướng ngang đang cố qua cuối pha."],
+["Vị trí dừng chờ đèn đỏ đúng là:","Trước vạch dừng, không đè lên vạch kẻ đường cho người đi bộ","Trên vạch kẻ đường cho người đi bộ","Giữa giao lộ","Trên vỉa hè","Dừng trước vạch giúp giữ chỗ an toàn cho người đi bộ qua đường."],
+["Tình huống nào dưới đây vẫn là nguy hiểm dù em đi đúng đèn xanh?","Xe cứu thương đang bật còi ưu tiên đi qua giao lộ","Đường vắng, không có xe","Không có người đi bộ","Đèn hoạt động bình thường","Xe ưu tiên làm nhiệm vụ được quyền đi trước. Em phải nhường đường kể cả khi đèn của mình xanh."],
+["Thói quen nào giúp giảm nguy cơ tại nút giao?","Đến gần giao lộ thì đặt tay lên phanh, giảm tốc và quan sát","Đeo tai nghe để tập trung","Đi sát xe phía trước","Luôn tranh thủ đi đầu","Tay sẵn trên phanh và tốc độ thấp giúp rút ngắn thời gian phản ứng."],
+["Xe máy chạy chậm trong giao lộ có thể là do:","Người lái đang chờ rẽ trái hoặc bị kẹt, nên có thể dừng đột ngột","Xe đó đang đua","Người lái muốn nhường em","Không có lý do","Xe đang rẽ hoặc bị kẹt có thể dừng hoặc đổi hướng bất ngờ. Đừng áp sát."],
+["Khi đi thẳng qua nút giao, em nên giữ làn như thế nào?","Giữ đúng làn, không lạng lách, không lấn sang làn rẽ","Chạy lấn sang làn bên phải cho nhanh","Đi giữa hai làn","Đi vào làn dành cho ô tô","Giữ đúng làn giúp người khác dự đoán được hướng đi của mình."],
+["Ánh nắng chói làm khó nhìn đèn tín hiệu. Cách xử lý an toàn là:","Giảm tốc, quan sát kỹ các xe và người xung quanh trước khi đi","Đi theo xe phía trước mà không nhìn đèn","Tăng tốc cho qua nhanh","Nhắm mắt qua giao lộ","Khi tầm nhìn kém, cần giảm tốc và tăng quan sát để bù lại."],
+["Câu nào thể hiện hiểu đúng về \"quyền ưu tiên\"?","Có quyền đi trước không có nghĩa được phép gây va chạm","Ai có quyền đi trước thì không cần quan sát","Đèn xanh thì xe khác phải tránh mình","Xe nhỏ luôn được ưu tiên","Quy định giúp phân chia lượt đi, nhưng mọi người lái đều có trách nhiệm tránh va chạm."],
+["Thông điệp chính của T03 là gì?","Quan sát, giảm tốc và chỉ đi khi an toàn, kể cả khi đèn xanh","Đèn xanh thì cứ đi","Đi nhanh để thoát khỏi giao lộ","Chỉ cần nhìn đèn","Đèn xanh là điều kiện cần, quan sát an toàn mới là điều kiện đủ."]
+]});
+DATA.push({
+id:"T04", title:"Đường ướt sau mưa", icon:"🌧️", color:"#0284c7",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy",
+legal:["Luật số 36/2024/QH15 (giảm tốc độ, giữ khoảng cách an toàn phù hợp điều kiện mặt đường và thời tiết)"],
+desc:["Cơn mưa vừa tạnh, Mai đi xe đạp điện từ trường về nhà. Mặt đường còn ướt, có vài vũng nước, vạch sơn kẻ đường và nắp cống bóng loáng. Phía trước có một xe máy đi khá gần.","Đến đoạn dốc nhẹ gần chợ, đường còn dính ít bùn đất và vệt dầu loang từ xe tải. Mai đang vội vì sắp muộn giờ học thêm."],
+risks:["Đường ướt làm lốp bám kém, quãng đường dừng dài hơn nhiều so với đường khô.","Vạch sơn, nắp cống, lá cây, bùn đất và vệt dầu đặc biệt trơn.","Phanh gấp hoặc đánh lái đột ngột dễ làm trượt bánh, ngã xe.","Vũng nước có thể che ổ gà, đá sắc; nước bắn làm mờ tầm nhìn.","Đi quá gần xe phía trước không đủ khoảng cách để dừng."],
+actions:["Giảm tốc độ ngay khi đường ướt, đi chậm hơn bình thường.","Tăng khoảng cách với xe phía trước, ít nhất gấp đôi so với khi đường khô.","Phanh nhẹ, đều, sớm; dùng cả hai phanh; tránh bóp phanh gấp.","Đánh lái nhẹ nhàng, ôm cua chậm; tránh đi qua vạch sơn, nắp cống, vệt dầu khi có thể.","Không lao vào vũng nước không rõ độ sâu; nếu vội, gọi báo trễ thay vì đi nhanh."],
+tip:"Đường ướt thì chậm lại, xa ra và nhẹ tay: giảm tốc, tăng khoảng cách, phanh và lái nhẹ nhàng.",
+q:[
+["Vì sao quãng đường dừng tăng lên khi đường ướt?","Vì lốp bám đường kém hơn, xe trượt thêm khi phanh","Vì phanh bị ướt nên không hoạt động","Vì xe nặng hơn khi trời mưa","Quãng đường dừng không thay đổi","Lớp nước giữa lốp và mặt đường làm giảm độ bám, khiến xe cần quãng đường dài hơn để dừng."],
+["Khi đường ướt, khoảng cách với xe phía trước nên như thế nào?","Tăng lên, ít nhất gấp đôi so với đường khô","Giữ như bình thường","Đi sát để được xe trước che nước","Giảm đi để không bị chen","Đường ướt cần quãng dừng dài hơn, nên khoảng cách cũng phải lớn hơn."],
+["Bề mặt nào dưới đây trơn nhất sau mưa?","Vạch sơn kẻ đường, nắp cống và vệt dầu","Mặt đường nhựa sần","Đường bê tông khô dưới mái che","Mặt đường có cát khô","Vạch sơn, kim loại và dầu nhớt khi ướt có độ bám rất thấp, dễ làm trượt bánh."],
+["Cách phanh an toàn trên đường ướt là:","Phanh sớm, nhẹ và đều, dùng cả hai phanh","Bóp mạnh phanh trước","Chỉ dùng phanh sau và bóp hết cỡ","Không phanh, thả trôi","Phanh đột ngột dễ khóa bánh và trượt. Phanh nhẹ, đều, sớm giúp giữ thăng bằng."],
+["Mai đang vội vì sắp muộn học thêm. Lựa chọn tốt nhất là:","Đi chậm an toàn, gọi báo trễ nếu cần","Tăng tốc qua đoạn dốc","Đi tắt qua vỉa hè","Vượt các xe phía trước","Đến muộn vài phút ít hậu quả hơn nhiều so với ngã xe trên đường trơn."],
+["Phía trước có một vũng nước lớn không rõ độ sâu. Em nên:","Giảm tốc, đi vòng tránh nếu an toàn, hoặc đi chậm qua phần nông","Lao nhanh qua để không bị chết máy","Đánh lái gấp tránh vũng nước","Nhắm mắt đi thẳng","Vũng nước có thể che ổ gà. Giảm tốc và tránh nếu có khoảng trống an toàn, không đánh lái gấp."],
+["Khi vào đoạn cua trên đường ướt, em nên:","Giảm tốc trước khi vào cua, nghiêng xe ít và lái nhẹ nhàng","Giữ nguyên tốc độ và nghiêng xe nhiều","Phanh gấp giữa cua","Tăng tốc khi vào cua","Phanh hay nghiêng mạnh trong cua trên đường ướt rất dễ trượt. Giảm tốc trước khi cua."],
+["Vì sao vài phút đầu sau khi mưa mới bắt đầu thường rất trơn?","Nước hòa với bụi và dầu nhớt trên đường tạo lớp nhờn","Vì trời tối hơn","Vì đường nóng lên","Vì có nhiều người đi bộ","Cơn mưa đầu cuốn bụi và dầu nhớt lên bề mặt, tạo lớp trơn trước khi được rửa trôi."],
+["Đánh lái đột ngột trên đường ướt có thể gây ra:","Trượt bánh, mất lái và ngã xe","Xe chạy êm hơn","Phanh ăn hơn","Không ảnh hưởng gì","Lốp không đủ bám để chịu lực đổi hướng đột ngột, dễ mất lái."],
+["Trên đường ướt, trang phục nào giúp em an toàn hơn?","Áo mưa sáng màu, gọn, không che mắt và không vướng bánh xe","Áo mưa dài trùm kín cả mặt","Áo mưa tối màu, dài chạm đất","Che ô khi đi xe","Áo mưa gọn, sáng màu giúp người khác dễ thấy và không vướng bánh. Che ô khi đi xe là hành vi bị cấm."],
+["Đèn chiếu sáng có tác dụng gì khi trời mưa tối?","Giúp mình nhìn rõ hơn và giúp người khác thấy mình","Chỉ để trang trí","Làm tốn pin, không nên bật","Chỉ cần bật khi trời tối hẳn","Mưa làm giảm tầm nhìn của tất cả mọi người. Bật đèn là cách được người khác nhìn thấy."],
+["Sau khi đi qua vũng nước sâu, phanh có thể kém đi. Em nên:","Bóp nhẹ phanh vài lần ở tốc độ chậm để kiểm tra và làm khô phanh","Tăng tốc ngay","Không quan tâm","Bóp phanh thật mạnh liên tục","Phanh ướt hoạt động kém hơn. Kiểm tra bằng cách phanh nhẹ ở tốc độ thấp."],
+["Câu nào thể hiện hiểu đúng về tốc độ an toàn khi đường ướt?","Tốc độ an toàn thấp hơn tốc độ tối đa cho phép","Được chạy đến tốc độ tối đa cho phép","Đi nhanh để thoát khỏi mưa","Tốc độ không quan trọng","Tốc độ tối đa cho phép là giới hạn trên. Khi đường trơn, phải đi chậm hơn nhiều."],
+["Đoạn đường dốc có bùn đất sau mưa. Cách xử lý đúng là:","Giảm tốc từ trước khi xuống dốc, đi đều, không phanh gấp","Thả dốc thật nhanh","Phanh gấp giữa dốc","Đi sát mép đường có bùn","Xuống dốc trơn cần giảm tốc trước, dùng phanh nhẹ đều để giữ tốc độ thấp."],
+["Lốp xe mòn ảnh hưởng thế nào khi đường ướt?","Lốp mòn thoát nước kém, bám đường kém, dễ trượt hơn","Lốp mòn bám đường tốt hơn","Không ảnh hưởng","Lốp mòn giúp xe nhẹ hơn","Gai lốp giúp thoát nước. Lốp mòn trơn làm tăng nguy cơ trượt trên đường ướt."],
+["Thấy xe phía trước đi qua vũng nước làm bắn nước lên. Em nên:","Giữ khoảng cách xa hơn để không bị nước bắn mờ tầm nhìn","Bám sát để vượt qua","Tăng tốc vượt ngay","Nhắm mắt chờ hết nước","Giữ khoảng cách giúp tầm nhìn không bị che và có đủ thời gian xử lý."],
+["Khi trời mưa to, sấm sét, cách tốt nhất là:","Tìm chỗ trú an toàn, chờ mưa ngớt rồi đi tiếp","Đi thật nhanh về nhà","Trú dưới gốc cây to","Đứng giữa ngã tư chờ","Mưa to giảm tầm nhìn và độ bám. Trú ở nơi an toàn (không phải gốc cây khi có sét) rồi đi tiếp."],
+["Đi qua nắp cống ướt khi đang cua, nguy cơ là:","Bánh xe trượt vì kim loại ướt rất trơn","Xe chạy nhanh hơn","Nắp cống bị hỏng","Không có nguy cơ","Đi qua nắp cống nên giữ xe thẳng, không phanh, không nghiêng."],
+["Nhóm hành động nào ĐÚNG cho tình huống T04?","Giảm tốc, tăng khoảng cách, tránh phanh và đổi hướng đột ngột","Tăng tốc, đi sát, phanh mạnh","Giữ tốc độ, che ô, nghe nhạc","Đi giữa đường, bấm còi liên tục","Đây là ba hành động cốt lõi được hồ sơ sáng kiến nêu cho tình huống đường ướt."],
+["Thông điệp chính của T04 là gì?","Đường trơn thì đi chậm hơn, xa hơn và nhẹ nhàng hơn","Mưa tạnh rồi thì như bình thường","Đi nhanh để về sớm","Chỉ cần áo mưa tốt là đủ","Điều kiện mặt đường thay đổi thì cách điều khiển xe cũng phải thay đổi."]
+]});
+
+DATA.push({
+id:"T05", title:"Đi cùng bạn", icon:"👫", color:"#db2777",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy",
+legal:["Luật số 36/2024/QH15, Điều 33 (cấm đi xe dàn hàng ngang, sử dụng thiết bị âm thanh, buông cả hai tay...)","Nghị định 168/2024/NĐ-CP (xử phạt hành vi dùng điện thoại khi điều khiển xe, đua xe trái phép)"],
+desc:["Tan học, nhóm bạn của Nam gồm ba người đi xe đạp điện cùng về. Một bạn đề nghị đi dàn hàng ba để nói chuyện cho vui. Một bạn khác vừa đi vừa xem tin nhắn trên điện thoại và đưa cho Nam xem một đoạn video.","Đến đoạn đường vắng, cả nhóm thách nhau \"ai về đích trước thì được bao trà sữa\"."],
+risks:["Dàn hàng ngang chiếm phần đường, cản xe khác, dễ bị xe phía sau va vào hoặc các xe va vào nhau.","Nhìn điện thoại dù chỉ 2 giây cũng khiến người lái \"mù\" một quãng đường dài.","Đua tốc độ khiến người lái mạo hiểm, không còn quan sát; đường vắng cũng có thể có người, xe bất ngờ xuất hiện.","Áp lực nhóm khiến mỗi người khó nói \"không\"."],
+actions:["Đi hàng một hoặc tối đa theo quy định của loại xe, mỗi người đi đúng phần đường.","Không dùng điện thoại khi đang lái. Nếu cần nghe hay xem, tấp vào nơi an toàn rồi dừng hẳn.","Từ chối đua xe một cách rõ ràng và gợi ý thay thế: \"Gặp nhau ở quán rồi nói chuyện\".","Nhắc nhở bạn bằng thái độ vui vẻ; đi chậm lại để không bị cuốn theo."],
+tip:"Bạn bè thật sự muốn nhau về nhà an toàn. Dám nói \"không\" cũng là một kỹ năng.",
+q:[
+["Đi xe dàn hàng ngang với bạn bè gây ra nguy cơ gì?","Chiếm phần đường, dễ va chạm với xe phía sau và với nhau","Không có nguy cơ nếu đi chậm","Chỉ làm xe khác bực mình","Giúp các xe khác dễ nhìn thấy hơn","Dàn hàng ngang thu hẹp khoảng trống, xe khác phải lách, các xe trong nhóm dễ va vào nhau. Luật cũng cấm hành vi này."],
+["Bạn đưa điện thoại sang để em xem video khi đang đi. Em nên:","Từ chối, hẹn xem khi đã dừng xe an toàn","Liếc nhanh vài giây","Cầm điện thoại bằng một tay và lái bằng tay kia","Đi chậm lại rồi xem","Chỉ 2 giây nhìn điện thoại ở 20 km/h, xe đã đi hơn 10 m mà không quan sát."],
+["Ở tốc độ 25 km/h, trong 2 giây nhìn điện thoại, xe đi được khoảng bao xa?","Khoảng 14 m","Khoảng 1 m","Khoảng 3 m","Xe đứng yên","25 km/h ≈ 7 m/giây. Trong 2 giây xe đi khoảng 14 m, đủ dài để không kịp nhìn thấy người qua đường."],
+["Cả nhóm thách đua về đích. Câu trả lời nào giúp em từ chối khéo?","\"Thôi, mình gặp nhau ở quán nhé, đi bình thường thôi\"","\"Được, nhưng chỉ đua một đoạn ngắn\"","Im lặng rồi đua theo","\"Đua thì đua, sợ gì\"","Từ chối rõ ràng kèm gợi ý thay thế giúp giữ quan hệ mà vẫn an toàn."],
+["Vì sao đường vắng vẫn không phải nơi để đua xe?","Người, xe có thể bất ngờ xuất hiện từ ngõ, nhà dân; đua xe còn bị pháp luật nghiêm cấm","Đường vắng thì không có nguy cơ","Đường vắng thì công an không thấy","Chỉ cấm đua trên đường lớn","Đường vắng làm người ta chủ quan, tăng tốc cao, trong khi vẫn có thể có người, vật cản bất ngờ."],
+["Đeo tai nghe nghe nhạc khi đi xe có ảnh hưởng gì?","Không nghe được còi, tiếng xe và cảnh báo xung quanh","Giúp tập trung hơn","Không ảnh hưởng","Giúp đi nhanh hơn","Âm thanh là kênh cảnh báo quan trọng. Luật cấm sử dụng thiết bị âm thanh khi lái (trừ máy trợ thính)."],
+["Một bạn trong nhóm vừa lái vừa nhắn tin. Cách nhắc nhở phù hợp là:","Nhắc bạn tấp vào lề an toàn rồi hẵng nhắn, nói vui vẻ, không trêu chọc","Đi sát vào để giật điện thoại","Mặc kệ, không phải việc của mình","Quay video bạn để đăng mạng","Nhắc nhở bằng thái độ tôn trọng dễ được tiếp nhận. Hành động giật điện thoại có thể gây ngã."],
+["Áp lực bạn bè (peer pressure) trong giao thông là gì?","Cảm giác phải làm theo nhóm dù biết hành vi đó không an toàn","Áp suất lốp xe","Khi bạn bè đi chậm","Lời khuyên của bố mẹ","Nhận ra áp lực nhóm là bước đầu để dám đưa ra quyết định an toàn của riêng mình."],
+["Đi xe cùng bạn, vị trí an toàn là:","Đi nối đuôi nhau hàng một, giữ khoảng cách","Đi song song để nói chuyện","Một bạn bám vai bạn kia","Đi lạng lách quanh nhau","Đi hàng một, giữ khoảng cách giúp mỗi người có không gian xử lý và không cản xe khác."],
+["Nếu muốn dùng bản đồ trên điện thoại để tìm đường, cách an toàn nhất là:","Xem trước khi đi hoặc dừng xe ở nơi an toàn để xem","Cầm điện thoại xem khi lái","Kẹp điện thoại vào mũ","Nhờ bạn đi bên cạnh đọc to","Mọi thao tác với điện thoại đều làm phân tán sự chú ý. Dừng hẳn rồi mới xem."],
+["Bạn ngồi sau xe đạp điện của em vẫy tay, đùa nghịch, quay người ra sau. Em nên:","Dừng lại nhắc bạn ngồi yên, nếu không thì không chở","Cứ đi tiếp","Lạng lách cho vui","Tăng tốc để bạn sợ ngồi yên","Người ngồi sau cử động mạnh làm xe mất thăng bằng. Người lái có quyền và trách nhiệm yêu cầu ngồi đúng."],
+["Hành vi nào sau đây là \"lạng lách\" và nguy hiểm?","Đánh võng, chuyển làn liên tục giữa các xe","Đi thẳng đúng làn","Giảm tốc khi qua nút giao","Báo hướng trước khi rẽ","Lạng lách khiến người khác không thể dự đoán hướng đi của mình."],
+["Kết quả của một cuộc đua xe tự phát giữa học sinh thường là gì?","Có nguy cơ tai nạn nghiêm trọng và vi phạm pháp luật","Được bạn bè nể phục mãi","Không có hậu quả gì","Giúp xe bền hơn","Đua xe ở tốc độ cao không có kiểm soát là một trong những nguyên nhân gây tai nạn nặng cho thanh thiếu niên."],
+["Cách nào giúp em không bị cuốn vào cuộc đua?","Đi chậm lại, để nhóm đi trước, hẹn điểm gặp","Đi nhanh hơn để thắng","Đua nhưng giữ tay lái chắc","Đổi xe với bạn","Tách khỏi nhóm đang đua là cách đơn giản nhất để giữ an toàn."],
+["Câu nào đúng về việc buông một tay để cầm điện thoại?","Giảm khả năng phanh và giữ lái, rất nguy hiểm","Không sao nếu đi chậm","An toàn nếu chỉ dùng tay trái","An toàn nếu đi đường vắng","Cả hai tay cần ở trên tay lái để giữ thăng bằng và phanh kịp."],
+["Một bạn bảo: \"Đi dàn hàng ba trên đường nhỏ thì chẳng ai bắt\". Cách phản hồi đúng là:","\"Không phải chuyện bị bắt, mà là dễ va chạm\"","\"Đúng rồi, đi thôi\"","\"Chỉ đi hàng hai thôi\"","\"Đi dàn hàng đến đầu ngõ thôi\"","Lý do của quy tắc là an toàn, không phải chỉ để tránh bị phạt."],
+["Khi đi theo nhóm, ai chịu trách nhiệm cho chiếc xe em đang lái?","Chính em, người điều khiển","Bạn đi đầu nhóm","Bạn rủ đi chơi","Không ai cả","Mỗi người lái chịu trách nhiệm cho phương tiện và hành vi của mình."],
+["Tình huống nào cho phép dùng điện thoại an toàn?","Đã tấp vào lề, dừng xe hẳn ở nơi không cản trở","Đang dừng đèn đỏ ở giữa giao lộ","Đang đi chậm trong ngõ","Đang lên dốc","Chỉ dùng điện thoại khi xe đã dừng hẳn ở vị trí an toàn."],
+["Thói quen tốt khi đi cùng bạn là:","Thống nhất trước tuyến đường và điểm hẹn, đi hàng một, không dùng điện thoại","Vừa đi vừa quay video","Đi sát nhau để nói chuyện","Đi theo người nhanh nhất","Lên kế hoạch trước giúp không phải nói chuyện, xem điện thoại khi đang lái."],
+["Thông điệp chính của T05 là gì?","Từ chối dàn hàng, điện thoại và đua xe; giữ phần đường và tập trung lái","Đi cùng bạn thì vui là được","Chỉ cần đi chậm","Đi theo số đông là an toàn","Tập trung và đúng phần đường là hai yếu tố cốt lõi; dám từ chối hành vi nguy hiểm của nhóm."]
+]});
+
+DATA.push({
+id:"T06", title:"Phương tiện chuyển hướng", icon:"🚚", color:"#b45309",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy; xe tải, xe buýt, xe container",
+legal:["Luật số 36/2024/QH15 (giữ khoảng cách an toàn; nhường đường cho xe chuyển hướng theo quy định; không vượt ở nơi giao nhau)"],
+desc:["Khoa đi xe đạp điện ở làn bên phải. Phía trước, một xe tải lớn bật xi nhan phải, chuẩn bị rẽ vào con đường nhỏ. Xe tải đi chậm lại và hơi lệch sang trái để lấy đà rẽ.","Thấy khoảng trống bên phải xe tải, Khoa định tăng tốc vượt lên để không phải chờ."],
+risks:["Xe lớn có nhiều \"điểm mù\": ngay sát hai bên thân xe, phía trước đầu xe và phía sau xe. Tài xế không nhìn thấy người đi xe đạp ở các vị trí này.","Khi rẽ, bánh sau xe lớn đi vào phía trong đường cong của bánh trước (gọi là chênh lệch bán kính quay vòng), có thể cuốn người bên cạnh vào gầm xe.","Xe tải lệch trái trước khi rẽ phải dễ khiến người phía sau hiểu nhầm là xe đi thẳng hoặc rẽ trái.","Chen vượt vào khe giữa xe lớn và lề đường là cực kỳ nguy hiểm."],
+actions:["Nhìn tín hiệu xi nhan và hướng bánh xe để dự đoán xe lớn sắp làm gì.","Giữ khoảng cách phía sau, chờ xe lớn rẽ xong rồi mới đi.","Không đi vào vùng điểm mù: sát hai bên thân xe, ngay trước đầu xe hoặc sát đuôi xe.","Không chen vượt bên phải xe đang rẽ phải. Nguyên tắc dễ nhớ: nếu em không thấy mặt tài xế trong gương, tài xế cũng không thấy em."],
+tip:"Xe lớn rẽ thì đừng chen. Không thấy gương mặt tài xế trong gương nghĩa là tài xế cũng không thấy em.",
+q:[
+["\"Điểm mù\" của xe tải là gì?","Những vùng xung quanh xe mà tài xế không nhìn thấy qua gương và cửa kính","Đèn xe bị hỏng","Vùng tối dưới gầm xe vào ban đêm","Chỗ để hàng phía sau","Xe lớn có điểm mù ở sát hai bên, trước đầu và sau đuôi xe. Người đi xe đạp ở đó có thể hoàn toàn không được thấy."],
+["Xe tải phía trước bật xi nhan phải. Khoa có nên vượt lên bên phải xe tải không?","Không, phải giữ khoảng cách và chờ xe rẽ xong","Có, nếu vượt thật nhanh","Có, nếu bấm chuông","Có, vì bên phải còn trống","Khi xe tải rẽ phải, khoảng trống bên phải sẽ bị thu hẹp lại và người đi xe đạp có thể bị cuốn vào bánh sau."],
+["Khi xe dài rẽ, bánh sau đi theo đường nào so với bánh trước?","Lệch vào phía trong đường cong hơn bánh trước","Đi đúng vệt bánh trước","Lệch ra phía ngoài","Bánh sau không di chuyển","Bánh sau \"cắt góc\" vào phía trong, nên người đứng sát phía trong đường rẽ có thể bị bánh sau cán vào."],
+["Xe tải lệch sang trái trước khi rẽ phải. Em nên hiểu là:","Xe có thể đang lấy đà để rẽ phải, cần xem kỹ xi nhan","Xe chắc chắn rẽ trái","Xe nhường đường cho em vượt bên phải","Tài xế đang buồn ngủ","Xe dài thường phải mở rộng góc trước khi rẽ. Xi nhan là thông tin quan trọng hơn vị trí xe."],
+["Mẹo nào giúp biết tài xế có thể nhìn thấy em hay không?","Nếu em không thấy mặt tài xế trong gương chiếu hậu của xe thì tài xế cũng không thấy em","Nếu em thấy biển số xe","Nếu xe đang bật đèn","Nếu em bấm chuông to","Gương là cách tài xế quan sát hai bên. Không thấy mặt tài xế trong gương là đang ở điểm mù."],
+["Vị trí nào an toàn hơn khi chờ sau xe tải đang chuẩn bị rẽ?","Phía sau xe, cách đủ xa và nằm trong tầm nhìn gương của tài xế","Sát bên hông phải xe","Ngay trước đầu xe","Sát đuôi xe","Đứng đủ xa phía sau giúp tài xế có thể thấy em và em có không gian an toàn."],
+["Đứng ngay sát trước đầu xe tải cao khi chờ đèn đỏ có nguy cơ gì?","Tài xế ngồi cao có thể không nhìn thấy em khi xe lăn bánh","Không nguy cơ vì đang đèn đỏ","Bị nóng từ động cơ","Bị khói xe","Phía trước đầu xe cao là điểm mù. Khi đèn xanh, xe có thể lăn bánh mà không biết có người."],
+["Đi song song lâu cạnh thân xe container trên đường có nguy cơ gì?","Ở trong điểm mù hai bên, xe có thể chuyển làn hoặc rẽ vào em","Không nguy cơ","Giúp tránh gió","Giúp đi nhanh hơn","Không nên đi song song lâu cạnh xe lớn. Giảm tốc để đi phía sau hoặc vượt nhanh, an toàn ở nơi được phép."],
+["Xe buýt bật xi nhan báo vào trạm dừng phía trước bên phải. Em nên:","Giảm tốc, để xe buýt vào trạm, quan sát hành khách lên xuống","Vượt lên bên phải xe buýt","Bấm còi giữ đường","Đi sát hông xe buýt","Xe buýt chuyển hướng vào trạm cắt ngang đường đi bên phải. Hành khách cũng có thể bước ra bất ngờ."],
+["Ngoài xi nhan, dấu hiệu nào cho thấy xe sắp chuyển hướng?","Xe giảm tốc, bánh trước xoay hướng, xe lệch làn","Xe bật nhạc to","Xe chở nhiều hàng","Xe có màu sáng","Hướng bánh xe và chuyển động của xe giúp dự đoán cả khi tài xế quên bật xi nhan."],
+["Vì sao xe lớn cần không gian rộng khi rẽ?","Vì thân xe dài, bán kính quay vòng lớn","Vì tài xế thích đi rộng","Vì xe lớn chạy nhanh","Vì luật bắt buộc xe lớn đi giữa đường","Xe càng dài thì càng cần nhiều không gian để quay đầu và rẽ."],
+["Khoa đã dừng sau xe tải. Khi nào được đi tiếp?","Khi xe tải đã rẽ hẳn và đường phía trước an toàn","Ngay khi xe tải bắt đầu rẽ","Khi xe tải còn một nửa thân trên đường","Khi bấm chuông xong","Chờ xe rẽ hoàn toàn để tránh bị đuôi xe hoặc bánh sau quét vào."],
+["Câu nào thể hiện tư duy phòng ngừa tốt khi đi gần xe lớn?","\"Mình giả định tài xế không thấy mình, nên mình chủ động tránh\"","\"Tài xế chắc chắn thấy mình\"","\"Xe lớn phải tránh xe nhỏ\"","\"Mình đi đúng luật nên không sao\"","Lái xe phòng ngừa là chủ động tránh tình huống nguy hiểm thay vì trông chờ người khác."],
+["Ban đêm, điều gì giúp tài xế xe lớn thấy em dễ hơn?","Bật đèn xe, mặc áo sáng màu hoặc có phản quang","Mặc áo tối màu","Tắt đèn cho đỡ chói","Đi sát đuôi xe","Đèn và vật phản quang giúp em hiện rõ trong gương và đèn pha của xe khác."],
+["Xe tải đang lùi vào ngõ, có tiếng bíp cảnh báo. Em nên:","Dừng lại, giữ khoảng cách xa, chờ xe lùi xong","Đi nhanh qua phía sau xe","Đứng sát đuôi xe xem","Bấm chuông rồi đi qua","Phía sau xe đang lùi là điểm mù lớn. Giữ xa và chờ xe hoàn thành."],
+["Chen vượt xe lớn ở nút giao nguy hiểm vì:","Xe lớn có thể chuyển hướng bất ngờ và che khuất các xe khác","Làm xe lớn đi chậm lại","Tốn pin","Không nguy hiểm","Vượt ở nút giao vừa vi phạm vừa dễ bị xe chuyển hướng hoặc xe hướng khác va vào."],
+["Nhóm vị trí nào đều là điểm mù của xe tải?","Sát hai bên thân, trước đầu xe, sau đuôi xe","Chỉ phía sau xe","Chỉ bên trái","Xe tải không có điểm mù","Xe càng cao và dài thì vùng điểm mù càng rộng ở cả bốn phía."],
+["Trường hợp xe tải đã rẽ một nửa và em đang ở cạnh bên phải. Em nên:","Phanh dừng, lùi xa khỏi bánh sau nếu có thể","Tăng tốc vượt lên phía trước","Đứng yên sát xe","Đẩy vào thân xe để giữ thăng bằng","Ưu tiên ra khỏi vùng bánh sau đang quét vào trong."],
+["Ai có trách nhiệm giữ an toàn khi xe lớn chuyển hướng?","Tất cả mọi người: tài xế quan sát, báo hướng; người xung quanh giữ khoảng cách, không chen","Chỉ tài xế xe lớn","Chỉ người đi xe đạp","Chỉ cảnh sát giao thông","An toàn là trách nhiệm chung. Người đi xe nhỏ chủ động tránh điểm mù để bảo vệ chính mình."],
+["Thông điệp chính của T06 là gì?","Giữ khoảng cách, tránh vùng điểm mù và không chen vượt xe đang chuyển hướng","Xe nhỏ được ưu tiên đi trước","Vượt nhanh để không phải chờ","Chỉ cần bấm chuông","Đây là ba hành động cốt lõi khi đi gần xe lớn chuyển hướng."]
+]});
+DATA.push({
+id:"T07", title:"Mũ bảo hiểm", icon:"⛑️", color:"#dc2626",
+vehicle:"Xe đạp điện (xe đạp máy), xe gắn máy, xe mô tô",
+legal:["Luật số 36/2024/QH15, Điều 33 (người điều khiển, người ngồi trên xe mô tô, xe gắn máy phải đội mũ bảo hiểm đạt quy chuẩn và cài quai đúng quy cách)","Quy chuẩn kỹ thuật quốc gia QCVN 2:2021/BKHCN về mũ bảo hiểm (dấu hợp quy CR) [cần nhóm tác giả xác nhận số hiệu]"],
+desc:["Sáng nay Trang dậy muộn. Khi chuẩn bị đi xe đạp điện đến trường, Trang thấy mũ bảo hiểm của mình hơi rộng, quai bị lỏng. Bên cạnh có một chiếc mũ \"thời trang\" mỏng, nhẹ, mua ở vỉa hè, không có tem hợp quy.","Trang nghĩ: \"Đường đến trường chỉ 2 km, đội tạm, không cần cài quai cũng được\"."],
+risks:["Chấn thương đầu là nguyên nhân hàng đầu gây tử vong và di chứng nặng trong tai nạn xe hai bánh.","Mũ kém chất lượng, mỏng, không có lớp xốp hấp thụ va đập gần như không bảo vệ được đầu.","Mũ rộng hoặc không cài quai sẽ văng ra trước khi đầu chạm đất.","Quãng đường ngắn vẫn có thể xảy ra va chạm; nhiều tai nạn xảy ra ngay gần nhà."],
+actions:["Chọn mũ có tem hợp quy (dấu CR), có lớp xốp dày bên trong và vỏ cứng.","Chọn mũ vừa đầu: đội vào lắc đầu không bị xoay, không quá chật gây đau.","Đội ngay ngắn, vành mũ trên lông mày khoảng 2 ngón tay, không đội lệch ra sau.","Cài quai chắc chắn: quai sát cằm, chỉ luồn vừa 1 đến 2 ngón tay.","Thay mũ sau khi đã bị va đập mạnh hoặc khi lớp xốp đã hỏng, kể cả khi nhìn bên ngoài còn lành."],
+tip:"Đúng chuẩn, vừa đầu, cài quai. Thiếu một trong ba, mũ bảo hiểm gần như vô dụng.",
+q:[
+["Theo Luật 2024, người ngồi trên xe gắn máy phải đội mũ bảo hiểm như thế nào?","Mũ đạt quy chuẩn kỹ thuật quốc gia và cài quai đúng quy cách","Mũ bất kỳ, không cần cài quai","Chỉ người lái phải đội","Chỉ đội khi đi đường lớn","Điều 33 Luật 36/2024/QH15 yêu cầu cả người lái và người được chở đội mũ đạt quy chuẩn, cài quai đúng."],
+["Dấu hiệu nào giúp nhận biết mũ bảo hiểm đạt quy chuẩn?","Có tem hợp quy (dấu CR) và thông tin nhà sản xuất","Màu sắc đẹp","Giá rẻ","Rất nhẹ và mỏng","Tem hợp quy cho biết mũ đã được kiểm định đạt quy chuẩn kỹ thuật quốc gia."],
+["Cài quai mũ đúng cách là:","Quai sát cằm, chỉ luồn vừa 1 đến 2 ngón tay","Để lỏng cho thoải mái","Không cài, chỉ vắt quai lên mũ","Cài thật chặt đến mức khó thở","Quai vừa khít giúp mũ không văng ra khi va chạm nhưng vẫn thoải mái."],
+["Vì sao mũ không cài quai gần như không có tác dụng?","Mũ có thể văng ra trước khi đầu chạm đất","Vì quai làm mũ nặng hơn","Vì mũ sẽ bị hỏng","Mũ không cài quai vẫn bảo vệ tốt","Khi ngã, lực quán tính làm mũ bung ra nếu không cài quai, đầu không còn được bảo vệ."],
+["Bộ phận nào của mũ giúp hấp thụ lực va đập?","Lớp xốp dày bên trong","Lớp sơn bên ngoài","Kính chắn gió","Tem dán","Lớp xốp (EPS) bị nén lại khi va chạm, hấp thụ năng lượng trước khi truyền tới đầu."],
+["Mũ thế nào là vừa đầu?","Đội vào lắc đầu không bị xoay, không chật gây đau","Rộng để dễ đội","Chật đến mức đau đầu","Rộng nhưng chèn thêm khăn","Mũ quá rộng sẽ xoay, lệch khi va chạm; quá chật gây khó chịu, dễ không muốn đội."],
+["Trang đội mũ lệch ra sau gáy, để hở trán. Nguy cơ là gì?","Phần trán, phần dễ va chạm nhất khi ngã về trước, không được bảo vệ","Không nguy cơ","Mũ đẹp hơn","Dễ nghe tiếng xe hơn","Vành mũ cần ở trên lông mày khoảng 2 ngón tay để bảo vệ trán."],
+["Mũ bảo hiểm đã bị rơi mạnh xuống đường, nhìn bên ngoài vẫn lành. Em nên:","Kiểm tra kỹ và thay mũ mới vì lớp xốp bên trong có thể đã hỏng","Dùng tiếp vì vẫn lành","Dán băng dính là được","Đưa cho em nhỏ dùng","Lớp xốp sau khi đã bị nén mạnh không còn khả năng hấp thụ va đập tốt như ban đầu."],
+["\"Đường ngắn thì không cần đội mũ\". Nhận xét nào đúng?","Sai, tai nạn có thể xảy ra trên mọi quãng đường, kể cả gần nhà","Đúng, đường ngắn không có tai nạn","Đúng nếu đi chậm","Đúng nếu là đường làng","Nhiều vụ tai nạn xảy ra ngay trong khu vực quen thuộc vì người lái chủ quan."],
+["Mũ \"thời trang\" mỏng, mua ở vỉa hè, không có tem hợp quy có tác dụng gì?","Gần như không bảo vệ được đầu khi va chạm","Bảo vệ tốt như mũ chuẩn","Bảo vệ tốt hơn vì nhẹ","Chỉ cần đẹp là đủ","Mũ không đạt chuẩn thiếu lớp xốp và vỏ đủ cứng, dễ vỡ hoặc không giảm lực va đập."],
+["Đi xe đạp điện có nên đội mũ bảo hiểm không?","Có, nên luôn đội mũ bảo hiểm đạt chuẩn","Không, xe đạp điện chạy chậm","Chỉ khi chở bạn","Chỉ khi trời tối","Ở 25 km/h, va chạm đầu vẫn có thể gây chấn thương nặng. Đội mũ là thói quen bảo vệ đơn giản nhất."],
+["Em chở bạn đi học bằng xe gắn máy (đã đủ 16 tuổi). Bạn không có mũ. Em nên:","Không chở cho đến khi bạn có mũ đạt chuẩn và cài quai","Chở đi vì đường ngắn","Cho bạn đội mũ của em, em không đội","Đi đường vắng để tránh bị phạt","Cả người lái và người ngồi sau đều phải đội mũ đạt chuẩn và cài quai."],
+["Thời điểm đúng để cài quai mũ là:","Trước khi xe bắt đầu chạy","Khi đã đi được nửa đường","Khi thấy cảnh sát giao thông","Khi đến trường","Mũ phải đội và cài quai đúng trước khi xuất phát."],
+["Vì sao trẻ em và học sinh nên chọn mũ đúng cỡ của mình, không dùng mũ của người lớn?","Mũ người lớn quá rộng, dễ xoay và văng ra","Mũ người lớn nặng hơn nên an toàn hơn","Không khác gì nhau","Mũ người lớn đẹp hơn","Mũ chỉ bảo vệ tốt khi vừa đầu người đội."],
+["Kính chắn của mũ (nếu có) giúp gì?","Che gió, bụi, côn trùng và mưa vào mắt, giúp nhìn rõ","Chỉ để trang trí","Làm tầm nhìn kém đi","Làm mũ nặng không cần thiết","Mắt được bảo vệ giúp người lái quan sát tốt, nhất là khi trời mưa, gió bụi."],
+["Cách bảo quản mũ bảo hiểm đúng là:","Để nơi khô ráo, tránh nắng gắt lâu ngày, không ném hoặc đánh rơi","Phơi nắng cả ngày cho khô","Dùng mũ để ngồi lên","Treo lên gương xe khi đi","Nhiệt độ cao và va đập làm lớp xốp, vỏ mũ xuống cấp nhanh."],
+["Một bạn đội mũ nhưng để quai lỏng lủng lẳng \"cho đẹp\". Cách nhắc phù hợp là:","Giải thích mũ chỉ có tác dụng khi cài quai và rủ bạn chỉnh lại","Trêu chọc bạn trước lớp","Mặc kệ","Giật mũ của bạn","Nhắc nhở tôn trọng và giải thích lý do giúp bạn thay đổi hành vi."],
+["Ba yếu tố của việc đội mũ đúng là:","Đạt chuẩn, vừa đầu, cài quai đúng","Đẹp, rẻ, nhẹ","Màu sáng, có hình dán, có lỗ thông gió","Mũ to, nặng, kín","Đây là ba yêu cầu được nêu trong tình huống T07 của hồ sơ sáng kiến."],
+["Đội mũ trùm thêm mũ áo khoác hoặc mũ len bên trong có ảnh hưởng gì?","Mũ bảo hiểm có thể không vừa, bị xê dịch khi va chạm","Giúp mũ chắc hơn","Không ảnh hưởng","Giúp nghe rõ hơn","Vật lót dày làm mũ không ôm đúng đầu. Nếu lạnh, chọn mũ có lớp lót phù hợp."],
+["Thông điệp chính của T07 là gì?","Chọn mũ đạt chuẩn, vừa đầu và cài quai đúng trước khi đi","Mũ nào cũng được","Chỉ đội khi có cảnh sát","Chỉ cần mũ đẹp","Đội mũ đúng cách là cách đơn giản và hiệu quả nhất để giảm chấn thương đầu."]
+]});
+
+DATA.push({
+id:"T08", title:"Xe có dấu hiệu hỏng", icon:"🔧", color:"#475569",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy",
+legal:["Luật số 36/2024/QH15 (phương tiện tham gia giao thông phải bảo đảm an toàn kỹ thuật: phanh, đèn, còi, lốp...)"],
+desc:["Đang trên đường đi học, Tuấn bóp phanh trước của xe đạp điện thì thấy phanh rất lỏng, xe trôi xa mới dừng. Lốp sau có vẻ non hơi và hơi lắc khi qua đoạn đường gồ ghề.","Còn khoảng 3 km nữa mới đến trường, Tuấn nghĩ: \"Đi chậm một chút chắc không sao, về rồi sửa\"."],
+risks:["Phanh yếu khiến quãng đường dừng dài, không kịp dừng khi có người hay xe xuất hiện đột ngột.","Lốp non hoặc hư có thể bị xì, nổ hoặc tuột, làm xe mất lái.","Hỏng một bộ phận có thể kéo theo hỏng các bộ phận khác khi xe tiếp tục chạy.","Tâm lý \"cố đi về rồi sửa\" khiến nguy cơ tích lũy trên suốt quãng đường."],
+actions:["Không tiếp tục điều khiển xe có phanh yếu hoặc lốp hư. Dừng lại ở nơi an toàn, không cản trở người khác.","Báo ngay cho bố mẹ, người lớn hoặc nhà trường để được hỗ trợ; dắt xe đến tiệm sửa gần nhất nếu an toàn.","Tập thói quen kiểm tra nhanh trước khi đi: phanh, lốp, đèn, còi, xích, ắc quy.","Không tự ý tháo sửa phần điện, ắc quy, động cơ khi không có kiến thức."],
+tip:"Xe có dấu hiệu hỏng thì dừng lại, đừng cố đi tiếp. Kiểm tra phanh, lốp, đèn trước mỗi chuyến đi.",
+q:[
+["Phanh xe đạp điện bỗng rất lỏng giữa đường. Tuấn nên làm gì?","Dừng ở nơi an toàn, không đi tiếp, báo người lớn hỗ trợ","Đi chậm đến trường rồi sửa","Dùng chân để phanh","Đi nhanh cho kịp giờ học","Phanh là bộ phận quan trọng nhất để tránh va chạm. Phanh yếu thì không tiếp tục điều khiển xe."],
+["Vì sao \"đi chậm rồi về sửa\" vẫn không an toàn khi phanh yếu?","Tình huống bất ngờ vẫn có thể xảy ra và không phanh kịp","Đi chậm thì luôn an toàn","Vì đi chậm tốn pin","Vì sẽ bị muộn học","Đi chậm giảm rủi ro một phần nhưng không thay thế được phanh tốt khi có người lao ra."],
+["Dùng chân chà xuống đường để phanh có nguy hiểm không?","Có, dễ chấn thương chân, mất thăng bằng và cũng là hành vi bị cấm với xe gắn máy","Không, rất an toàn","Chỉ nguy hiểm khi đi giày","Đây là cách phanh khuyên dùng","Chân không thể thay phanh. Luật cũng cấm dùng chân chống quệt xuống đường khi xe chạy."],
+["Dấu hiệu nào cho thấy lốp xe có vấn đề?","Lốp non hơi, bị phồng, nứt, mòn trơn hoặc xe lắc khi chạy","Lốp màu đen","Lốp có gai","Lốp vừa được bơm","Lốp hư dễ xì, nổ hoặc làm xe mất ổn định, nhất là khi vào cua hay phanh."],
+["Khi xe hỏng giữa đường, vị trí dừng xe hợp lý là:","Sát lề phải, nơi không che khuất và không cản trở xe khác","Giữa làn đường","Ngay đầu nút giao","Sau khúc cua khuất tầm nhìn","Dừng ở nơi dễ thấy và không cản trở giúp tránh bị xe khác đâm vào."],
+["Thói quen kiểm tra xe trước khi đi gồm những gì?","Phanh, lốp, đèn, còi, xích hoặc dây đai, mức pin","Chỉ cần lau xe sạch","Chỉ cần xem xe có mất không","Không cần kiểm tra","Kiểm tra nhanh 1 phút trước khi đi giúp phát hiện hỏng hóc sớm."],
+["Cách kiểm tra phanh đơn giản trước khi đi là:","Dắt xe, bóp từng phanh xem bánh có bị giữ chặt không","Đạp nhanh rồi bóp phanh gấp ngoài đường","Nhìn xem tay phanh có đẹp không","Hỏi bạn bè","Kiểm tra khi dắt xe an toàn và cho biết phanh có ăn hay không."],
+["Đèn xe bị hỏng, trời sắp tối. Em nên:","Báo người lớn sửa trước khi đi, hoặc chọn cách về khác an toàn","Đi bình thường","Đi sát xe khác để mượn ánh sáng","Dùng đèn điện thoại cầm tay","Không có đèn, người khác khó thấy em. Cầm điện thoại khi lái cũng rất nguy hiểm."],
+["Xe đạp điện có mùi khét, pin nóng bất thường. Em nên:","Dừng xe, tắt nguồn, tránh xa xe và báo người lớn","Tiếp tục đi cho pin nguội","Đổ nước vào pin","Mở pin ra xem","Pin quá nhiệt có nguy cơ cháy. Ngừng sử dụng và nhờ người có chuyên môn kiểm tra."],
+["Vì sao không nên tự ý tháo sửa phần điện, ắc quy của xe máy điện?","Có nguy cơ điện giật, chập cháy và làm hỏng xe","Vì sẽ bị mất bảo hành","Không có nguy cơ","Vì sửa xe là việc của người lớn tuổi","Phần điện và pin có năng lượng lớn, cần người có chuyên môn xử lý."],
+["Người cần được báo đầu tiên khi xe hỏng trên đường đi học là:","Bố mẹ hoặc người lớn trong gia đình, giáo viên","Bạn thân để đi cùng","Không cần báo ai","Người lạ trên đường","Người lớn có thể đến hỗ trợ, đưa đón hoặc liên hệ sửa xe an toàn."],
+["Xích xe đạp bị lỏng, hay tuột. Nguy cơ là gì?","Xe mất lực đột ngột, người lái mất thăng bằng hoặc ngã","Xe đạp nhẹ hơn","Không có nguy cơ","Xe chạy nhanh hơn","Xích tuột khi đang đạp mạnh, nhất là lúc qua đường, có thể gây ngã."],
+["Nếu tiệm sửa xe ở gần, cách đưa xe đến tiệm an toàn là:","Dắt xe đi trên lề hoặc sát mép đường","Cố lái xe đến tiệm","Kéo xe bằng xe khác","Nhờ bạn đẩy bằng chân khi đang chạy","Dắt bộ giúp tránh nguy cơ phanh hỏng khi đang chạy. Kéo, đẩy xe khác là hành vi bị cấm."],
+["Còi hoặc chuông xe bị hỏng ảnh hưởng thế nào?","Không thể cảnh báo người khác khi cần","Không ảnh hưởng","Giúp xe yên tĩnh hơn","Chỉ ảnh hưởng khi đi chơi","Còi, chuông là thiết bị cảnh báo; cần sửa để bảo đảm an toàn kỹ thuật."],
+["Khi đang đi, nghe tiếng kêu lạ từ bánh xe. Em nên:","Giảm tốc, dừng nơi an toàn kiểm tra hoặc nhờ người lớn kiểm tra","Tăng tốc để hết tiếng kêu","Mở nhạc to lên","Mặc kệ","Tiếng kêu lạ thường là dấu hiệu hỏng hóc sớm. Kiểm tra sớm giúp tránh sự cố lớn."],
+["Câu nào thể hiện thái độ đúng với phương tiện của mình?","\"Xe an toàn thì mình mới an toàn, mình sẽ kiểm tra thường xuyên\"","\"Xe còn chạy được là được\"","\"Hỏng thì mua xe mới\"","\"Sửa xe tốn tiền, cứ đi đã\"","Người lái chịu trách nhiệm bảo đảm phương tiện an toàn kỹ thuật trước khi tham gia giao thông."],
+["Lốp non hơi khi vào cua có thể gây ra:","Xe bị lắc, mất ổn định, khó điều khiển","Xe bám đường tốt hơn","Xe đi êm hơn","Không ảnh hưởng","Lốp non làm lốp bị biến dạng khi cua, dễ trượt hoặc tuột lốp."],
+["Em đi học bằng xe của bạn mượn, thấy phanh kém. Em nên:","Không đi, báo bạn và người lớn để sửa","Đi chậm vì không phải xe mình","Đi nhanh để trả xe sớm","Không nói gì","Phanh kém nguy hiểm như nhau dù là xe của ai."],
+["Chu kỳ bảo dưỡng định kỳ cho xe có ý nghĩa gì?","Giúp phát hiện và thay thế các bộ phận hao mòn trước khi hỏng","Chỉ để xe đẹp","Không cần thiết","Chỉ dành cho ô tô","Bảo dưỡng định kỳ giúp xe luôn trong tình trạng an toàn."],
+["Thông điệp chính của T08 là gì?","Xe có dấu hiệu hỏng thì dừng lại, báo người lớn, không cố đi tiếp","Cố đi về rồi sửa","Tự sửa tất cả","Hỏng nhẹ thì không sao","Không tiếp tục điều khiển xe hỏng; báo người lớn để được kiểm tra."]
+]});
+
+DATA.push({
+id:"T09", title:"Người đi bộ qua đường", icon:"🚶", color:"#0d9488",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy; người đi bộ",
+legal:["Luật số 36/2024/QH15 (nhường đường cho người đi bộ tại nơi có vạch kẻ đường dành cho người đi bộ; giảm tốc độ khi đến gần)"],
+desc:["Phương đang đi xe đạp điện trên đường hai làn. Phía trước có vạch kẻ đường cho người đi bộ. Ở làn bên trái, một xe ô tô đã dừng lại.","Phương không nhìn thấy lý do xe ô tô dừng và định vượt lên đi tiếp. Thực ra, phía trước đầu xe ô tô có hai em nhỏ đang dắt tay nhau qua đường."],
+risks:["Xe đang dừng trước vạch kẻ đường thường là để nhường người đi bộ, nhưng chính chiếc xe đó lại che khuất người đi bộ.","Vượt xe đang dừng trước vạch kẻ đường có thể đâm thẳng vào người đang bước ra từ đầu xe.","Trẻ em, người già đi chậm, khó đoán, thường không quan sát kỹ.","Người lái chủ quan vì \"làn của mình trống\"."],
+actions:["Giảm tốc khi đến gần vạch kẻ đường dành cho người đi bộ, kể cả khi chưa thấy người.","Khi xe bên cạnh dừng trước vạch kẻ đường, cũng dừng lại và quan sát, không vượt.","Nhường đường theo quy định: để người đi bộ qua hết rồi mới đi.","Không bấm còi giục, không đi vòng qua sau lưng người đi bộ."],
+tip:"Xe bên cạnh dừng trước vạch kẻ đường thì em cũng dừng. Đừng vượt khi bị che khuất.",
+q:[
+["Xe ô tô ở làn bên cạnh dừng trước vạch kẻ đường cho người đi bộ. Em nên:","Giảm tốc, dừng lại và quan sát, không vượt","Vượt lên vì làn của mình trống","Bấm còi rồi đi tiếp","Đi nhanh qua trước khi xe ô tô đi tiếp","Xe dừng thường là để nhường người đi bộ, nhưng chính nó che khuất người đó."],
+["Khi đến gần vạch kẻ đường cho người đi bộ, em cần:","Giảm tốc và quan sát kể cả khi chưa thấy người","Tăng tốc để qua nhanh","Giữ nguyên tốc độ","Chỉ giảm tốc khi có cảnh sát","Người đi bộ có thể bước ra bất ngờ. Giảm tốc từ sớm giúp kịp dừng."],
+["Ai có quyền đi trước tại vạch kẻ đường cho người đi bộ (nơi không có đèn tín hiệu)?","Người đi bộ đang qua đường","Xe đến trước","Xe lớn hơn","Xe đang đi nhanh hơn","Người lái phải nhường đường cho người đi bộ đang đi trên vạch kẻ đường."],
+["Vì sao trẻ em đi bộ qua đường dễ gặp nguy hiểm?","Trẻ thấp, dễ bị che khuất, hay chạy bất ngờ và chưa ước lượng tốt tốc độ xe","Trẻ đi rất chậm","Trẻ luôn quan sát kỹ","Trẻ không bao giờ qua đường","Người lái phải đặc biệt cẩn thận ở khu vực trường học, khu dân cư."],
+["Người già đang qua đường chậm, em đang vội. Cách đúng là:","Dừng chờ người già qua hết, không giục","Đi vòng qua phía sau","Bấm chuông liên tục","Lách qua phía trước","Người già phản ứng chậm, dễ hoảng hốt khi bị giục."],
+["Đi vòng qua sau lưng người đi bộ đang qua đường có nguy cơ gì?","Người đi bộ có thể dừng lại hoặc lùi bất ngờ","Không có nguy cơ","Giúp người đi bộ đi nhanh hơn","Tiết kiệm thời gian an toàn","Người đi bộ có thể đổi hướng; cách an toàn là dừng chờ họ qua hết."],
+["\"Vượt khi bị che khuất\" nghĩa là gì?","Vượt lên khi không nhìn thấy phía trước xe bị vượt","Vượt khi trời tối","Vượt xe nhỏ","Vượt bên trái","Vượt khi bị che khuất là một trong những nguyên nhân gây đâm vào người đi bộ."],
+["Khi em là người đi bộ qua đường, hành vi nào an toàn nhất?","Đi trên vạch kẻ đường, quan sát hai phía, giao tiếp bằng mắt với người lái","Chạy nhanh qua đường","Vừa đi vừa xem điện thoại","Qua đường ở khúc cua","Người đi bộ cũng có trách nhiệm quan sát, để người lái nhìn thấy mình."],
+["Khi người đi bộ đã qua được nửa đường bên kia, em có nên đi ngay không?","Chờ người đi bộ qua hết và quan sát lại rồi mới đi","Đi ngay vì họ đã qua làn của mình","Bấm chuông rồi đi","Tăng tốc đi ngay","Người đi bộ có thể quay lại hoặc có người khác phía sau. Đi khi đã chắc chắn an toàn."],
+["Ban đêm, người đi bộ mặc áo tối màu. Người lái nên làm gì?","Giảm tốc, tăng quan sát, bật đèn đúng cách","Đi nhanh như ban ngày","Tắt đèn cho đỡ chói","Bấm còi liên tục","Người đi bộ mặc tối rất khó thấy vào ban đêm; giảm tốc là cách bù lại tầm nhìn."],
+["Ở khu vực cổng trường giờ tan học, tốc độ phù hợp là:","Rất chậm, sẵn sàng dừng","Tốc độ bình thường","Nhanh để thoát khỏi chỗ đông","Không quan trọng","Khu vực trường học có nhiều học sinh đi bộ, có thể chạy ra bất ngờ."],
+["Xe buýt dừng đón khách, hành khách xuống đi vòng ra phía trước xe buýt để qua đường. Em nên:","Giảm tốc, quan sát và nhường hành khách","Vượt nhanh qua xe buýt","Bấm còi để hành khách đứng lại","Đi sát xe buýt","Hành khách bước ra từ đầu xe buýt là tình huống điểm khuất điển hình."],
+["Điều nào sau đây là SAI?","\"Người đi bộ phải tránh xe, không phải xe tránh người đi bộ\"","Người lái phải nhường người đi bộ trên vạch kẻ đường","Người đi bộ nên qua đường ở nơi có vạch kẻ","Giảm tốc khi gần vạch kẻ đường","Pháp luật yêu cầu người điều khiển xe nhường đường cho người đi bộ tại nơi có vạch kẻ đường."],
+["Có đèn tín hiệu dành cho người đi bộ đang xanh và đèn cho xe rẽ phải của em cũng xanh. Em nên:","Nhường người đi bộ đang qua đường rồi mới rẽ","Rẽ ngay vì đèn xanh","Bấm còi để người đi bộ dừng","Rẽ nhanh trước khi người đi bộ tới","Xe rẽ phải phải nhường người đi bộ đang qua đường theo tín hiệu."],
+["Một bạn đi bộ đang đứng chờ ở mép vạch kẻ đường. Người lái nên:","Giảm tốc, dừng để bạn qua nếu an toàn","Tăng tốc qua trước","Phớt lờ","Bấm còi đuổi","Dừng nhường giúp người đi bộ qua đường an toàn và tạo văn hóa giao thông tốt."],
+["Vì sao không nên bấm còi giục người đi bộ?","Có thể khiến họ hoảng, chạy hoặc dừng đột ngột","Vì còi tốn pin","Vì bị phạt tiền rất nặng","Không có lý do","Người đi bộ hoảng hốt dễ có hành động khó đoán, làm tăng nguy cơ va chạm."],
+["Hai làn đường, làn bên cạnh có xe ô tô đang chạy chậm dần gần vạch kẻ. Dự đoán hợp lý là:","Có thể có người đi bộ phía trước, cần giảm tốc theo","Xe ô tô đang hỏng","Tài xế đang ngủ","Không có gì đáng chú ý","Hành vi của xe khác là \"tín hiệu\" giúp dự đoán nguy hiểm mà mình chưa thấy."],
+["Nguyên tắc \"nhìn xa, đoán trước\" giúp gì ở tình huống T09?","Phát hiện sớm vạch kẻ đường, xe dừng, người đi bộ để giảm tốc kịp","Giúp đi nhanh hơn","Giúp không cần phanh","Không giúp gì","Quan sát từ xa cho người lái thêm thời gian để phản ứng an toàn."],
+["Sau khi nhường người đi bộ, việc tiếp theo nên làm là:","Quan sát lại xung quanh rồi mới tăng tốc nhẹ nhàng","Tăng tốc ngay để bù thời gian","Vượt xe ô tô đang dừng","Nhìn điện thoại","Có thể còn người khác đang chuẩn bị qua; kiểm tra lại trước khi đi."],
+["Thông điệp chính của T09 là gì?","Giảm tốc, nhường đường người đi bộ và không vượt khi bị che khuất","Xe có quyền đi trước","Người đi bộ phải tự tránh","Bấm còi để được đi","Đây là hành động cần hình thành được hồ sơ sáng kiến nêu cho T09."]
+]});
+
+DATA.push({
+id:"T10", title:"Chuyển hướng", icon:"↪️", color:"#4f46e5",
+vehicle:"Xe đạp, xe đạp điện, xe gắn máy",
+legal:["Luật số 36/2024/QH15 (chuyển hướng: quan sát, có tín hiệu báo hướng, giảm tốc độ, chỉ chuyển hướng khi bảo đảm an toàn; nhường đường cho người đi bộ, xe đi ngược chiều)"],
+desc:["Hà đi xe đạp điện trên đường chính, cần rẽ trái vào con ngõ dẫn về nhà. Hà đang đi ở sát lề bên phải, phía sau có nhiều xe máy, phía trước có xe đi ngược chiều.","Hà định đột ngột đánh lái cắt ngang đường để rẽ cho nhanh, không quay lại nhìn và không giơ tay báo hướng."],
+risks:["Chuyển hướng đột ngột, không báo hiệu khiến xe phía sau không kịp phản ứng, dễ đâm vào.","Cắt ngang đường từ sát lề phải sang trái phải đi qua nhiều luồng xe cùng lúc.","Xe đi ngược chiều có thể đang đến gần, khó ước lượng tốc độ.","Người đi bộ ở đầu ngõ có thể bị che khuất."],
+actions:["Quan sát phía sau và hai bên từ sớm (quay đầu hoặc nhìn gương).","Báo hướng rẽ bằng xi nhan hoặc tay từ trước khi rẽ một khoảng an toàn.","Giảm tốc, chuyển dần sang vị trí phù hợp để rẽ trái khi an toàn; nếu đường đông, có thể dừng sát lề phải và dắt xe qua đường khi an toàn.","Nhường xe đi ngược chiều và người đi bộ, chỉ rẽ khi đã bảo đảm an toàn.","Tắt xi nhan sau khi rẽ xong."],
+tip:"Nhìn, báo, giảm, rẽ: quan sát, báo hướng, giảm tốc, chỉ rẽ khi an toàn.",
+q:[
+["Thứ tự đúng khi chuẩn bị rẽ là:","Quan sát, báo hướng, giảm tốc, rẽ khi an toàn","Rẽ, báo hướng, quan sát","Giảm tốc, rẽ, quan sát","Báo hướng rồi rẽ ngay","Quan sát trước giúp biết có xe phía sau không; báo hướng cho người khác biết; giảm tốc để kiểm soát."],
+["Vì sao phải báo hướng rẽ từ trước một khoảng an toàn?","Để người phía sau và xung quanh kịp biết và phản ứng","Để xe đẹp hơn","Để không bị phạt","Không cần báo hướng","Báo hướng quá muộn hoặc không báo khiến người khác không kịp giảm tốc."],
+["Hà đang ở sát lề phải và muốn rẽ trái khi đường đông. Cách an toàn là:","Dừng sát lề phải, chờ đường thưa và dắt xe qua đường hoặc chuyển làn dần khi an toàn","Cắt ngang đường ngay","Rẽ trái từ sát lề phải mà không quan sát","Đi ngược chiều sang bên trái","Không bao giờ cắt ngang nhiều luồng xe cùng lúc. Chờ cơ hội an toàn hoặc dắt xe."],
+["Đi xe đạp không có xi nhan, có thể báo hướng bằng cách nào?","Giơ tay về hướng muốn rẽ một cách rõ ràng","Lắc đầu","Bấm chuông 3 lần","Không cần báo","Tín hiệu tay giúp người khác hiểu ý định của em. Giơ tay ngắn gọn rồi đặt lại tay lên tay lái khi rẽ."],
+["Trước khi chuyển hướng, cần quan sát những phía nào?","Phía sau, hai bên và phía trước","Chỉ phía trước","Chỉ phía sau","Không cần quan sát","Xe phía sau có thể đang vượt, xe phía trước có thể đi ngược chiều."],
+["Khi rẽ trái, em cần nhường đường cho:","Xe đi ngược chiều và người đi bộ đang qua đường","Không ai cả","Chỉ xe ô tô","Chỉ xe máy","Rẽ trái cắt qua hướng xe ngược chiều nên phải nhường họ."],
+["Bật xi nhan nhưng không quan sát phía sau, nguy cơ là gì?","Xe phía sau đang vượt có thể đâm vào khi em chuyển hướng","Không có nguy cơ vì đã bật xi nhan","Xi nhan bị hỏng","Xe chạy chậm lại","Xi nhan chỉ là thông báo, không phải đảm bảo an toàn. Phải quan sát trước khi chuyển."],
+["Quên tắt xi nhan sau khi rẽ có thể gây ra:","Người khác hiểu nhầm em sắp rẽ tiếp","Không ảnh hưởng gì","Xe chạy nhanh hơn","Tiết kiệm pin","Tín hiệu sai có thể khiến người khác phản ứng sai."],
+["Nhìn gương chiếu hậu có đủ trước khi chuyển hướng không?","Nên quay đầu nhìn nhanh thêm để kiểm tra điểm mù của gương","Đủ, không cần nhìn thêm","Không cần nhìn gương","Chỉ cần nhìn gương trái","Gương có vùng không nhìn thấy; quay đầu nhanh giúp kiểm tra xe ở sát bên."],
+["Khi rẽ phải vào ngõ, nguy cơ thường gặp là:","Người đi bộ hoặc xe từ trong ngõ đi ra bị che khuất","Không có nguy cơ","Ngõ quá rộng","Đèn đường quá sáng","Đầu ngõ thường có tầm nhìn hạn chế; giảm tốc và sẵn sàng dừng."],
+["Rẽ với tốc độ cao có thể gây ra:","Mất lái, văng ra khỏi làn hoặc va chạm","Rẽ đẹp hơn","Giúp tiết kiệm thời gian an toàn","Không ảnh hưởng","Tốc độ cao khi rẽ làm xe khó giữ quỹ đạo, dễ lấn làn ngược chiều."],
+["Đang chạy, em bỗng nhớ ra cần rẽ vào ngõ vừa đi quá. Em nên:","Đi tiếp đến chỗ an toàn để quay lại, không đánh lái gấp","Phanh gấp quay đầu ngay","Lùi xe trên đường","Đánh lái cắt ngang","Thay đổi hướng đột ngột là nguyên nhân phổ biến gây va chạm từ phía sau."],
+["Tại nơi có biển cấm rẽ trái, em muốn rẽ trái. Em nên:","Chấp hành biển báo, đi đến chỗ được phép rẽ hoặc quay đầu hợp lệ","Rẽ nhanh khi không có ai","Rẽ nếu không có cảnh sát","Đi ngược chiều cho gần","Biển báo được đặt ở nơi có lý do an toàn, cần tuân thủ."],
+["Câu nào ĐÚNG về chuyển làn?","Chỉ chuyển làn khi có tín hiệu, đã quan sát và có đủ khoảng trống","Chuyển làn liên tục để đi nhanh","Không cần báo hiệu khi chuyển làn","Chuyển làn ở giữa nút giao","Mỗi lần chuyển làn là một lần chuyển hướng nhỏ, cần đủ các bước an toàn."],
+["Vì sao cắt ngang nhiều làn xe cùng lúc rất nguy hiểm?","Phải đi qua nhiều luồng xe với tốc độ khác nhau, khó quan sát hết","Vì tốn thời gian","Vì làm xe hao pin","Không nguy hiểm","Mỗi luồng xe là một nguồn nguy cơ; cắt ngang cùng lúc khiến người lái không kiểm soát được."],
+["Đến nơi rẽ, có xe ngược chiều đang đến gần nhưng còn khá xa. Em nên:","Đánh giá kỹ tốc độ, nếu không chắc chắn thì chờ xe đi qua","Rẽ thật nhanh","Bấm còi để xe ngược chiều dừng","Rẽ mà không cần nhìn","Khó ước lượng tốc độ xe ngược chiều. Khi không chắc, chờ là an toàn nhất."],
+["Ban đêm khi rẽ, điều gì giúp em an toàn hơn?","Bật đèn, báo hướng sớm và giảm tốc nhiều hơn","Tắt đèn để đỡ chói","Rẽ nhanh để đỡ bị nhìn thấy","Không cần báo hướng","Ban đêm tầm nhìn kém, cần tăng tín hiệu và giảm tốc."],
+["Xe phía trước bật xi nhan trái nhưng lại giảm tốc sát lề phải. Em nên:","Giảm tốc, giữ khoảng cách, chờ xem xe đó làm gì rồi mới đi","Vượt lên bên phải","Vượt lên bên trái ngay","Bấm còi rồi vượt","Khi tín hiệu và hành vi của xe khác không khớp, hãy giữ khoảng cách và chờ."],
+["Chuyển hướng là tình huống nguy hiểm vì:","Em cắt ngang hoặc nhập vào hướng đi của người khác","Đường bị cong","Xe phải tốn lực hơn","Không nguy hiểm","Mỗi lần chuyển hướng tạo ra xung đột với các luồng xe khác."],
+["Thông điệp chính của T10 là gì?","Quan sát, báo hướng, giảm tốc và chỉ chuyển hướng khi bảo đảm an toàn","Rẽ càng nhanh càng tốt","Đã bật xi nhan là an toàn","Chỉ cần nhìn phía trước","Bốn bước \"nhìn, báo, giảm, rẽ\" giúp chuyển hướng an toàn."]
+]});
+
+// Ảnh minh họa vẽ bằng SVG, nhúng sẵn trong trang (không cần mạng).
+const IL = (()=>{
+const W=400,H=240;
+const svg=(body,bg)=>`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${bg||''}${body}</svg>`;
+const sky=(c1='#bfe9ff',c2='#e8f7ff',id='s')=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>`;
+const road=(y=150,h=70,c='#5b6573')=>`<rect x="0" y="${y}" width="${W}" height="${h}" fill="${c}"/><rect x="0" y="${y-6}" width="${W}" height="6" fill="#cbd5e1"/>`+
+  Array.from({length:10},(_,i)=>`<rect x="${i*44+6}" y="${y+h/2-2}" width="24" height="4" rx="2" fill="#f8fafc" opacity=".85"/>`).join('');
+const wheel=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1e293b" stroke-width="3.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="#1e293b"/>`;
+// người đi xe đạp điện, nhìn ngang, hướng phải
+const rider=(x,y,o={})=>{const c=o.c||'#2563eb',h=o.helmet||'#f59e0b',s=o.s||1,f=o.flip?-1:1;
+ return `<g transform="translate(${x} ${y}) scale(${f*s} ${s})">${wheel(-22,0)}${wheel(22,0)}
+ <path d="M-22 0 L-6 -2 L10 -22 M-6 -2 L12 0 L22 0 M10 -22 L22 0 M8 -26 L16 -26" stroke="${o.bike||'#0f766e'}" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="-14" y="-14" width="14" height="7" rx="2" fill="#334155"/>
+ <path d="M-8 -22 L4 -48" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+ <path d="M2 -44 L14 -27" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-8 -22 L4 -10 L2 0" stroke="#1e3a8a" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <circle cx="7" cy="-58" r="8" fill="#fcd9b6"/>${h?`<path d="M-2 -59 A9.5 9.5 0 0 1 17 -60 L17 -57 L-2 -57 Z" fill="${h}"/>`:''}
+ ${o.extra||''}</g>`;};
+// xe máy / xe máy điện
+const moto=(x,y,c='#e11d48',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${wheel(-26,0,13)}${wheel(26,0,13)}
+ <path d="M-34 -14 Q-26 -30 -6 -26 L14 -26 Q22 -24 26 -12 L30 -10 L-26 -8 Z" fill="${c}"/>
+ <path d="M14 -26 L22 -40 M18 -40 L28 -40" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+ <rect x="-18" y="-34" width="24" height="7" rx="3" fill="#1e293b"/><circle cx="30" cy="-30" r="4" fill="#fde68a"/></g>`;
+const truck=(x,y,c='#f97316',s=1,flip)=>`<g transform="translate(${x} ${y}) scale(${(flip?-1:1)*s} ${s})">
+ <rect x="-90" y="-82" width="120" height="70" rx="4" fill="${c}"/><rect x="-86" y="-78" width="112" height="6" fill="#fff" opacity=".35"/>
+ <path d="M32 -62 L60 -62 L74 -38 L74 -12 L32 -12 Z" fill="#e2e8f0"/><path d="M38 -58 L58 -58 L68 -40 L38 -40 Z" fill="#7dd3fc"/>
+ <rect x="-92" y="-14" width="168" height="8" fill="#334155"/>${wheel(-66,0,13)}${wheel(-38,0,13)}${wheel(52,0,13)}</g>`;
+const car=(x,y,c='#22c55e',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-44 -10 L-40 -26 L-22 -28 L-12 -44 L20 -44 L32 -28 L44 -24 L46 -10 Z" fill="${c}"/>
+ <path d="M-8 -40 L4 -40 L4 -29 L-18 -29 Z M8 -40 L18 -40 L27 -29 L8 -29 Z" fill="#bae6fd"/>${wheel(-26,-6,10)}${wheel(28,-6,10)}</g>`;
+const ped=(x,y,o={})=>{const s=o.s||1,c=o.c||'#a855f7';return `<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M-4 -24 L-9 0 M4 -24 L9 0" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round"/>
+ <rect x="-9" y="-52" width="18" height="30" rx="7" fill="${c}"/>${o.bag?`<rect x="-15" y="-50" width="8" height="18" rx="3" fill="${o.bag}"/>`:''}
+ <path d="M-8 -46 L-14 -30 M8 -46 L14 -30" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="0" cy="-62" r="9" fill="#fcd9b6"/><path d="M-9 -64 A9 9 0 0 1 9 -64 Q0 -70 -9 -64" fill="${o.hair||'#3f3f46'}"/>${o.cane?`<path d="M14 -30 L18 0" stroke="#78350f" stroke-width="3"/>`:''}</g>`;};
+const warn=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -22 L20 12 L-20 12 Z" fill="#facc15" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/><rect x="-2.5" y="-10" width="5" height="12" rx="2" fill="#7c2d12"/><circle cx="0" cy="7" r="2.8" fill="#7c2d12"/></g>`;
+const okc=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="16" fill="#22c55e"/><path d="M-7 0 L-2 6 L8 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const noc=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="16" fill="#ef4444"/><path d="M-6 -6 L6 6 M6 -6 L-6 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+const bubble=(x,y,t,w=90,c='#fff')=>`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${w}" height="30" rx="12" fill="${c}" stroke="#0f172a" stroke-width="2"/><path d="M14 30 L10 40 L24 30" fill="${c}" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/><rect x="12" y="27" width="14" height="5" fill="${c}"/><text x="${w/2}" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,sans-serif">${t}</text></g>`;
+const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="#fde047"/><circle cx="${x}" cy="${y}" r="24" fill="#fde047" opacity=".3"/>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-30" width="8" height="30" fill="#92400e"/><circle cx="0" cy="-44" r="20" fill="#22c55e"/><circle cx="-12" cy="-34" r="12" fill="#16a34a"/></g>`;
+const zebraSide=(x,y,w=80)=>Array.from({length:6},(_,i)=>`<path d="M${x+i*14} ${y} l10 0 l-6 70 l-10 0 Z" fill="#f8fafc"/>`).join('');
+const tlight=(x,y,on='g')=>`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="90" fill="#334155"/><rect x="-11" y="-50" width="22" height="54" rx="6" fill="#1e293b"/>
+ <circle cy="-38" r="6" fill="${on=='r'?'#ef4444':'#4b1d1d'}"/><circle cy="-23" r="6" fill="${on=='y'?'#facc15':'#4a3b10'}"/><circle cy="-8" r="6" fill="${on=='g'?'#22c55e':'#123d22'}"/>${on=='g'?'<circle cy="-8" r="11" fill="#22c55e" opacity=".3"/>':''}</g>`;
+const label=(x,y,t,c='#0f172a',bg='#fff',fs=12)=>{const w=t.length*fs*0.56+14;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-14" width="${w}" height="20" rx="10" fill="${bg}" opacity=".95"/><text y="1" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${c}" font-family="system-ui,sans-serif">${t}</text></g>`;};
+
+const S={};
+S.T01=svg(`<rect x="0" y="40" width="400" height="140" fill="#ede9fe"/><rect x="0" y="40" width="400" height="16" fill="#7c3aed"/>
+ <text x="200" y="53" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="system-ui">CỬA HÀNG XE</text>
+ <rect x="0" y="180" width="400" height="60" fill="#d6d3f0"/>
+ ${moto(110,178,'#e11d48',1.25)}${label(110,95,'Xe máy điện · 50 km/h','#fff','#e11d48')}
+ <g transform="translate(172 142)"><circle r="20" fill="#fff" stroke="#ef4444" stroke-width="4"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#ef4444" font-family="system-ui">16+</text></g>
+ ${rider(290,180,{c:'#0ea5e9',helmet:'#facc15',s:1.15})}${label(290,95,'Xe đạp điện · ≤ 25 km/h','#fff','#16a34a')}${okc(345,72,.9)}
+ ${ped(205,205,{c:'#f97316',bag:'#1d4ed8',s:.95})}${bubble(214,118,'Mình được đi xe nào?',150)}`,sky('#f5f3ff','#ede9fe','s1'));
+
+S.T02=svg(`${sun(360,34)}<rect x="10" y="60" width="200" height="90" fill="#fde68a"/><rect x="10" y="52" width="200" height="12" fill="#f59e0b"/>
+ <text x="110" y="85" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e" font-family="system-ui">TRƯỜNG THCS - THPT</text>
+ <rect x="70" y="95" width="80" height="55" fill="#78350f"/><path d="M76 95 v55 M88 95 v55 M100 95 v55 M112 95 v55 M124 95 v55 M136 95 v55" stroke="#fbbf24" stroke-width="3"/>
+ ${road(150,90)}
+ <path d="M175 186 L300 150 L300 240 L175 240 Z" fill="#ef4444" opacity=".18"/>
+ ${ped(298,200,{c:'#ec4899',s:.75,bag:'#2563eb'})}
+ ${truck(220,195,'#f97316',1)}
+ <rect x="296" y="124" width="22" height="62" fill="#e2e8f0" opacity=".0"/>
+ ${rider(80,228,{c:'#16a34a',helmet:'#ef4444',s:.95})}
+ ${warn(322,120,1)}${label(240,232,'Điểm khuất phía sau xe lớn','#fff','#b91c1c')}`,sky('#bae6fd','#f0f9ff','s2'));
+
+S.T03=svg(`${road(130,110)}${zebraSide(250,140)}
+ ${tlight(60,70,'g')}${moto(205,200,'#6366f1',.85)}
+ ${ped(300,200,{c:'#94a3b8',hair:'#e5e7eb',cane:1})}${warn(300,108,.9)}
+ ${rider(70,232,{c:'#ea580c',helmet:'#2563eb',s:.95})}
+ <path d="M110 226 Q150 214 175 208" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+ ${label(220,24,'Đèn xanh ≠ chắc chắn an toàn','#fff','#16a34a',13)}
+ <path d="M0 130 L130 130 L130 0" fill="none"/>`,sky('#dcfce7','#f0fdf4','s3'));
+
+S.T04=svg(`<path d="M40 50 a24 24 0 0 1 44 -10 a20 20 0 0 1 36 8 a16 16 0 0 1 -4 30 h-74 a16 16 0 0 1 -2 -28Z" fill="#94a3b8"/>
+ <path d="M240 40 a24 24 0 0 1 44 -10 a20 20 0 0 1 36 8 a16 16 0 0 1 -4 30 h-74 a16 16 0 0 1 -2 -28Z" fill="#94a3b8"/>
+ ${Array.from({length:34},(_,i)=>`<path d="M${(i*53)%400} ${70+(i*37)%80} l-5 12" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>`).join('')}
+ ${road(140,100,'#475569')}
+ <ellipse cx="210" cy="205" rx="48" ry="9" fill="#93c5fd" opacity=".7"/><ellipse cx="320" cy="180" rx="30" ry="6" fill="#93c5fd" opacity=".6"/>
+ <ellipse cx="140" cy="222" rx="26" ry="5" fill="url(#oil)"/>
+ <defs><linearGradient id="oil"><stop offset="0" stop-color="#a855f7"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#facc15"/></linearGradient></defs>
+ <rect x="255" y="216" width="30" height="12" rx="2" fill="#1f2937" stroke="#94a3b8"/>
+ ${moto(300,205,'#0ea5e9',.8)}
+ ${rider(110,208,{c:'#facc15',helmet:'#2563eb',bike:'#0f766e'})}
+ ${label(262,128,'Giữ khoảng cách gấp đôi','#0f172a','#fde047')}
+ ${warn(140,236,.0)}${label(200,108,'Đường trơn: chậm lại · xa ra · nhẹ tay','#fff','#0369a1',12)}`,sky('#cbd5e1','#e2e8f0','s4'));
+
+S.T05=svg(`${tree(30,140)}${tree(370,140,.9)}${road(140,100)}
+ ${rider(120,236,{c:'#ec4899',helmet:'#a855f7',s:.85})}
+ ${rider(150,206,{c:'#22c55e',helmet:'#f59e0b',s:.85,extra:'<rect x="16" y="-50" width="9" height="14" rx="2" fill="#0f172a"/><circle cx="20" cy="-43" r="9" fill="#38bdf8" opacity=".35"/>'})}
+ ${rider(180,176,{c:'#3b82f6',helmet:'#ef4444',s:.85})}
+ ${bubble(230,62,'Đua không? 🏁',110)}${noc(352,76,.9)}
+ ${label(110,30,'Dàn hàng · điện thoại · đua xe','#fff','#be185d',13)}
+ ${car(330,214,'#f59e0b',.8)}`,sky('#fce7f3','#fdf2f8','s5'));
+
+// T06: nhìn từ trên xuống
+S.T06=svg(`<rect width="400" height="240" fill="#86efac"/><rect x="0" y="40" width="400" height="120" fill="#64748b"/><rect x="262" y="160" width="76" height="80" fill="#64748b"/>
+ <path d="M0 100 h400" stroke="#f8fafc" stroke-width="3" stroke-dasharray="14 10"/>
+ <path d="M244 110 L310 84 L310 160 L262 160 Z" fill="#ef4444" opacity=".28"/><path d="M60 146 L244 146 L262 160 L60 160 Z" fill="#ef4444" opacity=".3"/><path d="M60 106 L0 106 L0 146 L60 146 Z" fill="#ef4444" opacity=".2"/>
+ <rect x="60" y="106" width="150" height="40" rx="4" fill="#f97316"/><rect x="210" y="108" width="34" height="36" rx="5" fill="#e2e8f0"/><rect x="232" y="112" width="8" height="28" fill="#7dd3fc"/>
+ <rect x="246" y="138" width="6" height="6" rx="1" fill="#facc15"/><rect x="54" y="138" width="6" height="6" rx="1" fill="#facc15"/>
+ <path d="M244 126 Q296 128 300 232" stroke="#facc15" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M291 220 L300 238 L309 220" fill="#facc15"/>
+ <g transform="translate(200 153)"><rect x="-14" y="-3" width="28" height="6" rx="3" fill="#1e293b"/><circle cx="2" cy="0" r="6" fill="#2563eb"/><circle cx="2" cy="0" r="3.5" fill="#f59e0b"/></g>
+ ${noc(200,192,.75)}${label(120,24,'Vùng điểm mù của xe tải','#fff','#b91c1c',13)}${label(150,222,'Không chen bên phải xe đang rẽ','#fff','#7c2d12',11)}
+ ${label(338,70,'Xe tải rẽ phải','#0f172a','#fde047',11)}`);
+
+S.T07=svg(`<circle cx="130" cy="130" r="92" fill="#fee2e2"/>
+ <path d="M50 140 Q46 52 130 46 Q214 52 210 140 L196 150 Q130 132 64 150 Z" fill="#dc2626"/>
+ <path d="M70 136 Q130 118 190 136 L190 146 Q130 130 70 146Z" fill="#7f1d1d"/>
+ <path d="M90 74 Q130 56 170 74" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/>
+ <path d="M76 146 Q100 200 130 200 Q160 200 184 146" stroke="#1e293b" stroke-width="5" fill="none"/>
+ <rect x="122" y="192" width="16" height="12" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+ <g transform="translate(160 96)"><rect x="-16" y="-11" width="32" height="22" rx="4" fill="#fff"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#1d4ed8" font-family="system-ui">CR</text></g>
+ <g font-family="system-ui" font-size="14" font-weight="700" fill="#0f172a">
+ ${okc(258,62,.75)}<text x="276" y="67">Đạt quy chuẩn</text>
+ ${okc(258,118,.75)}<text x="276" y="123">Vừa đầu</text>
+ ${okc(258,174,.75)}<text x="276" y="179">Cài quai đúng</text></g>
+ <text x="276" y="196" font-size="11" fill="#475569" font-family="system-ui">luồn vừa 1–2 ngón tay</text>`,sky('#fff7ed','#ffffff','s7'));
+
+S.T08=svg(`${road(170,70)}${rider(150,214,{c:'#64748b',helmet:'#16a34a',s:1.3})}
+ <circle cx="184" cy="214" r="18" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 4"/>
+ <path d="M121 222 q8 4 16 0" stroke="#ef4444" stroke-width="3" fill="none"/>
+ <circle cx="168" cy="138" r="16" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 4"/>
+ ${label(250,140,'Phanh lỏng','#fff','#dc2626')}${label(90,160,'Lốp non','#fff','#dc2626')}
+ <g transform="translate(320 120) rotate(-30)"><rect x="-6" y="-40" width="12" height="60" rx="5" fill="#94a3b8"/><path d="M-16 -50 a16 16 0 1 0 32 0 l-8 0 l0 10 l-16 0 l0 -10 Z" fill="#94a3b8"/></g>
+ ${warn(330,50,1.2)}${label(110,30,'Dừng lại · báo người lớn','#fff','#334155',13)}`,sky('#e2e8f0','#f8fafc','s8'));
+
+// T09: nhìn từ trên xuống, hai làn cùng chiều
+S.T09=svg(`<rect width="400" height="240" fill="#a7f3d0"/><rect x="0" y="50" width="400" height="140" fill="#64748b"/>
+ <path d="M0 120 h400" stroke="#f8fafc" stroke-width="3" stroke-dasharray="16 12"/>
+ ${Array.from({length:9},(_,i)=>`<rect x="250" y="${54+i*15}" width="40" height="9" fill="#f8fafc"/>`).join('')}
+ <rect x="168" y="62" width="70" height="44" rx="10" fill="#22c55e"/><rect x="214" y="68" width="14" height="32" rx="3" fill="#bae6fd"/><rect x="176" y="68" width="10" height="32" rx="3" fill="#bae6fd"/>
+ <path d="M60 155 L238 92 L238 106 L300 110 L300 60 Z" fill="#000" opacity=".0"/>
+ <path d="M70 155 L238 64 L400 64 L400 52 L238 52 Z" fill="none"/>
+ <path d="M75 155 L238 106" stroke="#f8fafc" stroke-width="2" stroke-dasharray="4 4"/><path d="M238 106 L300 88 L300 50 L238 50 Z" fill="#ef4444" opacity=".25"/>
+ <g transform="translate(268 84)"><circle r="7" fill="#f472b6"/><circle cx="12" cy="6" r="6" fill="#fb923c"/></g>
+ <g transform="translate(60 155)"><rect x="-14" y="-3" width="28" height="6" rx="3" fill="#1e293b"/><circle cx="2" cy="0" r="6" fill="#0d9488"/><circle cx="2" cy="0" r="3.5" fill="#facc15"/></g>
+ <path d="M84 155 h120" stroke="#facc15" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/><path d="M198 147 l12 8 l-12 8" fill="none" stroke="#facc15" stroke-width="4"/>
+ ${noc(224,156,.75)}${label(300,212,'Xe bên cạnh dừng → em cũng dừng','#fff','#0f766e',11)}${label(276,28,'Trẻ em bị xe che khuất','#fff','#b91c1c',11)}`);
+
+// T10: nhìn từ trên xuống, rẽ trái vào ngõ
+S.T10=svg(`<rect width="400" height="240" fill="#bbf7d0"/><rect x="0" y="90" width="400" height="110" fill="#64748b"/><rect x="250" y="0" width="60" height="90" fill="#94a3b8"/>
+ <path d="M0 145 h400" stroke="#f8fafc" stroke-width="3" stroke-dasharray="16 12"/>
+ <g transform="translate(150 178)"><rect x="-14" y="-3" width="28" height="6" rx="3" fill="#1e293b"/><circle cx="2" cy="0" r="6" fill="#4f46e5"/><circle cx="2" cy="0" r="3.5" fill="#f59e0b"/><path d="M2 -4 L2 -18" stroke="#fcd9b6" stroke-width="4" stroke-linecap="round"/></g>
+ <path d="M166 178 Q262 176 278 70" stroke="#a5b4fc" stroke-width="5" fill="none" stroke-dasharray="3 8" stroke-linecap="round"/><path d="M270 82 L278 62 L288 82" fill="#a5b4fc"/>
+ <g transform="translate(70 176)"><rect x="-16" y="-4" width="32" height="8" rx="3" fill="#1e293b"/><circle cx="4" cy="0" r="6" fill="#ef4444"/></g>
+ <g transform="translate(30 170)"><rect x="-16" y="-4" width="32" height="8" rx="3" fill="#1e293b"/><circle cx="4" cy="0" r="6" fill="#0ea5e9"/></g>
+ <g transform="translate(350 118) scale(-1 1)"><rect x="-28" y="-16" width="56" height="32" rx="8" fill="#f59e0b"/><rect x="10" y="-12" width="10" height="24" rx="3" fill="#bae6fd"/></g>
+ ${label(110,70,'Nhìn · Báo · Giảm · Rẽ','#fff','#4f46e5',14)}${label(332,160,'Nhường xe ngược chiều','#fff','#b45309',11)}`);
+
+return S;})();
+
+const VERSION="1.0 (bản thử nghiệm)", REVIEW="Chưa duyệt. Cần hai người có chuyên môn rà soát độc lập trước khi sử dụng chính thức.";
+const store={get(k){try{return JSON.parse(localStorage.getItem('hts360_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('hts360_'+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function home(){
+  const best=DATA.map(d=>store.get(d.id)), done=best.filter(b=>b!=null).length;
+  const avg=done?Math.round(best.filter(b=>b!=null).reduce((s,b)=>s+b,0)/done*5):0;
+  app.innerHTML=`<header class="hero"><span class="tag">An toàn giao thông học đường · Lớp 8–12</span>
+  <h1>Hành trình an toàn 360°</h1><p>10 tình huống thường gặp trên đường đến trường. Đọc, hiểu nguy cơ, biết cách xử lý và tự kiểm tra với 20 câu hỏi mỗi tình huống.</p>
+  <div class="road"></div><div class="scoot">🛵</div></header>
+  <div class="wrap fade">
+  <div class="stats"><div class="stat"><b>10</b><span>tình huống</span></div><div class="stat"><b>200</b><span>câu hỏi</span></div><div class="stat"><b>${done}/10</b><span>em đã làm</span></div></div>
+  <h2 class="sec">Chọn tình huống</h2>
+  <div class="grid">${DATA.map((d,i)=>`<button class="tile" style="--c:${d.color}" onclick="go('${d.id}')">
+    <div class="pic">${IL[d.id]||''}</div><span class="num">${i+1} · ${d.id}</span>${best[i]!=null?`<span class="done">✓ ${best[i]}/20</span>`:''}
+    <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 20 câu</div></div></button>`).join('')}</div>
+  <div class="note"><b>Cách học:</b> mở một tình huống, đọc lần lượt các mục <i>Tình huống → Nguy cơ → Cách xử lý</i>, rồi làm bài <i>Kiểm tra</i>. Nộp bài để biết câu nào đúng, câu nào sai và vì sao. Mỗi lần làm lại, thứ tự câu và đáp án được xáo trộn.</div>
+  <div class="note warn"><b>Quyền riêng tư:</b> trang không yêu cầu tên, không gửi dữ liệu đi đâu và không có bảng xếp hạng. Điểm cao nhất của em chỉ được lưu trên chính điện thoại này.${done?` <button class="back" style="margin-top:8px" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
+  <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng.</footer></div>`;
+  window.scrollTo(0,0);
+}
+function resetAll(){if(confirm('Xóa toàn bộ điểm đã lưu trên máy này?')){DATA.forEach(d=>localStorage.removeItem('hts360_'+d.id));home()}}
+
+let cur=null, tab='desc', quiz=null;
+function go(id){location.hash=id}
+function situation(id,t){
+  const d=DATA.find(x=>x.id===id); if(!d) return home();
+  cur=d; tab=t||'desc'; const i=DATA.indexOf(d);
+  document.documentElement.style.setProperty('--c',d.color);
+  app.innerHTML=`<div class="topbar" style="--c:${d.color}"><button class="back" onclick="location.hash=''">← Danh sách</button><span class="code">${d.id} · Tình huống ${i+1}/10</span></div>
+  <div class="wrap fade" style="--c:${d.color}">
+   <div class="banner">${IL[d.id]||''}<div class="cap"><h1>${d.icon} ${esc(d.title)}</h1>
+   <div class="chips"><span class="chip">Mã: ${d.id}</span><span class="chip">Lớp 8–12</span><span class="chip">20 câu hỏi</span></div></div></div>
+   <div class="tabs">${[['desc','📖 Tình huống'],['risk','⚠️ Nguy cơ'],['act','✅ Cách xử lý'],['quiz','📝 Kiểm tra']].map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="setTab('${k}')">${l}</button>`).join('')}</div>
+   <div id="pane"></div></div>`;
+  renderTab(); window.scrollTo(0,0);
+}
+function setTab(k){tab=k;document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',['desc','risk','act','quiz'][i]===k));renderTab();
+  const p=$('.tabs');window.scrollTo({top:p.offsetTop-60,behavior:'smooth'})}
+function renderTab(){
+  const d=cur,p=$('#pane'),i=DATA.indexOf(d);
+  const nav=(k,l)=>`<div class="next"><button class="btn" onclick="setTab('${k}')">${l} →</button></div>`;
+  if(tab==='desc') p.innerHTML=`<div class="panel fade"><h3>📖 Mô tả tình huống</h3>${d.desc.map(x=>`<p>${esc(x)}</p>`).join('')}
+    <div class="tip"><small>Câu hỏi suy nghĩ</small>Nếu em là nhân vật trong tình huống, em sẽ làm gì? Nghĩ trước rồi xem tiếp phần Nguy cơ.</div>
+    <div class="meta"><table>
+    <tr><td>Mã tình huống</td><td>${d.id}</td></tr><tr><td>Cấp học</td><td>THCS (lớp 8, 9) và THPT (lớp 10–12)</td></tr>
+    <tr><td>Loại phương tiện</td><td>${esc(d.vehicle)}</td></tr><tr><td>Căn cứ pháp lý</td><td>${d.legal.map(esc).join('<br>')}</td></tr>
+    <tr><td>Phiên bản</td><td>${VERSION}</td></tr><tr><td>Ngày duyệt</td><td>${REVIEW}</td></tr></table></div>${nav('risk','Xem nguy cơ')}</div>`;
+  if(tab==='risk') p.innerHTML=`<div class="panel fade"><h3>⚠️ Nguy cơ nguy hiểm</h3><ul class="lst risk">${d.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${nav('act','Xem cách xử lý')}</div>`;
+  if(tab==='act') p.innerHTML=`<div class="panel fade"><h3>✅ Cách xử lý an toàn</h3><ul class="lst act">${d.actions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="tip"><small>Ghi nhớ</small>${esc(d.tip)}</div>${nav('quiz','Làm bài kiểm tra 20 câu')}</div>`;
+  if(tab==='quiz') startQuiz();
+}
+function startQuiz(){
+  const d=cur;
+  quiz={items:shuffle(d.q).map(r=>{const opts=shuffle([0,1,2,3]);return{q:r[0],opts:opts.map(o=>r[1+o]),right:opts.indexOf(0),e:r[5]}}),ans:{},graded:false};
+  drawQuiz();
+}
+function drawQuiz(){
+  const d=cur,p=$('#pane'),n=Object.keys(quiz.ans).length,best=store.get(d.id);
+  let res='';
+  if(quiz.graded){const sc=quiz.items.filter((it,i)=>quiz.ans[i]===it.right).length;const st=sc>=18?3:sc>=14?2:sc>=10?1:0;
+    const msg=sc===20?'Xuất sắc! Em nắm rất chắc tình huống này.':sc>=16?'Rất tốt! Xem lại vài câu sai bên dưới nhé.':sc>=10?'Khá ổn. Đọc lại phần Nguy cơ và Cách xử lý rồi làm lại nhé.':'Em nên đọc lại tình huống rồi thử lại. Mỗi lần làm lại câu hỏi được xáo trộn.';
+    res=`<div class="res fade"><div>Kết quả ${d.id}</div><div class="big">${sc}/20</div><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div>${msg}</div></div>`;}
+  p.innerHTML=`<div class="panel fade ${quiz.graded?'graded':''}">${res}<h3>📝 Kiểm tra nhận thức · ${d.id}</h3>
+   ${!quiz.graded?`<div class="qhead"><span>Đã trả lời ${n}/20</span>${best!=null?`<span>Điểm cao nhất: ${best}/20</span>`:''}</div><div class="bar"><i style="width:${n*5}%"></i></div>`:''}
+   ${quiz.items.map((it,i)=>{const a=quiz.ans[i],cls=quiz.graded?(a===it.right?'ok':'no'):'';
+    return `<div class="q ${cls}" id="q${i}"><div class="qt"><span>Câu ${i+1}.</span>${esc(it.q)}</div>
+    ${it.opts.map((o,j)=>{let c='';if(quiz.graded){if(j===it.right)c='right';else if(j===a)c='wrong'}else if(a===j)c='sel';
+      return `<button class="opt ${c}" onclick="pick(${i},${j})"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}
+    <div class="exp">${quiz.graded?(a===it.right?'✅ <b>Đúng.</b> ':a==null?'⏺ <b>Chưa trả lời.</b> Đáp án đúng: '+'ABCD'[it.right]+'. ':'❌ <b>Chưa đúng.</b> Đáp án đúng: '+'ABCD'[it.right]+'. '):''}${esc(it.e)}</div></div>`}).join('')}
+   <div class="submitbar">${quiz.graded?`<div class="next" style="margin:0"><button class="btn" onclick="startQuiz();window.scrollTo({top:$('.tabs').offsetTop-60})">🔁 Làm lại</button>${DATA.indexOf(d)<9?`<button class="btn ghost" onclick="go('${DATA[DATA.indexOf(d)+1].id}')">Tình huống tiếp →</button>`:`<button class="btn ghost" onclick="location.hash=''">Về danh sách</button>`}</div>`
+    :`<button class="btn" style="width:100%" onclick="submitQuiz()">Nộp bài (${n}/20)</button>`}</div></div>`;
+}
+function pick(i,j){if(quiz.graded)return;quiz.ans[i]=j;
+  const q=$('#q'+i);q.querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('sel',k===j));
+  const n=Object.keys(quiz.ans).length;$('.qhead span').textContent=`Đã trả lời ${n}/20`;$('.bar i').style.width=n*5+'%';$('.submitbar .btn').textContent=`Nộp bài (${n}/20)`;}
+function submitQuiz(){
+  const n=Object.keys(quiz.ans).length;
+  if(n<20){const miss=quiz.items.findIndex((_,i)=>quiz.ans[i]==null);
+    if(!confirm(`Em mới trả lời ${n}/20 câu. Vẫn nộp bài?`)){$('#q'+miss).scrollIntoView({behavior:'smooth',block:'center'});return}}
+  quiz.graded=true;const sc=quiz.items.filter((it,i)=>quiz.ans[i]===it.right).length;
+  const b=store.get(cur.id);if(b==null||sc>b)store.set(cur.id,sc);
+  drawQuiz();window.scrollTo({top:$('#pane').offsetTop-60,behavior:'smooth'});
+}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(/^T\d\d$/.test(h))situation(h);else{document.documentElement.style.removeProperty('--c');home()}}
+window.addEventListener('hashchange',route);route();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body>
+</html>
