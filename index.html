@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.06)}}
 
 /* ===== hero ===== */
-header.hero{position:relative;overflow:hidden;color:#fff;padding:22px 20px 0;min-height:330px;background:linear-gradient(180deg,#1e3a8a 0%,#2563eb 55%,#60a5fa 100%);border-radius:0 0 34px 34px}
+header.hero{position:relative;overflow:hidden;color:#fff;padding:22px 20px 0;min-height:350px;background:linear-gradient(180deg,#1e3a8a 0%,#2563eb 55%,#60a5fa 100%);border-radius:0 0 34px 34px}
 .hero .city{position:absolute;left:0;right:0;bottom:70px;height:90px;opacity:.55}
 .hero .ttl{position:relative;z-index:2;max-width:62%}
 .hero .tag{display:inline-block;background:rgba(250,204,21,.95);color:#0f172a;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
@@ -57,7 +57,7 @@ header.hero{position:relative;overflow:hidden;color:#fff;padding:22px 20px 0;min
 .hero .v3{bottom:30px;animation:drive 11s linear infinite;animation-delay:-6s}
 .flip{display:inline-block;transform:scaleX(-1)}
 @keyframes drive{from{left:-15%}to{left:110%}}@keyframes drive2{from{left:110%}to{left:-15%}}
-.hero .light{position:absolute;left:12px;bottom:70px;z-index:2;width:22px}
+.hero .light{position:absolute;left:10px;bottom:70px;z-index:2;width:14px}
 .cloud{position:absolute;top:14px;width:80px;height:26px;background:#fff;border-radius:20px;opacity:.5;animation:cl 40s linear infinite}
 .cloud:before{content:"";position:absolute;left:16px;top:-12px;width:36px;height:30px;background:#fff;border-radius:50%}
 @keyframes cl{from{left:-20%}to{left:110%}}
@@ -101,8 +101,8 @@ h2.sec:before{content:"";width:6px;height:22px;border-radius:3px;background:var(
 /* ===== trang tình huống ===== */
 .topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;box-shadow:0 4px 14px rgba(11,61,145,.3)}
 .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,#0f172a 14px 28px)}
-.back{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:0 2px 8px rgba(15,23,42,.15)}
-.topbar .code{font-weight:800}
+.back{white-space:nowrap;border:0;background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:0 2px 8px rgba(15,23,42,.15)}
+.topbar .code{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .banner{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.12);margin-top:16px;position:relative}
 .banner .pic{position:relative;overflow:hidden}
 .banner svg.sc{display:block;width:100%;height:auto;animation:kb 14s ease-in-out infinite alternate}
@@ -218,7 +218,40 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:26px}
 .review summary{cursor:pointer;font-weight:800;color:var(--navy);margin-bottom:10px}
 .review .exp{display:block}
 .steps button{font-size:11px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tile,ul.lst li{opacity:1}}
+.pstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:22px;box-shadow:0 12px 28px rgba(6,26,64,.3);scrollbar-width:none}
+.pstrip::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 100%;scroll-snap-align:center;border:0;padding:0;background:none}
+.poster{display:block;width:100%;height:auto}
+.poster .rays{animation:spin 30s linear infinite}
+.poster .siren rect:first-child{animation:sirA .6s steps(1) infinite}.poster .siren rect:last-child{animation:sirB .6s steps(1) infinite}
+@keyframes sirA{50%{fill:#7f1d1d}}@keyframes sirB{0%{fill:#1e3a8a}50%{fill:#3b82f6}}
+.pdots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}.pdots i{width:7px;height:7px;border-radius:9px;background:#cbd5e1;transition:.3s}.pdots i.on{width:22px;background:var(--navy)}
+.pbig{border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 10px 22px rgba(6,26,64,.25)}
+.lightbar{margin-left:auto;display:flex;gap:4px}.lightbar i{width:16px;height:9px;border-radius:4px;background:#ef4444;animation:sirA .5s steps(1) infinite}.lightbar i+i{background:#3b82f6;animation:sirB .5s steps(1) infinite}
+.alarm{display:flex;align-items:center;gap:10px;background:#7f1d1d;color:#fff;font-weight:900;font-size:13px;letter-spacing:.3px;border-radius:12px;padding:10px 12px;margin-bottom:12px;background-image:repeating-linear-gradient(-45deg,rgba(250,204,21,.18) 0 10px,transparent 10px 20px);animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:28px 0}}
+.beacon{width:14px;height:14px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.8);animation:bcn 1s infinite}
+@keyframes bcn{70%{box-shadow:0 0 0 12px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.rcard{display:flex;gap:12px;background:#fef2f2;border-radius:16px;padding:12px;margin-bottom:10px;border-left:5px solid var(--bad)}
+.rcard .rn{flex:0 0 32px;height:32px;border-radius:50%;background:var(--bad);color:#fff;font-weight:900;display:grid;place-items:center}
+.rcard b{display:block;color:#7f1d1d}.rcard p{margin:4px 0 0;font-size:14.5px;color:#334155}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}.reveal.in{opacity:1;transform:none}
+.sub{font-size:12px;color:var(--mut);font-weight:600}
+.flips{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.flips{grid-template-columns:repeat(3,1fr)}}
+.flipc{position:relative;border:0;padding:0;background:none;height:150px;perspective:800px;text-align:left}
+.flipc .fr,.flipc .bk{position:absolute;inset:0;border-radius:16px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:15px}
+.flipc .fr{background:linear-gradient(135deg,#fde68a,#facc15);color:#0f172a;box-shadow:0 6px 14px rgba(180,83,9,.25)}
+.flipc .bk{background:linear-gradient(135deg,#0b3d91,#062a66);color:#fff;transform:rotateY(180deg);font-weight:600}
+.flipc.open .fr{transform:rotateY(-180deg)}.flipc.open .bk{transform:rotateY(0)}
+.flipc .ft{font-size:12px;font-weight:900;opacity:.8;margin-bottom:4px}.flipc .bk .ft{color:#fca5a5;opacity:1}
+.flipc .tap{font-size:12px;margin-top:6px;opacity:.7}
+.tline{position:relative;padding-left:18px}.tline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(var(--c),var(--ok))}
+.phase{position:relative;background:#f0fdf4;border-radius:16px;padding:12px;margin-bottom:12px}
+.phase:before{content:"";position:absolute;left:-19px;top:16px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--ok)}
+.phase .ph{font-weight:900;color:#14532d;margin-bottom:6px}
+.pitem{background:#fff;border-radius:12px;padding:8px 10px;margin-top:6px}.pitem b{color:#166534}.pitem p{margin:2px 0 0;font-size:14.5px;color:#334155}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tile,ul.lst li,.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -689,6 +722,232 @@ S.T10=svg(`<rect width="400" height="240" fill="#bbf7d0"/><rect x="0" y="90" wid
 
 return S;})();
 
+// Nội dung mở rộng: nguy cơ chi tiết, cách xử lý theo từng giai đoạn, sai lầm thường gặp, khẩu hiệu tranh tuyên truyền.
+const EXT={
+T01:{slogan:["CHƯA ĐỦ 16 TUỔI","KHÔNG LÁI XE GẮN MÁY"],
+risks:[
+["Nhầm loại xe vì lời quảng cáo","Nhiều cửa hàng gọi chung là \"xe điện\" cho cả xe đạp điện lẫn xe máy điện. Nếu chỉ nghe lời giới thiệu, gia đình dễ mua phải xe máy điện có công suất và tốc độ của xe gắn máy, trong khi con chưa đủ tuổi điều khiển."],
+["Điều khiển xe trái quy định về độ tuổi","Theo Điều 59 Luật Trật tự, an toàn giao thông đường bộ 2024, người đủ 16 tuổi trở lên mới được điều khiển xe gắn máy. Xe máy điện có công suất đến 4 kW, vận tốc thiết kế đến 50 km/h thuộc nhóm này, chạy xăng hay chạy điện đều như nhau."],
+["Tốc độ vượt quá khả năng xử lý","Ở 50 km/h, mỗi giây xe đi gần 14 m. Người mới đi xe, chưa quen phán đoán, thường phanh muộn hoặc phanh gấp, dễ trượt ngã hoặc đâm vào xe phía trước."],
+["Xe nặng, khó kiểm soát khi có sự cố","Xe máy điện nặng hơn xe đạp nhiều lần. Khi mất thăng bằng, học sinh khó giữ được xe; khi va chạm, lực tác động lớn gây chấn thương nặng hơn."],
+["Trách nhiệm pháp lý của gia đình","Người giao xe cho người không đủ điều kiện điều khiển cũng có thể bị xử phạt. Nếu xảy ra tai nạn, gia đình còn phải chịu trách nhiệm bồi thường thiệt hại."],
+["Áp lực \"bạn nào cũng đi\"","Thấy bạn bè đi xe máy điện, học sinh dễ đòi bằng được. Số đông không làm cho hành vi sai trở thành đúng, cũng không làm giảm nguy cơ tai nạn."]],
+phases:[
+["🛒 Trước khi mua xe",[
+["Xem thông số, không nghe quảng cáo","Hỏi rõ công suất động cơ, vận tốc thiết kế, xe có bàn đạp trợ lực hay không. Xem giấy tờ của nhà sản xuất hoặc tem thông số dán trên xe."],
+["Đối chiếu với tuổi của người đi","Chưa đủ 16 tuổi: chỉ chọn xe đạp, xe đạp máy (xe đạp điện) có động cơ tự ngắt khi đạt 25 km/h. Đủ 16 tuổi mới tính đến xe gắn máy."],
+["Cân nhắc phương án khác","Xe buýt, xe đưa đón của trường, đi chung với người lớn cũng là lựa chọn an toàn cho quãng đường xa."]]],
+["🚲 Khi đã có xe phù hợp",[
+["Trang bị đủ đồ bảo hộ","Mũ bảo hiểm đạt chuẩn, cài quai đúng; áo sáng màu hoặc có phản quang khi đi sớm hoặc tối."],
+["Không can thiệp vào xe","Không tháo bộ giới hạn tốc độ, không độ thêm ắc quy hay động cơ. Xe bị độ không còn đúng loại và không còn an toàn."],
+["Tập đi ở nơi vắng trước","Làm quen phanh, tăng tốc, giữ thăng bằng ở sân rộng trước khi ra đường đông."]]],
+["🙅 Khi được rủ đi xe không phù hợp",[
+["Từ chối dứt khoát","\"Mình chưa đủ tuổi đi xe này\" là câu trả lời đủ. Không thử \"một vòng\" vì một vòng vẫn có thể gây tai nạn."],
+["Giải thích cho bố mẹ","Nếu gia đình định mua nhầm loại xe, hãy chia sẻ quy định về tuổi và phân loại xe em đã học."]]]],
+mistakes:[["\"Xe điện thì không cần bằng, ai đi cũng được\"","Không cần giấy phép lái xe không có nghĩa là không giới hạn tuổi."],["\"Đi chậm thì không sao\"","Chạy chậm không làm việc điều khiển xe trái quy định trở thành hợp pháp."],["\"Bố mẹ đồng ý là được\"","Sự đồng ý của gia đình không thay đổi được quy định của pháp luật."]]},
+
+T02:{slogan:["XE LỚN CHE KHUẤT","GIẢM TỐC · SẴN SÀNG DỪNG"],
+risks:[
+["Điểm khuất sau xe lớn","Xe tải, xe khách đỗ sát cổng trường che hoàn toàn người đứng phía trước hoặc phía sau xe. Người lái chỉ nhìn thấy họ khi đã quá gần."],
+["Học sinh nhỏ bất ngờ chạy ra","Các em nhỏ thấp hơn thân xe, giờ tan học thường chạy vội về phía bố mẹ, ít khi dừng lại quan sát trước khi bước ra đường."],
+["Xe từ ngõ lao ra","Con ngõ cạnh cổng trường bị che khuất, xe máy từ trong ngõ ra và người đi trên đường đều không thấy nhau."],
+["Không còn đường thoát khi luồn khe hẹp","Đi vào khe giữa xe đỗ và dòng xe đang chạy, nếu có người bước ra, người lái không thể đánh lái tránh mà cũng không kịp phanh."],
+["Áp lực từ người phía sau","Tiếng chuông, tiếng còi giục khiến người lái vội vàng, tăng tốc, bỏ qua bước quan sát."],
+["Mật độ người đông giờ tan học","Rất nhiều người đi bộ, xe đạp, xe đưa đón cùng lúc làm tình huống thay đổi liên tục, khó dự đoán."]],
+phases:[
+["👀 Khi thấy xe lớn đỗ phía trước",[
+["Giảm tốc từ xa","Bắt đầu giảm tốc khi còn cách xe đỗ vài chục mét, không đợi đến sát mới phanh."],
+["Quan sát gầm xe và đầu xe","Chân người đi bộ thường lộ ra dưới gầm xe trước khi họ bước ra. Đây là dấu hiệu cảnh báo sớm."],
+["Đặt tay lên phanh","Sẵn sàng dừng ngay trong vòng vài mét."]]],
+["🚦 Khi đi qua vùng khuất",[
+["Giữ khoảng cách ngang","Đi cách thân xe đỗ một khoảng vừa đủ để người bước ra hiện ra trong tầm mắt sớm hơn, nhưng không lấn sang chiều ngược lại."],
+["Không luồn khe hẹp","Nếu khe quá hẹp và dòng xe đông, dừng lại chờ dòng xe thưa rồi mới đi."],
+["Bỏ qua áp lực phía sau","Vài giây chờ đợi không đáng gì so với một vụ va chạm."]]],
+["🚶 Khi em là người đi bộ",[
+["Dừng ở mép xe đỗ","Đứng ở mép thân xe, nhìn hai phía trước khi bước ra, để người lái cũng kịp thấy em."],
+["Không chạy băng qua","Đi thẳng, dứt khoát, không chạy hay quay lại giữa đường."]]]],
+mistakes:[["\"Xe tải đứng yên thì phía sau trống\"","Xe đứng yên vẫn che khuất người và xe khác."],["\"Bấm chuông thật to là đủ\"","Trẻ nhỏ có thể không nghe hoặc phản ứng sai; chuông không thay được việc giảm tốc."],["\"Lách nhanh qua khe hẹp cho xong\"","Trong khe hẹp, người lái mất hết đường thoát."]]},
+
+T03:{slogan:["ĐÈN XANH CHO PHÉP ĐI","ĐÔI MẮT QUYẾT ĐỊNH AN TOÀN"],
+risks:[
+["Xe hướng khác chưa thoát giao lộ","Xe máy, ô tô đi chậm hoặc đang chờ rẽ có thể còn kẹt giữa giao lộ khi đèn của em đã chuyển xanh."],
+["Xe cố vượt cuối pha đèn","Ngay lúc đèn chuyển, xe ở hướng ngang có thể cố vượt khi đèn của họ đã vàng hoặc đỏ."],
+["Người đi bộ còn trên vạch kẻ","Người già, trẻ em đi chậm có thể chưa qua hết đường khi đèn đổi."],
+["Xe rẽ cắt ngang hướng đi thẳng","Xe cùng chiều rẽ phải, xe ngược chiều rẽ trái có thể cắt ngang đường đi của em."],
+["Tâm lý \"đèn xanh là đi\"","Người lái bỏ qua bước quan sát và giữ nguyên tốc độ, nên không kịp xử lý khi có tình huống bất ngờ."],
+["Xe ưu tiên đang làm nhiệm vụ","Xe cứu thương, cứu hỏa, công an bật còi ưu tiên được đi trước, kể cả khi đèn của em đang xanh."]],
+phases:[
+["🔭 Khi đến gần nút giao",[
+["Giảm tốc từ sớm","Đi chậm lại khi còn cách nút giao một đoạn, đặt tay lên phanh."],
+["Quan sát đèn và cả dòng xe","Nhìn đèn tín hiệu, đồng thời quan sát xe và người ở mọi hướng."],
+["Chú ý hiệu lệnh","Nếu có cảnh sát giao thông điều khiển, chấp hành theo hiệu lệnh của người điều khiển giao thông, ưu tiên hơn đèn tín hiệu."]]],
+["🟢 Khi đèn chuyển xanh",[
+["Nhìn trái, nhìn phải, nhìn phía trước","Chỉ đi khi giao lộ đã trống, không có xe vượt đèn."],
+["Nhường người đi bộ","Chờ người đi bộ qua hết vạch kẻ, không bấm chuông giục."],
+["Giữ đúng làn","Không lạng lách, không tranh thủ vượt trong giao lộ."]]],
+["🟡 Khi đèn vàng hoặc đếm ngược",[
+["Dừng nếu còn đủ khoảng cách","Đèn vàng báo hiệu sắp chuyển đỏ, không phải tín hiệu \"tăng tốc\"."],
+["Dừng trước vạch","Không đè lên vạch kẻ đường dành cho người đi bộ."]]]],
+mistakes:[["\"Đèn xanh thì cứ đi\"","Đèn cho phép đi, nhưng an toàn còn phụ thuộc người khác có tuân thủ hay không."],["\"Đèn đỏ còn 3 giây, đi trước cho nhanh\"","Đây là vi phạm và dễ va với xe hướng ngang đang cố qua."],["\"Người đi bộ phải tránh xe\"","Người lái phải nhường người đi bộ trên vạch kẻ đường."]]},
+
+T04:{slogan:["ĐƯỜNG TRƠN","CHẬM LẠI · XA RA · NHẸ TAY"],
+risks:[
+["Quãng đường dừng dài hơn","Lớp nước giữa lốp và mặt đường làm giảm độ bám. Cùng một tốc độ, xe cần quãng đường dài hơn nhiều để dừng."],
+["Những bề mặt cực trơn","Vạch sơn kẻ đường, nắp cống, tấm sắt, lá cây, bùn đất và vệt dầu nhớt khi ướt có độ bám rất thấp."],
+["Trượt bánh khi phanh gấp","Bóp phanh mạnh, nhất là phanh trước, dễ khóa bánh và ngã xe."],
+["Mất lái khi đổi hướng đột ngột","Đánh lái gấp hoặc nghiêng xe nhiều khi vào cua trên đường ướt dễ làm bánh trượt ngang."],
+["Vũng nước che ổ gà","Vũng nước có thể che ổ gà sâu, đá sắc hoặc nắp cống mất; nước bắn lên làm mờ tầm nhìn."],
+["Tầm nhìn kém","Mưa làm kính, mắt bị nhòe; người khác cũng khó nhìn thấy em hơn."]],
+phases:[
+["🧥 Trước khi đi",[
+["Chuẩn bị áo mưa gọn, sáng màu","Áo mưa không che mắt, không dài chạm bánh xe. Không che ô khi đi xe."],
+["Kiểm tra lốp và phanh","Lốp mòn thoát nước kém, phanh yếu càng nguy hiểm khi đường ướt."],
+["Bật đèn khi trời tối, mưa to","Giúp em nhìn rõ hơn và giúp người khác thấy em."]]],
+["🌧️ Khi đi trên đường ướt",[
+["Giảm tốc","Đi chậm hơn hẳn so với ngày khô ráo."],
+["Tăng gấp đôi khoảng cách","Giữ khoảng cách với xe trước ít nhất gấp đôi bình thường."],
+["Phanh sớm, nhẹ, đều cả hai phanh","Tránh bóp phanh gấp; giảm tốc trước khi vào cua, không phanh trong cua."],
+["Tránh vạch sơn, nắp cống, vệt dầu","Nếu phải đi qua, giữ xe thẳng, không phanh, không nghiêng."]]],
+["⛈️ Khi mưa quá to",[
+["Tìm chỗ trú an toàn","Dừng ở mái hiên, nhà chờ; không trú dưới gốc cây to hay cột điện khi có sấm sét."],
+["Gọi báo nếu muộn","Đến muộn vài phút tốt hơn nhiều so với ngã xe trên đường trơn."]]]],
+mistakes:[["\"Mưa tạnh rồi, đi như bình thường\"","Mặt đường vẫn trơn một lúc lâu sau khi tạnh mưa."],["\"Phanh mạnh cho nhanh dừng\"","Phanh gấp trên đường ướt dễ làm trượt bánh."],["\"Che ô cho đỡ ướt\"","Che ô khi đi xe bị cấm và làm mất thăng bằng, che tầm nhìn."]]},
+
+T05:{slogan:["KHÔNG DÀN HÀNG · KHÔNG ĐIỆN THOẠI","NÓI KHÔNG VỚI ĐUA XE"],
+risks:[
+["Dàn hàng ngang chiếm đường","Ba xe đi song song chiếm gần hết phần đường, xe khác phải lách, dễ va chạm từ phía sau. Luật cấm đi xe dàn hàng ngang."],
+["Va chạm giữa các xe trong nhóm","Đi sát nhau để nói chuyện, chỉ một bạn lảo đảo là cả nhóm ngã theo."],
+["\"Mù\" trong vài giây vì điện thoại","Ở 25 km/h, 2 giây nhìn điện thoại là khoảng 14 m xe đi mà không có ai quan sát."],
+["Buông một tay để cầm điện thoại","Không giữ chắc tay lái, không phanh kịp bằng cả hai tay."],
+["Đua xe tự phát","Tốc độ cao, tranh nhau vượt, không còn quan sát. Đua xe trái phép bị nghiêm cấm và có thể gây tai nạn rất nặng."],
+["Áp lực nhóm","Sợ bị chê \"nhát\" khiến nhiều bạn làm theo dù biết là nguy hiểm."]],
+phases:[
+["🗺️ Trước khi đi cùng nhau",[
+["Thống nhất tuyến đường, điểm hẹn","Hẹn gặp ở quán hoặc cổng nhà để không cần nói chuyện khi đang lái."],
+["Cất điện thoại","Để điện thoại ở chế độ im lặng trong cặp hoặc túi."]]],
+["🚲 Khi đang đi",[
+["Đi hàng một, giữ khoảng cách","Mỗi người một vị trí, đủ chỗ để phanh và tránh."],
+["Không dùng điện thoại","Cần nghe máy, xem bản đồ thì tấp vào lề an toàn, dừng hẳn rồi mới dùng."],
+["Không đeo tai nghe","Em cần nghe tiếng còi, tiếng xe để phản ứng."]]],
+["🗣️ Khi bị rủ đua, dàn hàng",[
+["Từ chối rõ ràng, vui vẻ","\"Thôi, gặp nhau ở quán nhé, đi bình thường thôi\"."],
+["Tách khỏi nhóm đang đua","Đi chậm lại, để các bạn đi trước. Không bám theo."],
+["Nhắc bạn bằng thái độ tôn trọng","Không trêu chọc, không giật điện thoại của bạn khi đang đi."]]]],
+mistakes:[["\"Liếc điện thoại một chút thôi\"","Một chút cũng đủ để không thấy người qua đường."],["\"Đường vắng thì đua không sao\"","Đường vắng vẫn có người, xe bất ngờ từ ngõ, nhà dân."],["\"Từ chối thì mất lòng bạn\"","Bạn tốt muốn nhau về nhà an toàn."]]},
+
+T06:{slogan:["KHÔNG THẤY TÀI XẾ TRONG GƯƠNG","TÀI XẾ KHÔNG THẤY EM"],
+risks:[
+["Vùng điểm mù quanh xe lớn","Sát hai bên thân, ngay trước đầu và sau đuôi xe tải, xe buýt là những vùng tài xế không nhìn thấy qua gương và cửa kính."],
+["Bánh sau quét vào phía trong khi rẽ","Xe dài khi rẽ phải, bánh sau đi lệch vào phía trong so với bánh trước, có thể cuốn người đi xe đạp bên cạnh vào gầm xe."],
+["Xe lấy đà ngược hướng","Xe tải thường lệch trái trước khi rẽ phải để có đủ góc quay, khiến người phía sau hiểu nhầm và chen lên bên phải."],
+["Khoảng trống \"bẫy\" bên phải","Khoảng trống bên phải xe đang chuẩn bị rẽ sẽ biến mất khi xe rẽ."],
+["Xe lùi, xe ra vào ngõ","Xe lùi có điểm mù phía sau rất lớn, tài xế phụ thuộc vào gương và tiếng báo."],
+["Luồng gió và bụi","Xe lớn chạy nhanh tạo luồng gió hút, xe đạp đi sát dễ mất thăng bằng."]],
+phases:[
+["👁️ Nhận biết xe sắp chuyển hướng",[
+["Nhìn xi nhan và bánh xe","Đèn xi nhan, bánh trước xoay hướng, xe giảm tốc và lệch làn là dấu hiệu xe sắp rẽ."],
+["Dùng mẹo gương chiếu hậu","Nếu em không nhìn thấy mặt tài xế trong gương của xe, tài xế cũng không thấy em."]]],
+["🛑 Khi xe lớn chuẩn bị rẽ",[
+["Dừng phía sau, cách xa","Chờ xe rẽ xong hoàn toàn rồi mới đi tiếp."],
+["Không chen vượt bên phải","Tuyệt đối không đi vào khe giữa xe đang rẽ và lề đường."],
+["Không đứng sát đầu xe khi chờ đèn","Đứng lùi lại phía sau, trong tầm nhìn gương của tài xế."]]],
+["🚌 Khi đi gần xe lớn trên đường",[
+["Không đi song song lâu","Giảm tốc để đi phía sau, hoặc vượt nhanh ở nơi được phép khi đủ an toàn."],
+["Tăng khả năng được nhìn thấy","Bật đèn, mặc áo sáng màu, có phản quang khi trời tối."],
+["Tránh xa xe đang lùi","Dừng lại, chờ xe lùi xong."]]]],
+mistakes:[["\"Tài xế chắc chắn thấy mình\"","Xe càng lớn, vùng điểm mù càng rộng."],["\"Bên phải còn trống, vượt nhanh\"","Khoảng trống đó sẽ bị bánh sau quét qua khi xe rẽ."],["\"Xe nhỏ thì được ưu tiên\"","Không có quy định nào như vậy; hãy chủ động tránh."]]},
+
+T07:{slogan:["ĐÚNG CHUẨN · VỪA ĐẦU","CÀI QUAI ĐÚNG CÁCH"],
+risks:[
+["Chấn thương đầu","Chấn thương sọ não là nguyên nhân hàng đầu gây tử vong và di chứng nặng trong tai nạn xe hai bánh."],
+["Mũ kém chất lượng","Mũ \"thời trang\" mỏng, không có lớp xốp hấp thụ va đập, vỏ giòn, dễ vỡ, gần như không bảo vệ được đầu."],
+["Mũ không cài quai","Khi ngã, mũ văng ra trước khi đầu chạm đất."],
+["Mũ quá rộng hoặc đội lệch","Mũ xoay, lệch khi va chạm, để hở trán và thái dương."],
+["Mũ đã bị va đập","Lớp xốp bên trong đã bị nén, không còn khả năng hấp thụ lực dù bên ngoài trông vẫn lành."],
+["Chủ quan vì đường ngắn","Nhiều vụ tai nạn xảy ra ngay gần nhà, trên đường quen thuộc."]],
+phases:[
+["🛍️ Khi chọn mũ",[
+["Tìm tem hợp quy","Mũ có tem hợp quy (dấu CR), thông tin nhà sản xuất rõ ràng."],
+["Kiểm tra cấu tạo","Vỏ cứng, lớp xốp dày bên trong, quai và khóa chắc chắn."],
+["Thử cho vừa đầu","Đội vào, lắc đầu mà mũ không xoay, không quá chật gây đau."]]],
+["⛑️ Mỗi lần đội mũ",[
+["Đội ngay ngắn","Vành mũ trên lông mày khoảng 2 ngón tay, không đẩy ra sau gáy."],
+["Cài quai sát cằm","Quai chỉ luồn vừa 1 đến 2 ngón tay. Cài trước khi xe chạy."],
+["Không lót thêm vật dày","Mũ len, mũ áo khoác dày làm mũ bảo hiểm không ôm đầu."]]],
+["🧽 Bảo quản và thay mũ",[
+["Để nơi khô ráo, tránh nắng gắt","Nhiệt độ cao làm lớp xốp và vỏ nhanh xuống cấp."],
+["Thay mũ sau va đập mạnh","Kể cả khi bên ngoài vẫn lành."],
+["Nhắc người ngồi sau","Người được chở cũng phải đội mũ đạt chuẩn, cài quai."]]]],
+mistakes:[["\"Đội tạm, không cần cài quai\"","Mũ không cài quai gần như vô dụng khi ngã."],["\"Mũ nào cũng được, miễn đẹp\"","Mũ không đạt chuẩn không bảo vệ được đầu."],["\"Đường gần thì không cần đội\"","Tai nạn không chọn quãng đường dài hay ngắn."]]},
+
+T08:{slogan:["XE CÓ DẤU HIỆU HỎNG","DỪNG LẠI · BÁO NGƯỜI LỚN"],
+risks:[
+["Phanh yếu, phanh lỏng","Quãng đường dừng dài ra, không kịp dừng khi có người hoặc xe xuất hiện bất ngờ."],
+["Lốp non, lốp mòn, lốp phồng","Lốp có thể xì, nổ hoặc tuột khi đang chạy, xe lắc và mất lái, nhất là khi cua hoặc phanh."],
+["Xích lỏng, hay tuột","Xích tuột khi đang đạp mạnh, nhất là lúc qua đường, làm người lái mất đà và ngã."],
+["Đèn, còi hỏng","Ban đêm người khác không thấy em; không thể cảnh báo khi cần."],
+["Pin, ắc quy quá nhiệt","Mùi khét, pin nóng bất thường là dấu hiệu nguy cơ chập cháy."],
+["Tâm lý \"cố về rồi sửa\"","Nguy cơ tích lũy trên suốt quãng đường còn lại."]],
+phases:[
+["🔍 Kiểm tra 1 phút trước khi đi",[
+["Phanh","Dắt xe, bóp từng phanh: bánh phải bị giữ chặt."],
+["Lốp","Bóp thử độ căng, nhìn xem có phồng, nứt, mòn trơn không."],
+["Đèn, còi, xích, pin","Bật đèn, bấm còi, xem xích có chùng không, mức pin đủ cho quãng đường."]]],
+["⚠️ Khi phát hiện hỏng giữa đường",[
+["Giảm tốc và dừng ở nơi an toàn","Sát lề phải, nơi dễ thấy, không ở khúc cua hay đầu nút giao."],
+["Không tiếp tục điều khiển","Phanh yếu hoặc lốp hư thì không đi tiếp, kể cả đi chậm."],
+["Tắt nguồn nếu xe điện có mùi khét","Tránh xa xe, không đổ nước vào pin, không tự tháo pin."]]],
+["📞 Sau đó",[
+["Báo bố mẹ, người lớn, nhà trường","Người lớn sẽ đến hỗ trợ hoặc đưa đón."],
+["Dắt xe đến tiệm sửa gần nhất","Dắt bộ trên lề, không nhờ người khác kéo, đẩy xe."],
+["Bảo dưỡng định kỳ","Thay má phanh, lốp, xích khi đã mòn."]]]],
+mistakes:[["\"Đi chậm về nhà rồi sửa\"","Phanh hỏng thì đi chậm cũng không dừng kịp khi có người lao ra."],["\"Dùng chân phanh tạm\"","Dễ chấn thương chân và mất thăng bằng."],["\"Tự tháo sửa pin\"","Có nguy cơ điện giật, chập cháy."]]},
+
+T09:{slogan:["XE BÊN CẠNH DỪNG","EM CŨNG DỪNG · KHÔNG VƯỢT"],
+risks:[
+["Người đi bộ bị che khuất","Xe dừng trước vạch kẻ đường để nhường người đi bộ, nhưng chính chiếc xe đó che người đi bộ khỏi tầm mắt của em."],
+["Vượt xe đang dừng","Vượt lên khi không thấy phía trước có thể đâm thẳng vào người vừa bước ra từ đầu xe."],
+["Trẻ em, người già","Trẻ em thấp, hay chạy, chưa ước lượng tốt tốc độ xe; người già đi chậm, dễ hoảng."],
+["Chủ quan vì làn mình trống","Làn trống không có nghĩa là không có người sắp bước vào."],
+["Ban đêm, người mặc áo tối","Người đi bộ rất khó nhìn thấy khi trời tối hoặc mưa."],
+["Hành khách xe buýt","Người xuống xe buýt thường đi vòng ra trước đầu xe để qua đường."]],
+phases:[
+["🔭 Khi đến gần vạch kẻ đường",[
+["Giảm tốc kể cả khi chưa thấy người","Nhìn xa để phát hiện vạch kẻ, biển báo, trường học."],
+["Đọc hành vi xe bên cạnh","Xe khác chạy chậm dần hoặc dừng là tín hiệu có người phía trước."]]],
+["🛑 Khi có người đi bộ",[
+["Dừng lại, nhường đường","Chờ người đi bộ qua hết vạch kẻ."],
+["Không vượt xe đang dừng","Xe bên cạnh dừng thì em cũng dừng."],
+["Không bấm còi giục, không đi vòng sau lưng","Người đi bộ có thể dừng hoặc lùi lại bất ngờ."]]],
+["✅ Trước khi đi tiếp",[
+["Quan sát lại","Có thể còn người khác đang chuẩn bị qua."],
+["Tăng tốc nhẹ nhàng","Không vội bù thời gian."],
+["Khi em đi bộ","Qua đường ở vạch kẻ, nhìn hai phía, giao tiếp bằng mắt với người lái."]]]],
+mistakes:[["\"Làn mình trống thì cứ đi\"","Người đi bộ có thể bước ra từ đầu xe bên cạnh."],["\"Người đi bộ phải tránh xe\"","Người lái phải nhường người đi bộ trên vạch kẻ."],["\"Bấm còi để họ đi nhanh\"","Người đi bộ hoảng sẽ có hành động khó đoán."]]},
+
+T10:{slogan:["NHÌN · BÁO · GIẢM · RẼ","CHỈ RẼ KHI AN TOÀN"],
+risks:[
+["Chuyển hướng đột ngột","Không báo hiệu, xe phía sau không kịp giảm tốc và đâm vào."],
+["Cắt ngang nhiều luồng xe","Từ sát lề phải rẽ thẳng sang trái phải băng qua nhiều luồng xe với tốc độ khác nhau."],
+["Xe ngược chiều","Khó ước lượng tốc độ xe đang đến từ phía trước khi rẽ trái."],
+["Xe phía sau đang vượt","Bật xi nhan nhưng không quan sát, xe đang vượt có thể va vào khi em chuyển hướng."],
+["Người, xe trong ngõ","Đầu ngõ thường có tầm nhìn hạn chế."],
+["Tín hiệu sai","Quên tắt xi nhan khiến người khác hiểu nhầm em sắp rẽ."]],
+phases:[
+["1️⃣ Nhìn",[
+["Quan sát phía sau và hai bên","Nhìn gương và quay đầu nhanh để kiểm tra vùng gương không thấy."],
+["Quan sát phía trước","Xe ngược chiều, người đi bộ, xe trong ngõ."]]],
+["2️⃣ Báo",[
+["Bật xi nhan hoặc giơ tay sớm","Báo hướng từ trước khi rẽ một khoảng an toàn để người khác kịp biết."]]],
+["3️⃣ Giảm",[
+["Giảm tốc, chuyển dần vị trí","Chuyển làn từng bước khi có đủ khoảng trống. Đường đông: dừng sát lề phải, dắt xe qua đường khi an toàn."]]],
+["4️⃣ Rẽ",[
+["Nhường xe ngược chiều và người đi bộ","Không chắc chắn thì chờ."],
+["Rẽ với tốc độ chậm","Không cắt góc, không lấn làn ngược chiều."],
+["Tắt xi nhan sau khi rẽ","Tránh làm người khác hiểu nhầm."]]]],
+mistakes:[["\"Bật xi nhan là an toàn rồi\"","Xi nhan chỉ là thông báo, vẫn phải quan sát."],["\"Cắt ngang cho nhanh\"","Cắt nhiều luồng xe cùng lúc rất dễ va chạm."],["\"Đi quá ngõ thì quay đầu ngay\"","Phanh gấp, quay đầu đột ngột gây va chạm từ phía sau."]]}
+};
+
 const VERSION="1.0 (bản thử nghiệm)", REVIEW="Đã duyệt.";
 const store={get(k){try{return JSON.parse(localStorage.getItem('hts360_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('hts360_'+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s), app=$('#app');
@@ -815,6 +1074,31 @@ function intro(){
   };
 }
 
+/* ====== Tranh tuyên truyền (tự vẽ) ====== */
+function POSTER(id,k){
+  const d=DATA.find(x=>x.id===id),e=EXT[id],c=d.color,u='p'+id+(k||'');
+  const cop=COP(k%3===1?'stop':k%3===2?'ok':'wave').replace('<svg ',`<svg x="8" y="34" width="150" height="242" `);
+  const L=e.slogan.map((t,i)=>{const fs=Math.min(27,Math.floor(196/(t.length*.62)));return `<text x="282" y="${i?178:128}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${i?'#fff':'#facc15'}" font-family="system-ui,sans-serif" stroke="#0f172a" stroke-width="${i?0:.6}" paint-order="stroke">${esc(t)}</text>`}).join('');
+  return `<svg class="poster" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tranh tuyên truyền ${id}">
+  <defs><radialGradient id="${u}g" cx="30%" cy="60%" r="80%"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#061a40"/></radialGradient></defs>
+  <rect width="400" height="280" fill="url(#${u}g)"/>
+  <g class="rays" style="transform-origin:90px 170px">${Array.from({length:12},(_,i)=>`<path d="M90 170 L${90+520*Math.cos(i*Math.PI/6)} ${170+520*Math.sin(i*Math.PI/6)} L${90+520*Math.cos(i*Math.PI/6+.18)} ${170+520*Math.sin(i*Math.PI/6+.18)}Z" fill="#fff" opacity=".07"/>`).join('')}</g>
+  <rect x="6" y="6" width="388" height="268" rx="16" fill="none" stroke="#facc15" stroke-width="5" stroke-dasharray="18 8"/>
+  <rect x="0" y="0" width="400" height="34" fill="#b91c1c"/><text x="200" y="23" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="system-ui" letter-spacing="1">VÌ AN TOÀN CỦA EM · ${id}</text>
+  ${cop}
+  <rect x="168" y="92" width="226" height="104" rx="14" fill="#0f172a" opacity=".55"/>${L}
+  <text x="282" y="226" text-anchor="middle" font-size="30">${d.icon}</text>
+  <rect x="174" y="240" width="216" height="26" rx="13" fill="#facc15"/><text x="282" y="258" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a" font-family="system-ui">Hành trình an toàn 360°</text>
+  <g class="siren"><rect x="350" y="48" width="18" height="10" rx="4" fill="#ef4444"/><rect x="368" y="48" width="18" height="10" rx="4" fill="#3b82f6"/></g></svg>`;
+}
+function posterStrip(){return `<div class="pstrip" id="pstrip">${DATA.map((d,i)=>`<button class="pcard" onclick="Snd.play('tap');go('${d.id}')">${POSTER(d.id,i)}</button>`).join('')}</div><div class="pdots" id="pdots">${DATA.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}
+function autoStrip(){const s=$('#pstrip');if(!s)return;clearInterval(window._ps);let i=0,user=false;
+  s.addEventListener('touchstart',()=>user=true,{passive:true});
+  s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/s.clientWidth);document.querySelectorAll('#pdots i').forEach((d,j)=>d.classList.toggle('on',j===k));},{passive:true});
+  window._ps=setInterval(()=>{if(!document.body.contains(s)){clearInterval(window._ps);return}if(user)return;i=(Math.round(s.scrollLeft/s.clientWidth)+1)%DATA.length;s.scrollTo({left:i*s.clientWidth,behavior:'smooth'})},3500);}
+function revealAll(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+function flip(el){el.classList.toggle('open');Snd.play(el.classList.contains('open')?'pick':'tap')}
+
 /* ====== Trang chủ ====== */
 function home(){
   document.documentElement.style.removeProperty('--c');
@@ -828,15 +1112,16 @@ function home(){
   <div class="stats"><div class="stat"><b>10</b><span>tình huống</span></div><div class="stat"><b>200</b><span>câu hỏi</span></div><div class="stat"><b>${done}/10</b><span>em đã làm</span></div></div>
   <div class="badgebar"><svg class="shield" viewBox="0 0 46 52"><path d="M23 2 L44 9 V26 Q44 42 23 50 Q2 42 2 26 V9Z" fill="#0b3d91" stroke="#facc15" stroke-width="3"/><text x="23" y="33" text-anchor="middle" font-size="20">${lv[1]}</text></svg>
    <div style="flex:1"><div class="lv">${lv[0]}</div><small>Tổng điểm cao nhất: ${total}/200</small><div class="prog"><i style="width:${total/2}%"></i></div></div></div>
+  <h2 class="sec">Góc tuyên truyền của chú CSGT</h2>${posterStrip()}
   <h2 class="sec">Chọn tình huống</h2>
   <div class="grid">${DATA.map((d,i)=>`<button class="tile" style="--c:${d.color};--d:${i*.4}s;animation-delay:${i*.06}s" onclick="Snd.play('tap');go('${d.id}')">
     <div class="pic">${IL[d.id]||''}</div><span class="num">${i+1} · ${d.id}</span>${best[i]!=null?`<span class="done">★ ${best[i]}/20</span>`:''}
     <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 20 câu</div></div></button>`).join('')}</div>
-  <div class="note copnote">${COP('calm')}<div><b>Chú cảnh sát hướng dẫn cách học:</b> mở một tình huống, đọc lần lượt <i>Tình huống → Nguy cơ → Cách xử lý</i>, rồi làm bài <i>Kiểm tra</i>. Nộp bài để biết câu nào đúng, câu nào sai và vì sao. Mỗi lần làm lại, câu hỏi và đáp án được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
+  <div class="note copnote">${COP('calm')}<div><b>Chú cảnh sát hướng dẫn cách chơi:</b> chọn một tình huống. Màn 1 <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 20 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần chơi lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
   <div class="note warn"><b>Quyền riêng tư:</b> trang không yêu cầu tên, không gửi dữ liệu đi đâu và không có bảng xếp hạng. Điểm và huy hiệu chỉ được lưu trên chính điện thoại này.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
   <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;
   let ti=0;clearInterval(window._tip);window._tip=setInterval(()=>{const b=$('#bub');if(!b){clearInterval(window._tip);return}ti=(ti+1)%TIPS.length;b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=TIPS[ti]},3800);
-  window.scrollTo(0,0);
+  autoStrip();window.scrollTo(0,0);
 }
 function resetAll(){if(confirm('Xóa toàn bộ điểm đã lưu trên máy này?')){DATA.forEach(d=>localStorage.removeItem('hts360_'+d.id));home()}}
 
@@ -859,7 +1144,7 @@ function situation(id){
   const d=DATA.find(x=>x.id===id); if(!d) return home();
   clearInterval(window._tip);cur=d; tab='game'; seen=new Set(['game']); found=new Set(); const i=DATA.indexOf(d);
   document.documentElement.style.setProperty('--c',d.color);
-  app.innerHTML=`<div class="topbar"><button class="back" onclick="Snd.play('tap');location.hash=''">← Danh sách</button><span class="code">${d.id} · Tình huống ${i+1}/10</span></div>
+  app.innerHTML=`<div class="topbar"><button class="back" onclick="Snd.play('tap');location.hash=''">← Danh sách</button><span class="code">${d.id} · Tình huống ${i+1}/10</span><span class="lightbar"><i></i><i></i></span></div>
   <div class="wrap fade">
    <div class="steps">${TABS.map(([k,e,l])=>`<button data-k="${k}" onclick="setTab('${k}')"><span class="e">${e}</span>${l}</button>`).join('')}</div>
    <div id="pane"></div></div>`;
@@ -886,9 +1171,16 @@ function renderTab(){
   }
   if(tab==='desc') p.innerHTML=`<div class="panel fade"><div class="scene">${IL[d.id]||''}</div><h3>📖 Mô tả tình huống</h3>${d.desc.map(x=>`<p>${esc(x)}</p>`).join('')}
     ${copSay('Câu hỏi của chú','Nếu em là nhân vật trong tình huống, em sẽ làm gì? Nghĩ trước rồi xem tiếp phần Nguy cơ nhé!','wave')}${meta}${nav('risk','Xem nguy cơ')}</div>`;
-  if(tab==='risk') p.innerHTML=`<div class="panel fade"><h3>⚠️ Nguy cơ nguy hiểm</h3><ul class="lst risk">${li(d.risks)}</ul>${copSay('Chú nhắc','Nhận ra nguy cơ sớm là bước đầu tiên để an toàn. Giờ xem cách xử lý nhé!','stop')}${nav('act','Xem cách xử lý')}</div>`;
-  if(tab==='act') p.innerHTML=`<div class="panel fade"><h3>✅ Cách xử lý an toàn</h3><ul class="lst act">${li(d.actions)}</ul>
-    ${copSay('Ghi nhớ',esc(d.tip),'ok')}${nav('quiz','Vào thi đấu 20 câu')}</div>`;
+  if(tab==='risk'){const e=EXT[d.id];p.innerHTML=`<div class="panel fade"><h3>⚠️ Nguy cơ nguy hiểm</h3>
+    <div class="alarm"><span class="beacon"></span>CẢNH BÁO: ${e.risks.length} nguy cơ trong tình huống ${d.id}</div>
+    ${e.risks.map(([h,x],i)=>`<div class="rcard reveal" style="transition-delay:${(i%3)*.08}s"><div class="rn">${i+1}</div><div><b>${esc(h)}</b><p>${esc(x)}</p></div></div>`).join('')}
+    <h3 style="margin-top:18px">🤔 Đúng hay sai? <small class="sub">Chạm vào thẻ để lật</small></h3>
+    <div class="flips">${e.mistakes.map(([m,w])=>`<button class="flipc reveal" onclick="flip(this)"><span class="fr"><span class="ft">Có người nói:</span>${esc(m)}<span class="tap">👆 Lật thẻ</span></span><span class="bk"><span class="ft">❌ SAI</span>${esc(w)}</span></button>`).join('')}</div>
+    ${copSay('Chú nhắc','Nhận ra nguy cơ sớm là bước đầu tiên để an toàn. Giờ xem cách xử lý chi tiết nhé!','stop')}${nav('act','Xem cách xử lý')}</div>`;revealAll();}
+  if(tab==='act'){const e=EXT[d.id];p.innerHTML=`<div class="panel fade"><div class="pbig">${POSTER(d.id,DATA.indexOf(d))}</div><h3>✅ Cách xử lý an toàn</h3>
+    <div class="tline">${e.phases.map(([ph,items],k)=>`<div class="phase reveal"><div class="ph">${ph}</div>${items.map(([h,x])=>`<div class="pitem"><b>✔ ${esc(h)}</b><p>${esc(x)}</p></div>`).join('')}</div>`).join('')}</div>
+    <h3 style="margin-top:16px">📌 Tóm tắt hành động</h3><ul class="lst act">${li(d.actions)}</ul>
+    ${copSay('Ghi nhớ',esc(d.tip),'ok')}${nav('quiz','Vào thi đấu 20 câu')}</div>`;revealAll();}
   if(tab==='quiz') quizIntro();
 }
 function huntTap(ev){
