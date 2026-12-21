@@ -1405,7 +1405,7 @@ function certProgress(){const n=passedIds().length;
 /* Vẽ giấy chứng nhận (SVG, khổ A4 ngang) */
 function certSVG(c){const W=1123,H=794,G='#b8860b',R='#b91c1c',N='#0b3d91',x=t=>esc(t);
   const star=(cx,cy,r,f)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${f}"/>`};
-  const nameSize=Math.max(28,Math.min(54,1000/Math.max(10,c.name.length)));
+  const nameSize=Math.max(24,Math.min(46,850/Math.max(10,c.name.length)));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif">
   <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d4a017"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
