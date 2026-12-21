@@ -21,6 +21,7 @@ button{font:inherit;cursor:pointer}
 
 /* ===== màn mở đầu ===== */
 #intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#1d4ed8,#0b3d91 45%,#041b44);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s,transform .5s}
+#intro .devc{position:absolute;right:12px;bottom:10px;font-size:11px;font-weight:700;opacity:.7;letter-spacing:.3px}
 #intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
 #intro .tl{display:flex;gap:10px;background:#0f172a;padding:10px 14px;border-radius:40px;box-shadow:0 0 0 4px #334155,0 10px 30px rgba(0,0,0,.5);margin:8px 0 18px}
 #intro .tl i{width:34px;height:34px;border-radius:50%;background:#1e293b;transition:.2s}
@@ -1090,7 +1091,7 @@ function intro(){
    <h1>Hành trình<br><span>an toàn 360°</span></h1><p>Chú cảnh sát giao thông sẽ cùng em đi qua 10 tình huống trên đường đến trường.</p>
    <div class="count" id="cnt"></div>
    <button class="go" id="goBtn">🚦 Xuất phát!</button>
-   <label class="opts"><input type="checkbox" id="wantMusic"> Bật nhạc nền</label>`;
+   <label class="opts"><input type="checkbox" id="wantMusic"> Bật nhạc nền</label><div class="devc">Phát triển bởi VHĐ</div>`;
   d.querySelector('svg').classList.add('cop');d.querySelector('svg').style.width='150px';
   document.body.appendChild(d);
   $('#goBtn').onclick=()=>{
