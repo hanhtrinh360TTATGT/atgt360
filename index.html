@@ -111,7 +111,7 @@ h2.sec:before{content:"";width:6px;height:22px;border-radius:3px;background:var(
 .banner h1{margin:0;font-size:24px;line-height:1.2}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{font-size:12px;background:#f1f5f9;border-radius:999px;padding:3px 10px;color:#334155;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}
 .steps button{border:0;border-radius:16px;padding:8px 4px;background:#fff;font-weight:800;font-size:12px;color:#334155;box-shadow:0 2px 8px rgba(15,23,42,.08);display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s;position:relative}
 .steps button .e{font-size:22px;line-height:1.1}
 .steps button.on{background:var(--c);color:#fff;transform:translateY(-3px);box-shadow:0 8px 16px rgba(15,23,42,.2)}
@@ -192,7 +192,7 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:26px}
 @keyframes tlr{0%,40%{fill:#ef4444}41%,100%{fill:#3f1d1d}}
 @keyframes tly{0%,40%{fill:#3a2f0b}41%,50%{fill:#facc15}51%,90%{fill:#3a2f0b}91%,100%{fill:#facc15}}
 @keyframes tlg{0%,50%{fill:#123d22}51%,90%{fill:#22c55e}91%,100%{fill:#123d22}}
-.steps{grid-template-columns:repeat(5,1fr)!important}
+.steps{grid-template-columns:repeat(6,1fr)!important}
 .mission{background:#f1f5f9;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:10px}
 .hunt{position:relative;border-radius:18px;overflow:hidden;cursor:crosshair;box-shadow:0 0 0 4px var(--c),0 10px 22px rgba(15,23,42,.18);touch-action:manipulation}
 .hunt svg{display:block;width:100%;height:auto}
@@ -1165,11 +1165,11 @@ T08:[[168,138,24,"Phanh lỏng: không tiếp tục đi xe"],[121,214,26,"Lốp 
 T09:[[272,88,26,"Hai em nhỏ đang qua đường, bị xe ô tô che khuất"],[203,84,38,"Xe ô tô dừng trước vạch: dấu hiệu có người qua đường"]],
 T10:[[350,118,34,"Xe ngược chiều đang đến khi em rẽ trái"],[55,173,40,"Xe phía sau có thể đang vượt"]]};
 let cur=null, tab='game', quiz=null, seen=new Set(), found=new Set();
-const TABS=[['game','🎮','Tìm nguy cơ'],['desc','📖','Tình huống'],['risk','⚠️','Nguy cơ'],['act','✅','Xử lý'],['quiz','🏁','Thi đấu']];
+const TABS=[['video','🎬','Video'],['game','🎮','Tìm nguy cơ'],['desc','📖','Tình huống'],['risk','⚠️','Nguy cơ'],['act','✅','Xử lý'],['quiz','🏁','Thi đấu']];
 function go(id){location.hash=id}
 function situation(id){
   const d=DATA.find(x=>x.id===id); if(!d) return home();
-  clearInterval(window._tip);cur=d; tab='game'; seen=new Set(['game']); found=new Set(); const i=DATA.indexOf(d);
+  clearInterval(window._tip);cur=d; tab='video'; seen=new Set(['video']); found=new Set(); const i=DATA.indexOf(d);
   document.documentElement.style.setProperty('--c',d.color);
   app.innerHTML=`<div class="topbar"><button class="back" onclick="Snd.play('tap');location.hash=''">← Danh sách</button><span class="code">${d.id} · Tình huống ${i+1}/10</span><span class="lightbar"><i></i><i></i></span></div>
   <div class="wrap fade">
@@ -1188,6 +1188,16 @@ function renderTab(){
     <tr><td>Mã tình huống</td><td>${d.id}</td></tr><tr><td>Cấp học</td><td>THCS (lớp 8, 9) và THPT (lớp 10–12)</td></tr>
     <tr><td>Loại phương tiện</td><td>${esc(d.vehicle)}</td></tr><tr><td>Căn cứ pháp lý</td><td>${d.legal.map(esc).join('<br>')}</td></tr>
     <tr><td>Phiên bản</td><td>${VERSION}</td></tr><tr><td>Ngày duyệt</td><td>${REVIEW}</td></tr></table></details>`;
+  if(tab==='video'){
+    p.innerHTML=`<div class="panel fade"><h3>🎬 Video tuyên truyền · ${d.id}</h3>
+     <video id="vid" controls playsinline preload="metadata" src="video/${d.id}.mp4" style="display:block;width:100%;max-height:72vh;border-radius:18px;background:#000;margin:6px auto 10px"></video>
+     <p class="hint">▶️ Xem video khoảng 1 phút, sau đó vào chơi <b>Tìm nguy cơ</b> nhé! Video đã xem một lần khi có mạng sẽ xem lại được cả khi không có mạng.</p>
+     ${nav('game','🎮 Chơi Tìm nguy cơ')}</div>`;
+    const v=$('#vid');let was=false;
+    v.addEventListener('play',()=>{if(Snd.music){was=true;Snd.setMusic(false);syncBtns();}});
+    const back=()=>{if(was){was=false;Snd.setMusic(true);syncBtns();}};
+    v.addEventListener('pause',back);v.addEventListener('ended',back);
+  }
   if(tab==='game'){const H=HOT[d.id]||[];
     p.innerHTML=`<div class="panel fade"><h3>🎮 Màn 1 · Tìm nguy cơ</h3>
      <div class="mission"><b>${d.icon} ${esc(d.title)}.</b> ${esc(d.desc[0])}</div>
