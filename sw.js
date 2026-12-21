@@ -1,5 +1,5 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v9';
+const CACHE = 'atgt360-v10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -8,7 +8,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VCACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Video: tải trọn file một lần rồi lưu, phát lại từ bộ nhớ (hỗ trợ tua bằng Range) để xem được khi không có mạng
-const VCACHE = 'atgt360-video-v1';
+const VCACHE = 'atgt360-video-v2';
 async function videoResponse(req) {
   const url = new URL(req.url); url.search = '';
   const c = await caches.open(VCACHE);
