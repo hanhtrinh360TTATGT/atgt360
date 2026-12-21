@@ -1,14 +1,32 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v4';
+const CACHE = 'atgt360-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VCACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// Video: tải trọn file một lần rồi lưu, phát lại từ bộ nhớ (hỗ trợ tua bằng Range) để xem được khi không có mạng
+const VCACHE = 'atgt360-video-v1';
+async function videoResponse(req) {
+  const url = new URL(req.url); url.search = '';
+  const c = await caches.open(VCACHE);
+  let res = await c.match(url.href);
+  if (!res) {
+    try { const full = await fetch(url.href); if (full.ok && full.status === 200) { await c.put(url.href, full.clone()); res = full; } else return full; }
+    catch (err) { return fetch(req); }
+  }
+  const range = req.headers.get('range');
+  const blob = await res.blob();
+  if (!range) return new Response(blob, {status: 200, headers: {'Content-Type': 'video/mp4', 'Content-Length': blob.size, 'Accept-Ranges': 'bytes'}});
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  const start = m && m[1] ? +m[1] : 0, end = m && m[2] ? Math.min(+m[2], blob.size - 1) : blob.size - 1;
+  return new Response(blob.slice(start, end + 1), {status: 206, headers: {'Content-Type': 'video/mp4', 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${blob.size}`, 'Accept-Ranges': 'bytes'}});
+}
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (/\/video\/T\d\d\.mp4$/.test(new URL(e.request.url).pathname)) { e.respondWith(videoResponse(e.request)); return; }
   // Trang chính: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
   if (e.request.mode === 'navigate') {
     e.respondWith(fetch(e.request).then(res => {
