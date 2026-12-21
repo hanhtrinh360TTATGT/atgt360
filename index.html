@@ -137,7 +137,7 @@ ul.act{counter-reset:a}ul.act li{background:#f0fdf4}ul.act li:before{counter-inc
 .pform{display:grid;gap:10px}.pform label{display:grid;gap:4px;font-weight:800;font-size:14px;color:#334155}
 .pform input{font:inherit;font-weight:600;padding:12px 14px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc}.pform input:focus{outline:none;border-color:var(--c);background:#fff}
 .certbar{background:linear-gradient(135deg,#fff7d6,#fde68a);border:2px solid #facc15;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px}.certbar .prog{margin-top:8px}
-.certhome{margin-top:14px}.certhome .certbar{margin-top:0}
+.certhome{margin-top:14px}.lookhome{margin-top:14px;border:2px solid #facc15}.lookhome h3{margin:0 0 4px}.certhome .certbar{margin-top:0}
 .certbox svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
 .lres{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}.lres.ok{background:#dcfce7;color:#14532d}.lres.bad{background:#fee2e2;color:#7f1d1d}
 @media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#cbox,#cbox *{visibility:visible}#cbox{position:fixed;inset:0}#cbox svg{width:100vw;height:100vh;box-shadow:none;border-radius:0}}
@@ -1218,9 +1218,10 @@ function home(){
    <div class="road"></div><span class="veh v1"><span class="flip">🛵</span></span><span class="veh v2">🚌</span><span class="veh v3"><span class="flip">🚲</span></span></header>
   <div class="wrap fade">
   <div class="stats"><div class="stat"><b>10</b><span>tình huống</span></div><div class="stat"><b>300</b><span>câu hỏi</span></div><div class="stat"><b>${done}/10</b><span>em đã làm</span></div></div>
+  <div class="panel lookhome"><h3>🔎 Tra cứu số giấy chứng nhận</h3><p class="hint">Nhập số giấy và họ tên ghi trên giấy để kiểm tra giấy chứng nhận có hợp lệ không.</p>${lookupForm('')}</div>
   <div class="badgebar"><svg class="shield" viewBox="0 0 46 52"><path d="M23 2 L44 9 V26 Q44 42 23 50 Q2 42 2 26 V9Z" fill="#0b3d91" stroke="#facc15" stroke-width="3"/><text x="23" y="33" text-anchor="middle" font-size="20">${lv[1]}</text></svg>
    <div style="flex:1"><div class="lv">${lv[0]}</div><small>Tổng điểm cao nhất: ${total}/300</small><div class="prog"><i style="width:${total/3}%"></i></div></div></div>
-  <div class="panel certhome">${certProgress()}<div class="next">${certOK()?'':`<button class="btn ghost" onclick="location.hash='CHUNGNHAN'">🎖️ Điều kiện nhận giấy</button>`}<button class="btn ghost" onclick="location.hash='TRACUU'">🔎 Tra cứu số giấy chứng nhận</button></div></div>
+  <div class="panel certhome">${certProgress()}<div class="next">${certOK()?'':`<button class="btn ghost" onclick="location.hash='CHUNGNHAN'">🎖️ Điều kiện nhận giấy</button>`}</div></div>
   <h2 class="sec">Góc tuyên truyền của chú CSGT</h2><div class="feat"><img src="${CURL.SCENE}" alt="Chú cảnh sát giao thông: Tham gia giao thông an toàn là bảo vệ chính bạn và cộng đồng"></div>${posterStrip()}
   <h2 class="sec">Chọn tình huống</h2>
   <div class="grid">${DATA.map((d,i)=>`<button class="tile" style="--c:${d.color};--d:${i*.4}s;animation-delay:${i*.06}s" onclick="Snd.play('tap');go('${d.id}')">
@@ -1228,7 +1229,7 @@ function home(){
     <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 30 câu</div></div></button>`).join('')}</div>
   <div class="note copnote">${COP('calm')}<div><b>Chú cảnh sát hướng dẫn cách chơi:</b> chọn một tình huống. Màn 1 <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 30 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần chơi lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
   <div class="note warn"><b>Quyền riêng tư:</b> họ tên, ngày sinh, lớp, trường chỉ dùng để in giấy chứng nhận và chỉ lưu trên chính điện thoại này. Trang không gửi dữ liệu đi đâu và không có bảng xếp hạng.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
-  <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;
+  <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;bindLookup();
   let ti=0;clearInterval(window._tip);window._tip=setInterval(()=>{const b=$('#bub');if(!b){clearInterval(window._tip);return}ti=(ti+1)%TIPS.length;b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=TIPS[ti]},3800);
   autoStrip();window.scrollTo(0,0);
 }
@@ -1460,18 +1461,22 @@ function certPage(){
     img.onerror=()=>toast('Máy chưa tải được ảnh, em dùng nút In nhé');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
   window.scrollTo(0,0)}
 
-function lookupPage(pre){
-  app.innerHTML=`<div class="topbar"><button class="back" onclick="location.hash=''">← Trang chủ</button><span class="code">🔎 Tra cứu giấy chứng nhận</span></div>
-  <div class="wrap fade"><div class="panel"><h3>🔎 Tra cứu số giấy chứng nhận</h3>
-   <p class="hint">Nhập số giấy chứng nhận và họ tên ghi trên giấy. Trang sẽ kiểm tra số giấy có khớp với họ tên, ngày sinh và thời điểm cấp hay không.</p>
-   <form id="lf" class="pform"><label>Số giấy chứng nhận<input name="code" required placeholder="HT-15082010-2612211430-ABCDE" value="${esc(pre||'')}" style="text-transform:uppercase"></label>
+function lookupForm(pre){return `<form id="lf" class="pform"><label>Số giấy chứng nhận<input name="code" required placeholder="HT-15082010-2612211430-ABCDE" value="${esc(pre||'')}" style="text-transform:uppercase"></label>
    <label>Họ và tên trên giấy<input name="name" required placeholder="Có dấu hoặc không dấu đều được"></label>
-   <div class="next"><button class="btn gold" type="submit">Kiểm tra</button></div></form><div id="lr"></div></div></div>`;
+   <div class="next"><button class="btn gold" type="submit">Kiểm tra</button></div></form><div id="lr"></div>`}
+function bindLookup(){
   $('#lf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),code=String(f.get('code')),name=String(f.get('name')),pc=parseCode(code),r=$('#lr');
     if(!pc){r.innerHTML=`<div class="lres bad">❌ Số giấy không đúng định dạng. Số giấy có dạng HT-ngày sinh-ngày giờ cấp-5 ký tự kiểm tra.</div>`;Snd.play('low');return}
     const ok=chk(name,pc.dob,pc.iss)===pc.sum;
     r.innerHTML=ok?`<div class="lres ok">✅ <b>Hợp lệ.</b> Giấy chứng nhận được cấp cho <b>${esc(name.toUpperCase())}</b>, ngày sinh <b>${pc.dobTxt}</b>, cấp lúc <b>${pc.issTxt}</b>.</div>`
       :`<div class="lres bad">❌ <b>Không khớp.</b> Số giấy không đúng với họ tên đã nhập, hoặc thông tin trên giấy đã bị sửa. Kiểm tra lại chính tả họ tên và số giấy.</div>`;Snd.play(ok?'win':'low')};
+}
+function lookupPage(pre){
+  app.innerHTML=`<div class="topbar"><button class="back" onclick="location.hash=''">← Trang chủ</button><span class="code">🔎 Tra cứu giấy chứng nhận</span></div>
+  <div class="wrap fade"><div class="panel"><h3>🔎 Tra cứu số giấy chứng nhận</h3>
+   <p class="hint">Nhập số giấy chứng nhận và họ tên ghi trên giấy. Trang sẽ kiểm tra số giấy có khớp với họ tên, ngày sinh và thời điểm cấp hay không.</p>
+${lookupForm(pre)}</div></div>`;
+  bindLookup();
   window.scrollTo(0,0)}
 
 function route(){const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(/^T\d\d$/.test(h)&&DATA.some(d=>d.id===h))situation(h);else if(h==='CHUNGNHAN')certPage();else if(h.startsWith('TRACUU'))lookupPage(h.split('=')[1]||'');else home()}
