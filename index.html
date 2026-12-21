@@ -140,7 +140,7 @@ ul.act{counter-reset:a}ul.act li{background:#f0fdf4}ul.act li:before{counter-inc
 .certhome{margin-top:14px}.lookhome{margin-top:14px;border:2px solid #facc15}.lookhome h3{margin:0 0 4px}.certhome .certbar{margin-top:0}
 .certbox svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
 .lres{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}.lres.ok{background:#dcfce7;color:#14532d}.lres.bad{background:#fee2e2;color:#7f1d1d}
-@media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#cbox,#cbox *{visibility:visible}#cbox{position:fixed;inset:0}#cbox svg{width:100vw;height:100vh;box-shadow:none;border-radius:0}}
+@media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#cbox,#cbox *{visibility:visible}#cbox{position:fixed;inset:0}#cbox svg{display:none}#cbox #cprint{display:block;width:100vw;height:100vh;object-fit:contain}}#cprint{display:none}
 .next{display:flex;gap:10px;margin-top:14px}
 .btn{border:0;border-radius:16px;padding:13px 16px;font-weight:900;background:var(--c);color:#fff;flex:1;box-shadow:0 5px 0 rgba(15,23,42,.35),0 10px 18px rgba(15,23,42,.15);transition:transform .1s}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(15,23,42,.35)}
@@ -1404,7 +1404,7 @@ function certProgress(){const n=passedIds().length;
    ${n>=NEED?`<div class="next"><button class="btn gold" onclick="Snd.play('tap');location.hash='CHUNGNHAN'">🎖️ Nhận giấy chứng nhận</button></div>`:`<div class="prog"><i style="width:${Math.min(100,n/NEED*100)}%"></i></div>`}</div>`}
 
 /* Vẽ giấy chứng nhận (SVG, khổ A4 ngang) */
-function certSVG(c){const W=1123,H=794,G='#b8860b',R='#b91c1c',N='#0b3d91',x=t=>esc(t);
+function certSVG(c,noCop){const W=1123,H=794,G='#b8860b',R='#b91c1c',N='#0b3d91',x=t=>esc(t);
   const star=(cx,cy,r,f)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${f}"/>`};
   const nameSize=Math.max(24,Math.min(46,850/Math.max(10,c.name.length)));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Be Vietnam Pro','Segoe UI',Roboto,Arial,sans-serif">
@@ -1435,7 +1435,7 @@ function certSVG(c){const W=1123,H=794,G='#b8860b',R='#b91c1c',N='#0b3d91',x=t=>
    ${star(0,-6,40,R)}<text y="48" text-anchor="middle" font-size="15" font-weight="900" fill="#7c2d12">360°</text></g>
   <g transform="translate(965 250)"><rect x="-100" y="0" width="190" height="70" rx="16" fill="${N}"/><path d="M-30 70 L-44 92 L-10 70Z" fill="${N}"/>
    <text x="-5" y="29" text-anchor="middle" font-size="18" font-weight="900" fill="#facc15">ĐI ĐÚNG LUẬT</text><text x="-5" y="55" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">VỀ NHÀ AN TOÀN</text></g>
-  <image href="data:image/webp;base64,${CIMG.FULL.d}" x="845" y="${H-160-170*CIMG.FULL.h/CIMG.FULL.w}" width="170" height="${170*CIMG.FULL.h/CIMG.FULL.w}" preserveAspectRatio="xMidYMax meet"/>
+  ${noCop?'':`<image href="data:image/webp;base64,${CIMG.FULL.d}" x="845" y="${H-160-170*CIMG.FULL.h/CIMG.FULL.w}" width="170" height="${170*CIMG.FULL.h/CIMG.FULL.w}" preserveAspectRatio="xMidYMax meet"/>`}
   <rect x="80" y="${H-160}" width="${W-160}" height="44" rx="22" fill="${R}"/>
   <text x="${W/2}" y="${H-131}" text-anchor="middle" font-size="21" font-weight="900" fill="#fff" letter-spacing="1">THAM GIA GIAO THÔNG AN TOÀN LÀ BẢO VỆ CHÍNH MÌNH VÀ CỘNG ĐỒNG</text>
   <g font-size="17" fill="#334155"><text x="80" y="${H-86}">Số giấy chứng nhận: <tspan font-weight="900" fill="${N}" letter-spacing="1">${x(c.code)}</tspan></text>
@@ -1443,6 +1443,12 @@ function certSVG(c){const W=1123,H=794,G='#b8860b',R='#b91c1c',N='#0b3d91',x=t=>
    <text x="${W/2}" y="${H-60}" text-anchor="middle" font-size="15" fill="#64748b">Tra cứu tại: hanhtrinh360ttatgt.github.io/atgt360/#TRACUU</text></g>
   </svg>`}
 
+/* Ghép ảnh giấy trên canvas: vẽ khung SVG rồi vẽ riêng hình chú CSGT (Safari/iPhone hay bỏ ảnh lồng trong SVG khi in hoặc tải) */
+function certPNG(c,done,fail){const W=1123,H=794,k=2,bg=new Image(),cop=new Image();let n=0;
+  const go=()=>{if(++n<2)return;const cv=document.createElement('canvas');cv.width=W*k;cv.height=H*k;const g=cv.getContext('2d');g.scale(k,k);g.drawImage(bg,0,0,W,H);
+    const w=170,h=170*CIMG.FULL.h/CIMG.FULL.w;g.drawImage(cop,845,H-160-h,w,h);done(cv)};
+  bg.onload=go;cop.onload=go;bg.onerror=cop.onerror=()=>fail&&fail();
+  cop.src='data:image/webp;base64,'+CIMG.FULL.d;bg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(c,true))}
 function certPage(){
   if(!certOK()){app.innerHTML=`<div class="topbar"><button class="back" onclick="location.hash=''">← Trang chủ</button><span class="code">Giấy chứng nhận</span></div>
    <div class="wrap fade"><div class="panel">${certProgress()}<p class="hint">Hoàn thành bài thi ${NQ} câu của ít nhất ${NEED}/10 tình huống, mỗi tình huống đúng từ ${PASS} câu trở lên để nhận giấy chứng nhận.</p></div></div>`;return}
@@ -1453,12 +1459,11 @@ function certPage(){
   if(!c||c.name!==p.name||c.dob!==p.dob||c.lop!==p.lop||c.truong!==p.truong){const d=new Date(),code=makeCode(p,d),pc=parseCode(code);
     c={...p,code,issTxt:pc.issTxt};store.set('cert',c);confetti(1.4);Snd.play('win')}
   const ids=passedIds();c.passed=ids.length;c.avg=Math.round(ids.reduce((s,id)=>s+bestOf(id),0)/ids.length/NQ*100);
-  $('#cw').innerHTML=`<div class="panel"><div class="certbox" id="cbox">${certSVG(c)}</div>
-   <div class="next"><button class="btn gold" id="dl">⬇️ Tải ảnh giấy chứng nhận</button><button class="btn" onclick="window.print()">🖨️ In</button></div>
+  $('#cw').innerHTML=`<div class="panel"><div class="certbox" id="cbox">${certSVG(c)}<img id="cprint" alt=""></div>
+   <div class="next"><button class="btn gold" id="dl">⬇️ Tải ảnh giấy chứng nhận</button><button class="btn" id="pr">🖨️ In</button></div>
    <p class="hint">Sai thông tin? <a href="#" onclick="event.preventDefault();$('#cw').innerHTML='<div id=pane></div>';profileForm(certPage)">Sửa thông tin thí sinh</a> (giấy sẽ được cấp lại với mã số mới).</p></div>`;
-  $('#dl').onclick=()=>{const svg=certSVG(c),img=new Image();img.onload=()=>{const k=2,cv=document.createElement('canvas');cv.width=1123*k;cv.height=794*k;const g=cv.getContext('2d');g.scale(k,k);g.drawImage(img,0,0);
-    cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`giay-chung-nhan-${fold(c.name).replace(/ /g,'-')}.png`;document.body.appendChild(a);a.click();a.remove()},'image/png')};
-    img.onerror=()=>toast('Máy chưa tải được ảnh, em dùng nút In nhé');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+  $('#dl').onclick=()=>certPNG(c,cv=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`giay-chung-nhan-${fold(c.name).replace(/ /g,'-')}.png`;document.body.appendChild(a);a.click();a.remove()},'image/png'),()=>toast('Máy chưa tải được ảnh, em dùng nút In nhé'));
+  $('#pr').onclick=()=>certPNG(c,cv=>{const im=$('#cprint');im.onload=()=>setTimeout(()=>window.print(),150);im.src=cv.toDataURL('image/png')},()=>window.print());
   window.scrollTo(0,0)}
 
 function lookupForm(pre){return `<form id="lf" class="pform"><label>Số giấy chứng nhận<input name="code" required placeholder="HT-15082010-2612211430-ABCDE" value="${esc(pre||'')}" style="text-transform:uppercase"></label>
