@@ -1337,7 +1337,7 @@ function drawQ(){
    ${it.opts.map((o,j)=>{let c='';if(done){if(j===it.right)c='right';else if(j===a)c='wrong'}
      return `<button class="opt ${c}" ${done?'disabled':''} onclick="answer(${j},event)"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`}).join('')}
    ${done?`<div class="exp" style="display:block">${a===it.right?'✅ <b>Chính xác!</b> ':'❌ <b>Chưa đúng.</b> Đáp án đúng: '+'ABCD'[it.right]+'. '}${esc(it.e)}</div>`:''}</div>
-   ${done?`<div class="next"><button class="btn" id="nx" onclick="nextQ()">${quiz.i<19?'Câu tiếp theo →':'🏁 Xem kết quả'}</button></div>`:''}</div>`;
+   ${done?`<div class="next"><button class="btn" id="nx" onclick="nextQ()">${quiz.i<NQ-1?'Câu tiếp theo →':'🏁 Xem kết quả'}</button></div>`:''}</div>`;
 }
 function answer(j,ev){if(quiz.ans[quiz.i]!=null)return;const it=quiz.items[quiz.i];quiz.ans[quiz.i]=j;
   const ok=j===it.right;let gain=0;
@@ -1348,7 +1348,7 @@ function answer(j,ev){if(quiz.ans[quiz.i]!=null)return;const it=quiz.items[quiz.
   if(ok&&quiz.streak>0&&quiz.streak%5===0){toast(`Chuỗi ${quiz.streak} câu đúng liên tiếp! 🔥`);confetti(.4)}
   const nx=$('#nx');if(nx)nx.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function nextQ(){Snd.play('tap');if(quiz.i<19){quiz.i++;drawQ();window.scrollTo({top:0,behavior:'smooth'})}else finish()}
+function nextQ(){Snd.play('tap');if(quiz.i<NQ-1){quiz.i++;drawQ();window.scrollTo({top:0,behavior:'smooth'})}else finish()}
 function finish(){
   quiz.graded=true;const sc=quiz.items.filter((it,i)=>quiz.ans[i]===it.right).length;quiz.score=sc;
   const b=bestOf(cur.id);if(b==null||sc>b)store.set('b30_'+cur.id,sc);const T=NQ;
