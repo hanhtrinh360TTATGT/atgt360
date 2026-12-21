@@ -1,5 +1,5 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v3';
+const CACHE = 'atgt360-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
