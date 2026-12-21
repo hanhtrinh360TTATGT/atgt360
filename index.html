@@ -1134,7 +1134,7 @@ function home(){
   const best=DATA.map(d=>store.get(d.id)), done=best.filter(b=>b!=null).length, total=best.reduce((s,b)=>s+(b||0),0);
   const lv=total>=180?['Đại sứ an toàn giao thông','🏆']:total>=120?['Hiệp sĩ đường phố','🥇']:total>=60?['Người đi đường thông thái','🥈']:total>0?['Tân binh an toàn','🥉']:['Chưa có huy hiệu','🔰'];
   app.innerHTML=`<header class="hero"><div class="cloud"></div><div class="cloud" style="top:44px;animation-duration:55s;animation-delay:-20s;transform:scale(.7)"></div>${CITY}
-   <div class="ttl"><span class="tag">ATGT học đường · Lớp 8–12</span><h1>Hành trình <b>an toàn 360°</b></h1><p>10 tình huống · 200 câu hỏi · học cùng chú cảnh sát giao thông</p><span class="devby">💡 Phát triển bởi ${DEV}</span></div>
+   <div class="ttl"><span class="tag">ATGT học đường · Lớp 8–12</span><h1>Hành trình <b>an toàn 360°</b></h1><p>10 tình huống · 200 câu hỏi · học cùng chú cảnh sát giao thông</p></div>
    <div class="bub" id="bub">${TIPS[0]}</div><div class="copwrap">${COP('wave')}</div>${LIGHT}
    <div class="road"></div><span class="veh v1"><span class="flip">🛵</span></span><span class="veh v2">🚌</span><span class="veh v3"><span class="flip">🚲</span></span></header>
   <div class="wrap fade">
@@ -1148,7 +1148,7 @@ function home(){
     <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 20 câu</div></div></button>`).join('')}</div>
   <div class="note copnote">${COP('calm')}<div><b>Chú cảnh sát hướng dẫn cách chơi:</b> chọn một tình huống. Màn 1 <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 20 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần chơi lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
   <div class="note warn"><b>Quyền riêng tư:</b> trang không yêu cầu tên, không gửi dữ liệu đi đâu và không có bảng xếp hạng. Điểm và huy hiệu chỉ được lưu trên chính điện thoại này.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
-  <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br><b>Phát triển bởi ${DEV}.</b> Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;
+  <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;
   let ti=0;clearInterval(window._tip);window._tip=setInterval(()=>{const b=$('#bub');if(!b){clearInterval(window._tip);return}ti=(ti+1)%TIPS.length;b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=TIPS[ti]},3800);
   autoStrip();window.scrollTo(0,0);
 }
@@ -1176,7 +1176,7 @@ function situation(id){
   app.innerHTML=`<div class="topbar"><button class="back" onclick="Snd.play('tap');location.hash=''">← Danh sách</button><span class="code">${d.id} · Tình huống ${i+1}/10</span><span class="lightbar"><i></i><i></i></span></div>
   <div class="wrap fade">
    <div class="steps">${TABS.map(([k,e,l])=>`<button data-k="${k}" onclick="setTab('${k}')"><span class="e">${e}</span>${l}</button>`).join('')}</div>
-   <div id="pane"></div><div class="devline"><span>💡 Phát triển bởi ${DEV}</span></div></div>`;
+   <div id="pane"></div></div>`;
   renderTab(); window.scrollTo(0,0);
 }
 function setTab(k){Snd.play('page');tab=k;seen.add(k);renderTab();window.scrollTo({top:0,behavior:'smooth'})}
