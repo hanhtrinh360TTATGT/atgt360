@@ -137,7 +137,7 @@ ul.act{counter-reset:a}ul.act li{background:#f0fdf4}ul.act li:before{counter-inc
 .pform{display:grid;gap:10px}.pform label{display:grid;gap:4px;font-weight:800;font-size:14px;color:#334155}
 .pform input{font:inherit;font-weight:600;padding:12px 14px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc}.pform input:focus{outline:none;border-color:var(--c);background:#fff}
 .certbar{background:linear-gradient(135deg,#fff7d6,#fde68a);border:2px solid #facc15;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px}.certbar .prog{margin-top:8px}
-.certhome{margin-top:14px}.lookhome{margin-top:14px;border:2px solid #facc15}.lookhome h3{margin:0 0 4px}.certhome .certbar{margin-top:0}
+.certhome{margin-top:14px}.lookhome{margin-top:12px;background:#fff;border:2px solid #facc15;border-radius:16px;overflow:hidden}.lookhome summary{list-style:none;cursor:pointer;padding:11px 16px;font-weight:800;color:#0b3d91;display:flex;align-items:center;justify-content:space-between}.lookhome summary::-webkit-details-marker{display:none}.lookhome summary::after{content:"▾";transition:transform .2s}.lookhome[open] summary::after{transform:rotate(180deg)}.lkbody{padding:0 16px 14px}.lkbody .hint{margin:0 0 6px}.certhome .certbar{margin-top:0}
 .certbox svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
 .lres{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}.lres.ok{background:#dcfce7;color:#14532d}.lres.bad{background:#fee2e2;color:#7f1d1d}
 @media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#cbox,#cbox *{visibility:visible}#cbox{position:fixed;inset:0}#cbox svg{display:none}#cbox #cprint{display:block;width:100vw;height:100vh;object-fit:contain}}#cprint{display:none}
@@ -1218,7 +1218,7 @@ function home(){
    <div class="road"></div><span class="veh v1"><span class="flip">🛵</span></span><span class="veh v2">🚌</span><span class="veh v3"><span class="flip">🚲</span></span></header>
   <div class="wrap fade">
   <div class="stats"><div class="stat"><b>10</b><span>tình huống</span></div><div class="stat"><b>300</b><span>câu hỏi</span></div><div class="stat"><b>${done}/10</b><span>em đã làm</span></div></div>
-  <div class="panel lookhome"><h3>🔎 Tra cứu số giấy chứng nhận</h3><p class="hint">Nhập số giấy và họ tên ghi trên giấy để kiểm tra giấy chứng nhận có hợp lệ không.</p>${lookupForm('')}</div>
+  <details class="lookhome"><summary>🔎 Tra cứu giấy chứng nhận</summary><div class="lkbody"><p class="hint">Nhập số giấy và họ tên ghi trên giấy để kiểm tra.</p>${lookupForm('')}</div></details>
   <div class="badgebar"><svg class="shield" viewBox="0 0 46 52"><path d="M23 2 L44 9 V26 Q44 42 23 50 Q2 42 2 26 V9Z" fill="#0b3d91" stroke="#facc15" stroke-width="3"/><text x="23" y="33" text-anchor="middle" font-size="20">${lv[1]}</text></svg>
    <div style="flex:1"><div class="lv">${lv[0]}</div><small>Tổng điểm cao nhất: ${total}/300</small><div class="prog"><i style="width:${total/3}%"></i></div></div></div>
   <div class="panel certhome">${certProgress()}<div class="next">${certOK()?'':`<button class="btn ghost" onclick="location.hash='CHUNGNHAN'">🎖️ Điều kiện nhận giấy</button>`}</div></div>
