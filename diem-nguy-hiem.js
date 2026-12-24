@@ -208,7 +208,7 @@ const TRUONG={
 'Phù Đổng':'P Yên Viên|18/670 Hà Huy Tập;P Bắc Đuống|133 Đặng Phúc Thông;P Lê Ngọc Hân|43 tổ dân phố Cơ khí Yên Viên;P Võ thuật Bảo Long|447 đê Tả Đuống, thôn Hạ;C Phù Đổng;C Yên Thường;C Yên Viên||Thị trấn Yên Viên;C Ninh Hiệp',
 'Thư Lâm':'P Đông Anh|Tổ 9;P Liên Hà|Thôn Lỗ Khê;L Liên Hà;L Thư Lâm;L Thụy Lâm;L Vân Hà;L Xuân Nộn',
 'Đông Anh':'P Cổ Loa|Đường Đông Hội;P An Dương Vương|Tổ 12;P Kinh Đô|Thôn Ngoài;C Ngô Quyền|Đông Hội;C Nguyễn Huy Tưởng|Tổ 2;C Việt Hùng||An Dương Vương;C Xuân Canh||Đông Hội;L Cổ Loa|Thôn Nhồi Trên, Cổ Loa;L Đào Duy Tùng|Thôn Đài Bi;L Dục Tú|Thôn Dục Tú;L Mai Lâm;L Uy Nỗ',
-'Phúc Thịnh':'P Vân Nội|Thôn Ba Chữ;P Phạm Ngũ Lão|2A thôn Đìa;P Archimedes Đông Anh|Đường 23B, thôn Cổ Dương;L Bắc Hồng;L Lê Hữu Tựu||Nguyên Khê;L Nam Hồng;L Tiên Dương;L Vân Nội',
+'Phúc Thịnh':'P Vân Nội|Thôn Ba Chữ;P Phạm Ngũ Lão|2A thôn Đìa;P Archimedes Đông Anh|Đường 23B, thôn Cổ Dương;P Minh Trí|11 ngõ 17, thôn Bến Trung;L Bắc Hồng;L Lê Hữu Tựu||Nguyên Khê;L Nam Hồng;L Tiên Dương;L Vân Nội',
 'Thiên Lộc':'P Bắc Thăng Long|Thôn Bầu;P Chu Văn An|5 đường Kim Chung;C Kim Chung;C Thiên Lộc;L Đại Mạch||Bùi Quang Mai;L Kim Nỗ;L Võng La',
 'Vĩnh Thanh':'P Ngô Quyền - Đông Anh|Thôn Vĩnh Thanh;L Vĩnh Ngọc|Thôn Ngọc Chi;L Hải Bối',
 'Mê Linh':'P Tiền Phong|Thôn Trung Hậu Đoài;C Mê Linh||Văn Khê',
@@ -219,7 +219,7 @@ const TRUONG={
 'Đa Phúc':'P Xuân Giang|179 thôn Ba Hàng;C Xuân Giang',
 'Nội Bài':'P Kim Anh|Khu Kim Anh;P Mạc Đĩnh Chi|Khu Kim Anh;C Thanh Xuân',
 'Trung Giã':'P Trung Giã|Phố Nỉ;P Đặng Thai Mai|Thôn 4;C Kỳ Sơn||Bắc Sơn,Nam Sơn;C Trung Giã||Hồng Kỳ',
-'Kim Anh':'P Minh Phú|Đường 35;P Minh Trí;L Minh Phú|Thôn Phú Hạ;L Minh Trí|Thôn Thắng Trí;L Tân Dân|Thôn Ninh Cầm'
+'Kim Anh':'P Minh Phú|Đường 35;L Minh Phú|Thôn Phú Hạ;L Minh Trí|Thôn Thắng Trí;L Tân Dân|Thôn Ninh Cầm'
 };
 // Quận, huyện cũ -> phường, xã mới, chỉ để người dùng gõ tên cũ vẫn tìm ra
 const VUNGCU={
