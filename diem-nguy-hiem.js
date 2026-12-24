@@ -33,7 +33,7 @@ const DIEM=[
 {h:'congtrinh',tr:['THCS Newton 5'],ten:'Trường Tiểu học và THCS Newton 5',vt:'Khu đô thị Thanh Hà, xã Bình Minh',kv:['Bình Minh'],cu:'Thanh Oai',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Cần cẩu, xe bơm bê tông của công trình đối diện cổng trường hoạt động cả vào giờ cao điểm. Học sinh phải đi sát lòng đường.',src:[['Dân trí','2026-10-06','https://dantri.com.vn/ban-doc/ha-noi-xe-cho-vat-lieu-xay-dung-lien-tuc-hoat-dong-gio-hoc-sinh-den-truong-20261006105529433.htm']]},
 {h:'hep',tr:['THCS Đông Mỹ'],ten:'Trường Tiểu học và THCS Đông Mỹ',vt:'Xã Nam Phù',kv:['Nam Phù'],cu:'Thanh Trì',l:['hep'],gio:'Buổi trưa',nd:'Đường trước cổng hẹp, mặt đường gồ ghề. Xe đưa đón đan xen với xe qua lại.',src:[['Hà Nội Mới','2026-11-01','https://hanoimoi.vn/ap-luc-giao-thong-tai-nhieu-cong-truong-gio-cao-diem-1763774.html']]},
 {h:'taigan',tr:['THCS Mai Lâm'],ten:'Trường THCS Mai Lâm',vt:'Đông Anh (bài báo không nêu tên đường)',kv:['Đông Anh'],cu:'Đông Anh',l:['tai'],gio:'Giờ tan học',nd:'Phụ huynh phản ánh xe tải đi sát học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
-{h:'taigan',tr:['THCS Tiền Phong'],ten:'Trường THCS Tiền Phong',vt:'Mê Linh (bài báo không nêu tên đường)',kv:[],cu:'Mê Linh',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Xe tải ra vào đúng lúc học sinh đến trường và tan học, đi sát phụ huynh và học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
+{h:'taigan',tr:['THCS Tiền Phong'],ten:'Trường THCS Tiền Phong',vt:'Mê Linh (bài báo không nêu tên đường)',kv:['Mê Linh'],cu:'Mê Linh',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Xe tải ra vào đúng lúc học sinh đến trường và tan học, đi sát phụ huynh và học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
 {h:'taigan',tr:['THCS Sài Sơn'],ten:'Trường THCS Sài Sơn',vt:'Cụm trường Sài Sơn, Quốc Oai',kv:['Quốc Oai'],cu:'Quốc Oai',l:['tai','hep'],gio:'Giờ đưa đón',nd:'Cổng trường thường xuyên ùn tắc và có nhiều xe tải lưu thông.',moi:'Đây là một trong các điểm thí điểm tổ chức lại giao thông. Báo Công lý ngày 15/11/2025 cho biết ùn tắc ở các điểm thí điểm đã giảm đáng kể.',src:[['Báo Xây dựng','2025-04-11','https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm'],['Công lý','2025-11-15','https://congly.vn/nhan-rong-mo-hinh-cong-truong-an-toan-ha-noi-huong-toi-van-hoa-giao-thong-ben-vung-501408.html']]},
 {h:'nga',ten:'Nút giao đường 419 đi xã Hương Sơn',vt:'Đoạn nối từ ngã năm Mỹ Đức',kv:[],cu:'Mỹ Đức',l:['qua'],gio:'Bài báo không nêu giờ cụ thể',nd:'Nút giao gần 4 trường từ tiểu học đến THCS với hơn 4.000 học sinh, khi đó chưa có đèn tín hiệu hay biển báo.',src:[['Báo và Phát thanh, Truyền hình Hà Nội','2026-05-24','https://hanoionline.vn/nga-tu-khong-den-tin-hieu-gay-mat-an-toan-giao-thong-246400238.htm']]},
 {h:'ray',ten:'Đường sắt Bắc - Nam dọc Quốc lộ 1A',vt:'Đoạn qua xã Phú Xuyên',kv:['Phú Xuyên'],cu:'Phú Xuyên',l:['sat'],gio:'Hằng ngày, khi đi học và về',nd:'Nhiều trường từ tiểu học đến THPT nằm dọc quốc lộ. Học sinh đi học phải qua các đường ngang và lối đi tự mở cắt qua đường sắt.',src:[['Đại biểu Nhân dân','2025-09-19','https://daibieunhandan.vn/ha-noi-csgt-phoi-hop-cong-an-co-so-bao-dam-an-toan-duong-sat-cho-hoc-sinh-10387218.html']]},
@@ -254,21 +254,79 @@ const VUNGCU={
 'Mê Linh':'Mê Linh,Yên Lãng,Tiến Thắng,Quang Minh',
 'Sóc Sơn':'Sóc Sơn,Đa Phúc,Nội Bài,Trung Giã,Kim Anh'
 };
+// Trường THCS theo tên trước đợt gộp, đổi tên 8/2026, chưa rõ nay thuộc trường nào. Phường, xã theo giasudantri.vn và Nghị quyết 1656.
+const TENCU={
+'Hồng Hà':'C An Dương',
+'Cầu Giấy':'C Ngoại Ngữ',
+'Vĩnh Tuy':'C Mai Động',
+'Hai Bà Trưng':'C Đoàn Kết;C Vân Hồ',
+'Định Công':'C Đại Kim',
+'Việt Hưng':'C Chu Văn An',
+'Thanh Xuân':'C Phan Đình Giót;C Thanh Xuân Trung|126 Khương Trung',
+'Hà Đông':'C Mỗ Lao;C Văn Quán;C Văn Khê B;L Hà Nội - Thăng Long',
+'Thanh Liệt':'C Thanh Liệt',
+'Đại Thanh':'C Tam Hiệp;C Hữu Hòa',
+'Nam Phù':'C Duyên Hà;C Vạn Phúc',
+'Chương Mỹ':'C Biên Giang;C Chúc Sơn;C Đại Yên;C Ngọc Hòa;C Phụng Châu;C Thụy Hương;C Tiên Phương',
+'Phú Nghĩa':'C Trường Yên',
+'Sơn Tây':'C Hồng Hà',
+'Thượng Phúc':'C Tân Minh',
+'Thường Tín':'C Hiền Giang;C Hòa Bình;C Nhị Khê;C Thị trấn Thường Tín;C Tiền Phong;C Văn Phú;L Thăng Long',
+'Phú Xuyên':'C Hồng Thái;C Minh Cường;C Nam Tiến;C Phú Minh;C Quang Trung;C Thống Nhất;C Văn Tự',
+'Phượng Dực':'C Hoàng Long;C Hồng Minh;C Phú Túc;C Phượng Dực;C Văn Hoàng',
+'Dân Hòa':'C Dân Hòa',
+'Ứng Thiên':'C Hoa Sơn;C Liên Bạt;C Quảng Phú Cầu;C Trường Thịnh;C Viên An;C Viên Nội',
+'Hương Sơn':'C An Tiến;C Đốc Tín;C Hùng Tiến;C Vạn Kim',
+'Quảng Oai':'C Đông Quang;C Tiên Phong',
+'Bất Bạt':'C Cẩm Lĩnh;C Sơn Đà;C Thuần Mỹ;C Tòng Bạt',
+'Suối Hai':'C Ba Trại;C Tản Lĩnh',
+'Ba Vì':'L Hợp Nhất',
+'Yên Bài':'C Vân Hòa;C Yên Bài A;C Yên Bài B',
+'Hát Môn':'C Hiệp Thuận;C Liên Hiệp;C Ngọc Tảo;C Tam Thuấn;C Thanh Đa',
+'Tây Phương':'C Bình Phú;C Chàng Sơn;C Dị Nậu;C Hương Ngải;C Hữu Bằng;C Minh Hà Canh Nậu;C Phùng Xá;C Thạch Xá',
+'Sơn Đồng':'C Nguyễn Văn Huyên',
+'Liên Minh':'C Phương Đình;C Thọ An;C Thọ Xuân;C Trung Châu',
+'Phù Đổng':'C Dương Hà;C Đình Xuyên;C Trung Mầu',
+'Mê Linh':'C Tiền Phong;C Tráng Việt',
+'Yên Lãng':'C Chu Phan;C Hoàng Kim;C Liên Mạc',
+'Tiến Thắng':'C Tam Đồng;C Thanh Lâm A;C Tự Lập',
+'Đa Phúc':'C Bắc Phú;C Đức Hòa;C Kim Lũ;C Tân Hưng;C Việt Long;C Xuân Thu',
+'Nội Bài':'C Hiền Ninh;C Phú Cường;C Phú Minh;C Quang Tiến'
+};
 // Trường chưa xác định chắc phường, xã mới: vẫn tìm được theo tên, không gắn vào khu vực nào. Khóa là quận, huyện cũ.
 const CHUACHAC={
-'Cầu Giấy':'P Global;P Hồng Bàng',
-'Đống Đa':'P Ngô Tất Tố;P Quốc tế Phú Châu',
-'Quốc Oai':'P Phú Bình',
-'Sóc Sơn':'P Phùng Khắc Khoan',
-'Thanh Xuân':'P Dân lập Hà Nội;P Đông Nam Á;P Hồ Xuân Hương'
+'Ba Đình':'C Vinschool Metropolis',
+'Ba Vì':'C TTNC Bò và Đồng cỏ Ba Vì',
+'Bắc Từ Liêm':'C Pascal;L Tây Hà Nội',
+'Cầu Giấy':'P Global;P Hồng Bàng;L FPT Cầu Giấy;C Quốc tế Gateway',
+'Đông Anh':'C Tàm Xá|Xã Tàm Xá;C Thị trấn Đông Anh|Thị trấn Đông Anh;C Pascal Đông Anh',
+'Đống Đa':'P Ngô Tất Tố;P Quốc tế Phú Châu;N Alfred Nobel;C Nguyễn Văn Huyên;L Xã Đàn',
+'Gia Lâm':'L Hanoi Victoria',
+'Hà Đông':'C Thực nghiệm Victory',
+'Hai Bà Trưng':'L Hòa Bình - La Trobe;L Nguyễn Đình Chiểu',
+'Hoài Đức':'C Alpha;L Newton;L Vinschool Thăng Long',
+'Hoàng Mai':'L Quốc tế Việt Nam Singapore',
+'Long Biên':'C Hy Vọng',
+'Mê Linh':'C Phạm Hồng Thái;C Vạn Yên|Xã Vạn Yên',
+'Mỹ Đức':'C Tế Tiêu',
+'Nam Từ Liêm':'C Genesis Hà Nội',
+'Phú Xuyên':'C Đại Thắng;C Nam Triều;C Sơn Hà;C Thụy Phú;C Tri Trung',
+'Phúc Thọ':'C Cẩm Đình;C Phương Độ',
+'Quốc Oai':'P Phú Bình;L Spring Hill',
+'Sóc Sơn':'P Phùng Khắc Khoan;L Capitole',
+'Tây Hồ':'C Hàn Thuyên',
+'Thanh Oai':'L Xanh Tuệ Đức;L Victoria Thăng Long',
+'Thanh Trì':'C Tả Thanh Oai;C Thị trấn Văn Điển',
+'Thanh Xuân':'P Dân lập Hà Nội;P Đông Nam Á;P Hồ Xuân Hương;C Archimedes Academy;L Ngôi sao Hà Nội;L VietSchool Padora',
+'Ứng Hòa':'C Nguyễn Thượng Hiền|Thị trấn Vân Đình'
 };
 // Phường, xã chưa tra được đủ danh sách THCS
 const THIEUTHCS=['Phương Liệt','Phượng Dực','Yên Bài','Tây Phương','Hòa Lạc','Vĩnh Thanh','Mê Linh','Yên Lãng','Nội Bài','Đa Phúc'];
 const PHUONG=['Hoàn Kiếm','Cửa Nam','Ba Đình','Ngọc Hà','Giảng Võ','Hai Bà Trưng','Vĩnh Tuy','Bạch Mai','Đống Đa','Kim Liên','Văn Miếu - Quốc Tử Giám','Láng','Ô Chợ Dừa','Hồng Hà','Lĩnh Nam','Hoàng Mai','Vĩnh Hưng','Tương Mai','Định Công','Hoàng Liệt','Yên Sở','Thanh Xuân','Khương Đình','Phương Liệt','Cầu Giấy','Nghĩa Đô','Yên Hòa','Tây Hồ','Phú Thượng','Tây Tựu','Phú Diễn','Xuân Đỉnh','Đông Ngạc','Thượng Cát','Từ Liêm','Xuân Phương','Tây Mỗ','Đại Mỗ','Long Biên','Bồ Đề','Việt Hưng','Phúc Lợi','Hà Đông','Dương Nội','Yên Nghĩa','Phú Lương','Kiến Hưng','Thanh Liệt','Chương Mỹ','Sơn Tây','Tùng Thiện'];
 const tenKV=k=>(PHUONG.includes(k)?'Phường ':'Xã ')+k;
 const NHAN={P:'THPT ',N:'THCS và THPT ',C:'THCS ',L:'Tiểu học và THCS '};
-const doc=(o,cu)=>Object.entries(o).flatMap(([kv,s])=>s.split(';').filter(Boolean).map(x=>{const [a,b,c]=x.slice(2).split('|');return{ten:NHAN[x[0]]+a,goc:NHAN[x[0]=='L'?'C':x[0]]+a,dc:b||'',cu:c?c.split(',').map(t=>'THCS '+t):[],kv:cu?'':kv,kvcu:cu?kv:''};}));
-const DST=[...doc(TRUONG),...doc(CHUACHAC,1)];
+const doc=(o,cu)=>Object.entries(o).flatMap(([kv,s])=>s.split(';').filter(Boolean).map(x=>{const [a,b,c]=x.slice(2).split('|');return{ten:NHAN[x[0]]+a,goc:NHAN[x[0]=='L'?'C':x[0]]+a,dc:b||'',cu:c?c.split(',').map(t=>'THCS '+t):[],kv:cu?'':kv,kvcu:cu?kv:'',xua:0};}));
+const DST=[...doc(TRUONG),...doc(TENCU).map(x=>({...x,xua:1})),...doc(CHUACHAC,1)];
 // ===== Lưu ý phổ thông cho trường chưa có bài báo. Đây là lưu ý chung, KHÔNG phải cảnh báo ghi nhận tại trường =====
 // Nội thành: các phường thuộc 12 quận cũ và phường Thanh Liệt. Ba phường còn lại vốn là thị xã Sơn Tây và huyện Chương Mỹ.
 const NOITHANH=PHUONG.filter(k=>!['Chương Mỹ','Sơn Tây','Tùng Thiện'].includes(k));
@@ -368,12 +426,13 @@ window.renderDiemNguyHiem=function(el){
  const khop=t=>DIEM.find(p=>p.tr&&p.tr.some(n=>n===t.goc.replace(/ - .*/,'')||n===t.goc||t.cu.includes(n))&&(t.kv?p.kv.includes(t.kv):p.cu===t.kvcu));
  const vungCu=k=>Object.keys(VUNGCU).find(v=>VUNGCU[v].split(',').includes(k))||'';
  const KVS=Object.keys(TRUONG).sort((a,b)=>a.localeCompare(b,'vi'));
- const nutKV=ks=>`<div class="dnh-kv">${ks.map(k=>`<button type="button" data-k="${esc(k)}"><b>${esc(k)}</b><small>${DST.filter(x=>x.kv===k).length} trường</small></button>`).join('')}</div>`;
+ const dem=k=>{const a=DST.filter(x=>x.kv===k),n=a.filter(x=>!x.xua).length;return[n&&n+' trường',a.length>n&&(a.length-n)+' tên cũ'].filter(Boolean).join(', ')||'0 trường';};
+ const nutKV=ks=>`<div class="dnh-kv">${ks.map(k=>`<button type="button" data-k="${esc(k)}"><b>${esc(k)}</b><small>${dem(k)}</small></button>`).join('')}</div>`;
  function dong(x,mot){
   const p=khop(x),i=DST.indexOf(x);
-  const noiO=x.kv?(khu?'':tenKV(x.kv)):`Khu vực ${x.kvcu} (tên cũ). Chưa xác định chắc phường, xã mới`;
+  const noiO=x.kv?(khu?'':tenKV(x.kv)):`Khu vực ${x.kvcu} (tên cũ). Chưa xác định chắc phường, xã mới${/THPT/.test(x.ten)?'':' và tên trường hiện nay'}`;
   const phu=[x.dc,noiO].filter(Boolean).join(', ');
-  return `<li><details data-pt="${i}"${p?` data-p="${DIEM.indexOf(p)}"`:''}${mot?' open':''}><summary><b>${esc(x.ten)}</b>${phu?`<small>${esc(phu)}</small>`:''}${!khu&&x.cu.length?`<small>Gồm trường cũ: ${esc(x.cu.map(t=>t.slice(5)).join(', '))}</small>`:''}<span class="dnh-xem${p?' dnh-do':''}">${p?'Có cảnh báo, bấm để xem':'Xem nguy cơ thường gặp và lưu ý'}</span></summary><div></div></details></li>`;
+  return `<li><details data-pt="${i}"${p?` data-p="${DIEM.indexOf(p)}"`:''}${mot?' open':''}><summary><b>${esc(x.ten)}</b>${phu?`<small>${esc(phu)}</small>`:''}${x.cu.length?`<small>Gồm trường cũ: ${esc(x.cu.map(t=>t.slice(5)).join(', '))}</small>`:''}<span class="dnh-xem${p?' dnh-do':''}">${p?'Có cảnh báo, bấm để xem':'Xem nguy cơ thường gặp và lưu ý'}</span></summary><div></div></details></li>`;
  }
  function ve(){
   const t=bo(q.value.trim()).replace(/^(truong|phuong|xa) /,'');
@@ -382,9 +441,9 @@ window.renderDiemNguyHiem=function(el){
    :t?(kvK.length?`<h2>Phường, xã khớp với tìm kiếm</h2>${nutKV(kvK)}`:'')
    :`<h2>Chọn phường, xã</h2><div class="dnh-tab">${[['p','51 phường'],['x','75 xã']].map(a=>`<button type="button" data-lo="${a[0]}" aria-pressed="${loai===a[0]}">${a[1]}</button>`).join('')}</div>${nutKV(KVS.filter(k=>PHUONG.includes(k)===(loai==='p')))}`;
   const tr=khu?DST.filter(x=>x.kv===khu):t?DST.filter(x=>bo([x.ten,x.dc,...x.cu].join(' ')).includes(t)):[];
-  const nhom=[['THPT',tr.filter(x=>/THPT/.test(x.ten))],['THCS',tr.filter(x=>!/THPT/.test(x.ten))]].filter(n=>n[1].length);
-  $('[data-tr]').innerHTML=(khu?`<h2 data-dau tabindex="-1">${tenKV(khu)}: ${tr.length} trường</h2><p class="dnh-dem">Khu vực ${NOITHANH.includes(khu)?'nội thành':'ngoại thành'}${vungCu(khu)?', trước đây chủ yếu thuộc '+vungCu(khu):''}.${THIEUTHCS.includes(khu)?' Danh sách THCS ở đây chưa đủ.':''}</p>`:tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
-   +(khu&&!tr.length?`<div class="dnh-the"><p>Chưa tra được trường nào ở đây từ nguồn tin cậy. Em xem lưu ý chung bên dưới, phần Trường em chưa có trong danh sách.</p></div>`:'')+(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${n[0]} (${n[1].length})</h3><ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1)).join('')}</ul>`).join('')}<div class="dnh-ng">Chưa gồm đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a></div></div>`:'');
+  const nhom=[['THPT',tr.filter(x=>/THPT/.test(x.ten))],['THCS',tr.filter(x=>!x.xua&&!/THPT/.test(x.ten))],['Tên trường THCS trước đợt gộp tháng 8/2026',tr.filter(x=>x.xua)]].filter(n=>n[1].length);
+  $('[data-tr]').innerHTML=(khu?`<h2 data-dau tabindex="-1">${tenKV(khu)}: ${dem(khu)}</h2><p class="dnh-dem">Khu vực ${NOITHANH.includes(khu)?'nội thành':'ngoại thành'}${vungCu(khu)?', trước đây chủ yếu thuộc '+vungCu(khu):''}.${THIEUTHCS.includes(khu)?' Danh sách THCS theo tên mới ở đây chưa đủ.':''}</p>`:tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
+   +(khu&&!tr.length?`<div class="dnh-the"><p>Chưa tra được trường nào ở đây từ nguồn tin cậy. Em xem lưu ý chung bên dưới, phần Trường em chưa có trong danh sách.</p></div>`:'')+(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${n[0]} (${n[1].length})</h3>${n[1][0].xua?'<p class="dnh-dem">Các trường này có thể đã gộp hoặc đổi tên, em chọn đúng trường mình quen là được.</p>':''}<ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1)).join('')}</ul>`).join('')}<div class="dnh-ng">Chưa gồm đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a>; tên cũ theo <a href="https://giasudantri.vn/truong-thcs-o-ha-noi/" target="_blank" rel="noopener noreferrer">Gia sư Dân Trí</a></div></div>`:'');
   const loc=DIEM.filter(p=>(!khu||p.kv.includes(khu))&&(!l.value||p.l.includes(l.value))&&(!t||bo([p.ten,p.vt,p.cu,...p.kv].join(' ')).includes(t)));
   const ds=loc.slice(0,so);
   $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:khu||tr.length?`Chưa có điểm cảnh báo nào từ báo chí${khu?' ở '+tenKV(khu).replace(/^./,c=>c.toLowerCase()):' khớp với tìm kiếm'}${l.value?' cho loại nguy cơ này':''}.`:'';
