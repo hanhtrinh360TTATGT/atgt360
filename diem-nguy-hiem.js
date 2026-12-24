@@ -331,7 +331,8 @@ const vungCu=x=>x.kvcu||Object.keys(VUNGCU).find(v=>VUNGCU[v].split(',').include
 // Danh sách theo tên, xếp ABC. Trùng cả tên lẫn quận, huyện cũ thì chỉ giữ một dòng.
 const DST=[...doc(TRUONG),...doc(TENCU),...doc(CHUACHAC,1)].map(x=>({...x,vung:vungCu(x),ngan:x.ten.replace(/^(THPT|THCS và THPT|THCS|Tiểu học và THCS) /,''),cap:/THPT/.test(x.ten)?'THPT':'THCS'}))
  .filter((x,i,a)=>a.findIndex(y=>y.ten===x.ten&&y.vung===x.vung)===i).sort((a,b)=>a.ngan.localeCompare(b.ngan,'vi',{numeric:true}));
-DST.forEach(x=>x.trung=DST.some(y=>y!==x&&y.ten===x.ten));
+// Trùng tên, kể cả khác loại trường (THCS với Tiểu học và THCS), thì ghi thêm quận, huyện cũ
+DST.forEach(x=>x.trung=DST.some(y=>y.cap===x.cap&&y.ngan===x.ngan&&y.vung!==x.vung));
 // ===== Lưu ý phổ thông cho trường chưa có bài báo. Đây là lưu ý chung, KHÔNG phải cảnh báo ghi nhận tại trường =====
 // Nội thành: các phường thuộc 12 quận cũ và phường Thanh Liệt. Ba phường còn lại vốn là thị xã Sơn Tây và huyện Chương Mỹ.
 const NOITHANH=PHUONG.filter(k=>!['Chương Mỹ','Sơn Tây','Tùng Thiện'].includes(k));
