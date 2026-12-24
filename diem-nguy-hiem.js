@@ -10,48 +10,48 @@ const LOAI={
  hu:{ten:'Mặt đường hư hỏng',mau:'#7c4a03',lam:['Giảm tốc độ từ xa, giữ chắc tay lái. Không lách gấp sang làn bên cạnh.','Tránh các vũng nước vì không biết hố bên dưới sâu bao nhiêu.','Trời tối hoặc mưa thì chọn đường khác nếu có.']},
  hv:{ten:'Học sinh đi xe thiếu an toàn',mau:'#be185d',lam:['Đội mũ đạt chuẩn và cài quai, kể cả khi ngồi sau.','Chưa đủ 16 tuổi thì không điều khiển xe máy điện, xe gắn máy.','Không chở quá số người quy định, không đi hàng ngang.']}
 };
-// h: hình mô phỏng trong HINH; tr: tên trường trong TRUONG có liên quan. kv: khu vực theo tên quận, huyện trước 1/7/2025 để dễ tìm. src: [tên báo, ngày đăng yyyy-mm-dd, liên kết]
+// h: hình mô phỏng trong HINH; tr: tên trường trong TRUONG có liên quan. kv: phường, xã mới (để trống nếu bài báo không đủ căn cứ xác định); cu: quận, huyện cũ. src: [tên báo, ngày đăng yyyy-mm-dd, liên kết]
 const DIEM=[
-{h:'hep',tr:['THPT Trần Nhân Tông'],ten:'Trường THPT Trần Nhân Tông',vt:'Phố Hương Viên, phường Hai Bà Trưng',kv:'Hai Bà Trưng',l:['xe','hep'],gio:'Giờ tan học',nd:'Mặt đường không rộng. Chỉ cần một số phụ huynh dừng xe dưới lòng đường là xe phía sau bị dồn lại.',moi:'Theo các bài báo tháng 10/2026, công an phường và nhà trường đã phân luồng nên khu vực này thông thoáng hơn trước.',src:[['Cổng Thông tin điện tử Chính phủ, trang Thủ đô Hà Nội','2026-10-22','https://thanglong.chinhphu.vn/ha-noi-to-chuc-lai-viec-don-hoc-sinh-de-giam-un-tac-truoc-cong-truong-103261022112753739.htm'],['Hà Nội Mới','2026-10-21','https://hanoimoi.vn/bai-hoc-chu-dong-xoa-nut-that-giao-thong-truoc-cong-truong-gio-tan-tam-1762197.html']]},
-{h:'hep',tr:['THCS Minh Khai'],ten:'Trường THCS Minh Khai',vt:'Ngõ 84 phố Kim Ngưu',kv:'Hai Bà Trưng',l:['hep'],gio:'Giờ tan trường',nd:'Ngõ trước cổng rộng nhưng thường ùn tắc do hàng quán ăn vặt.',moi:'Bài báo cho biết lực lượng xung kích đã trực tại cổng một số trường và ùn tắc giờ tan trường giảm.',src:[['Hà Nội Mới','2026-10-09','https://hanoimoi.vn/xung-kich-giam-un-tac-giao-thong-tai-cong-truong-hoc-1760175.html']]},
-{h:'hep',tr:['THCS Ngô Quyền'],ten:'Trường THCS Ngô Quyền',vt:'Ngõ Quỳnh',kv:'Hai Bà Trưng',l:['hep','xe'],gio:'Giờ đưa đón',nd:'Cổng trường nằm trong ngõ hẹp. Bài báo nêu đây là nơi cần kẻ vạch và bố trí chỗ dừng đỗ cho xe đưa đón.',moi:'Từ giữa tháng 4 đến cuối tháng 5/2026 có lực lượng xung kích trực tại cổng trường.',src:[['Hà Nội Mới','2026-10-09','https://hanoimoi.vn/xung-kich-giam-un-tac-giao-thong-tai-cong-truong-hoc-1760175.html']]},
-{h:'doidau',ten:'Phố Kim Ngưu, gần số nhà 297',vt:'Tuyến đường học sinh đi lại',kv:'Hai Bà Trưng',l:['tai'],gio:'Vụ việc xảy ra khoảng 10h05',nd:'Ngày 30/9/2024 xảy ra tai nạn nghiêm trọng giữa xe tải và xe máy điện do một học sinh lớp 10 điều khiển.',src:[['VOV','2024-09-30','https://vov.gov.vn/nu-sinh-lop-10-tu-vong-thuong-tam-sau-va-cham-voi-xe-tai-o-ha-noi-dtnew-1028038?keyDevice=true']]},
-{h:'via',tr:['THCS Phan Chu Trinh'],ten:'Trường THCS Phan Chu Trinh',vt:'Phố Nguyễn Công Hoan',kv:'Ba Đình',l:['xe','qua'],gio:'Giờ cao điểm và giờ tan trường',nd:'Ba trường nằm gần nhau trên một phố. Ô tô đậu kín vỉa hè nên học sinh phải đi xuống lòng đường. Phóng viên ghi nhận nhiều xe chạy nhanh, phanh gấp trước học sinh đang sang đường.',src:[['VOV','2025-10-27','https://vov.vn/xa-hoi/giai-phap-nao-cai-thien-an-toan-giao-thong-khu-vuc-truong-hoc-post1240180.vov']]},
-{h:'hep',tr:['THCS Giảng Võ'],ten:'Trường THCS Giảng Võ',vt:'Phường Giảng Võ (bài báo không nêu tên phố)',kv:'Ba Đình',l:['hep'],gio:'Đầu và cuối giờ học',nd:'Học sinh, phụ huynh và phương tiện tập trung đông trước cổng, dễ ùn tắc và va chạm nếu không tổ chức giao thông hợp lý.',moi:'Ngày 21/9/2026 trường và công an phường ra mắt mô hình cổng trường an toàn giao thông.',src:[['An ninh Thủ đô','2026-09-21','https://anninhthudo.vn/de-cong-truong-khong-con-la-diem-nghen-giao-thong-post669164.antd']]},
-{h:'lach',tr:['THCS Tân Mai'],ten:'Trường THCS Tân Mai',vt:'Phố Tân Mai',kv:'Hoàng Mai',l:['qua'],gio:'Khoảng 6h50 sáng',nd:'Xe cộ đông, không giảm tốc độ hay nhường đường. Học sinh và phụ huynh phải lách giữa các làn xe để sang đường. Trường Tiểu học Tân Mai nằm sát bên.',src:[['VOV','2025-10-27','https://vov.vn/xa-hoi/giai-phap-nao-cai-thien-an-toan-giao-thong-khu-vuc-truong-hoc-post1240180.vov']]},
-{h:'re',ten:'Nút giao Ngọc Hồi và Vành đai 3',vt:'Đường Đỗ Mười, trước bến xe Nước Ngầm',kv:'Hoàng Mai',l:['tai','qua'],gio:'Vụ việc xảy ra khoảng 6h50',nd:'Sáng 17/10/2025 xảy ra tai nạn nghiêm trọng giữa xe tải đang rẽ phải và một học sinh lớp 9 đạp xe đến trường.',src:[['VOV','2025-10-17','https://vov.vn/xa-hoi/be-gai-lop-9-bi-xe-tai-can-thuong-tam-tren-duong-den-truong-o-ha-noi-post1238558.vov'],['Tiền Phong','2025-10-17','https://tienphong.vn/nu-sinh-lop-9-o-ha-noi-va-cham-voi-xe-tai-tren-duong-ngoc-hoi-dan-den-cai-ket-thuong-tam-post1787994.tpo']]},
-{h:'taigan',tr:['THCS Gia Thụy'],ten:'Trường THCS Gia Thụy',vt:'Phố Gia Thụy, phường Bồ Đề',kv:'Long Biên',l:['tai'],gio:'Vụ việc xảy ra khoảng 6h50',nd:'Sáng 24/9/2025 xảy ra tai nạn nghiêm trọng giữa ô tô tải và một học sinh lớp 6, ngay gần cổng trường.',src:[['VietNamNet','2025-09-24','https://vietnamnet.vn/va-cham-voi-o-to-tai-nam-sinh-lop-6-o-ha-noi-tu-vong-2445648.html'],['Báo Xây dựng','2025-09-24','https://baoxaydung.vn/ha-noi-dieu-tra-vu-nam-sinh-lop-6-tu-vong-gan-cong-truong-sau-va-cham-xe-tai-192250924103607292.htm']]},
-{h:'hep',ten:'Trường Phổ thông liên cấp Wellspring',vt:'Ngõ 95 phố Ái Mộ, phường Bồ Đề',kv:'Long Biên',l:['xe','hep'],gio:'Giờ cao điểm đưa đón',nd:'Hàng chục xe đưa đón đỗ gần kín ngõ và khu vực xung quanh. Phụ huynh đỗ xe thành hàng hai.',src:[['Hà Nội Mới','2026-03-16','https://hanoimoi.vn/go-nut-that-giao-thong-truoc-cong-truong-hoc-gio-cao-diem-739102.html']]},
-{h:'via',tr:['THCS Từ Liêm 3'],ten:'Trường THCS Từ Liêm 3',vt:'Ngõ 54 Lê Quang Đạo',kv:'Nam Từ Liêm',l:['xe'],gio:'Khoảng 7h sáng',nd:'Hàng chục ô tô đỗ kín vỉa hè và lấn lòng đường quanh trường, học sinh phải đi xuống lòng đường.',src:[['Dân trí','2026-09-18','https://dantri.com.vn/ban-doc/ha-noi-duong-den-truong-bi-o-to-bua-vay-hoc-sinh-phai-xuong-long-duong-20260918111754815.htm']]},
-{h:'khuat',tr:['THPT Xuân Đỉnh','THCS Xuân Đỉnh'],ten:'Cụm trường Tiểu học, THCS, THPT Xuân Đỉnh',vt:'Phường Xuân Đỉnh',kv:'Bắc Từ Liêm',l:['xe','hep'],gio:'Đông nhất khoảng 17h đến 18h',nd:'Nhiều trường có cổng trên cùng một tuyến đường nên hay ùn tắc vào giờ cao điểm.',moi:'Đây là một trong các điểm thí điểm tổ chức lại giao thông. Báo Công lý ngày 15/11/2025 cho biết ùn tắc ở các điểm thí điểm đã giảm đáng kể.',src:[['Báo Xây dựng','2025-04-11','https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm'],['Giáo dục và Thời đại','2024-03-06','https://giaoducthoidai.vn/ngan-chan-o-to-vay-cong-truong-hoc-tao-khong-gian-an-toan-cho-hoc-sinh-post674277.html'],['Công lý','2025-11-15','https://congly.vn/nhan-rong-mo-hinh-cong-truong-an-toan-ha-noi-huong-toi-van-hoa-giao-thong-ben-vung-501408.html']]},
-{h:'via',tr:['THCS Nghĩa Tân'],ten:'Trường THCS Nghĩa Tân',vt:'Cầu Giấy (bài báo không nêu tên phố)',kv:'Cầu Giấy',l:['xe','hep'],gio:'Giờ tan học',nd:'Đoạn đường hơn 100 mét có hai trường liền kề. Phụ huynh đỗ xe đầy vỉa hè, tràn xuống lòng đường, cộng thêm hàng quán lấn đường.',src:[['VOV Giao thông','2026-01-27','https://vovgiaothong.vn/newsaudio/cong-truong-an-toan-bai-1-mat-an-toan-ngay-tu-cong-d50204.html']]},
-{h:'khuat',tr:['THPT Chuyên Hà Nội - Amsterdam'],ten:'Trường Hà Nội - Toronto và THPT chuyên Hà Nội - Amsterdam',vt:'Khu vực trước cổng hai trường (bài báo không nêu tên phố)',kv:'Cầu Giấy',l:['hep'],gio:'Bài báo không nêu giờ cụ thể',nd:'Giao thông trước cổng luôn đông đúc, ùn tắc.',src:[['VOV','2025-10-27','https://vov.vn/xa-hoi/giai-phap-nao-cai-thien-an-toan-giao-thong-khu-vuc-truong-hoc-post1240180.vov']]},
-{h:'cat',ten:'Đường Lạc Long Quân',vt:'Tuyến đường học sinh đi lại (bài báo không nêu vị trí cụ thể)',kv:'Tây Hồ',l:['qua'],gio:'Trên đường đến trường',nd:'Ngày 12/10/2026 một học sinh lớp 10 đi xe đạp điện bị xe máy cắt ngang, ngã xuống đường và gặp tai nạn nghiêm trọng với xe khách 45 chỗ.',src:[['Dân trí','2026-10-15','https://dantri.com.vn/giao-duc/xot-xa-loi-keu-goi-ho-tro-nu-sinh-lop-10-o-ha-noi-bi-tai-nan-thuong-tam-20261015164157085.htm']]},
-{h:'hep',tr:['THPT Đống Đa','THCS Tô Vĩnh Diện'],ten:'Trường THPT Đống Đa và THCS Tô Vĩnh Diện',vt:'Khu vực ngõ Quan Thổ 1, phố Tôn Đức Thắng',kv:'Đống Đa',l:['hep'],gio:'Giờ tan học',nd:'Hàng nghìn học sinh của ba trường cùng đi qua khu vực này. Chợ dân sinh và hàng quán lấn chiếm lòng đường, ngõ.',src:[['Nhân Dân','2023-05-22','https://nhandan.vn/nguy-hiem-rinh-rap-noi-cong-truong-post753965.html']]},
-{h:'hep',tr:['THCS Trung Phụng'],ten:'Trường Tiểu học và THCS Trung Phụng',vt:'Phố Chợ Khâm Thiên',kv:'Đống Đa',l:['hep'],gio:'Giờ đến lớp và giờ tan học',nd:'Trường nằm trong khu dân cư, lối đi nhỏ và hẹp.',src:[['Nhân Dân','2023-05-22','https://nhandan.vn/nguy-hiem-rinh-rap-noi-cong-truong-post753965.html']]},
-{h:'tron',tr:['THCS Hà Đông'],ten:'Trường Tiểu học và THCS Hà Đông',vt:'Đường Hoàng Đôn Hòa, nút giao Tô Hiệu kéo dài, phường Hà Đông',kv:'Hà Đông',l:['qua'],gio:'Giờ học sinh đến trường và tan học',nd:'Giao thông quanh trường đang thay đổi. Từ 23/12/2026 thành phố thí điểm 10 đến 15 ngày: làn xe đạp, đảo tròn tại nút giao, giới hạn 30 km/h, cấm đỗ xe quanh trường. Hãy để ý biển báo mới.',src:[['Kinh tế và Đô thị','2026-12-24','https://kinhtedothi.vn/ha-noi-thi-diem-lan-xe-dap-gioi-han-toc-do-30km-h-quanh-truong-hoc.993345.html']]},
-{h:'congtrinh',tr:['THCS Newton 5'],ten:'Trường Tiểu học và THCS Newton 5',vt:'Khu đô thị Thanh Hà, xã Bình Minh',kv:'Thanh Oai',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Cần cẩu, xe bơm bê tông của công trình đối diện cổng trường hoạt động cả vào giờ cao điểm. Học sinh phải đi sát lòng đường.',src:[['Dân trí','2026-10-06','https://dantri.com.vn/ban-doc/ha-noi-xe-cho-vat-lieu-xay-dung-lien-tuc-hoat-dong-gio-hoc-sinh-den-truong-20261006105529433.htm']]},
-{h:'hep',tr:['THCS Đông Mỹ'],ten:'Trường Tiểu học và THCS Đông Mỹ',vt:'Xã Nam Phù',kv:'Thanh Trì',l:['hep'],gio:'Buổi trưa',nd:'Đường trước cổng hẹp, mặt đường gồ ghề. Xe đưa đón đan xen với xe qua lại.',src:[['Hà Nội Mới','2026-11-01','https://hanoimoi.vn/ap-luc-giao-thong-tai-nhieu-cong-truong-gio-cao-diem-1763774.html']]},
-{h:'taigan',tr:['THCS Mai Lâm'],ten:'Trường THCS Mai Lâm',vt:'Đông Anh (bài báo không nêu tên đường)',kv:'Đông Anh',l:['tai'],gio:'Giờ tan học',nd:'Phụ huynh phản ánh xe tải đi sát học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
-{h:'taigan',tr:['THCS Tiền Phong'],ten:'Trường THCS Tiền Phong',vt:'Mê Linh (bài báo không nêu tên đường)',kv:'Mê Linh',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Xe tải ra vào đúng lúc học sinh đến trường và tan học, đi sát phụ huynh và học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
-{h:'taigan',tr:['THCS Sài Sơn'],ten:'Trường THCS Sài Sơn',vt:'Cụm trường Sài Sơn, Quốc Oai',kv:'Quốc Oai',l:['tai','hep'],gio:'Giờ đưa đón',nd:'Cổng trường thường xuyên ùn tắc và có nhiều xe tải lưu thông.',moi:'Đây là một trong các điểm thí điểm tổ chức lại giao thông. Báo Công lý ngày 15/11/2025 cho biết ùn tắc ở các điểm thí điểm đã giảm đáng kể.',src:[['Báo Xây dựng','2025-04-11','https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm'],['Công lý','2025-11-15','https://congly.vn/nhan-rong-mo-hinh-cong-truong-an-toan-ha-noi-huong-toi-van-hoa-giao-thong-ben-vung-501408.html']]},
-{h:'nga',ten:'Nút giao đường 419 đi xã Hương Sơn',vt:'Đoạn nối từ ngã năm Mỹ Đức',kv:'Mỹ Đức',l:['qua'],gio:'Bài báo không nêu giờ cụ thể',nd:'Nút giao gần 4 trường từ tiểu học đến THCS với hơn 4.000 học sinh, khi đó chưa có đèn tín hiệu hay biển báo.',src:[['Báo và Phát thanh, Truyền hình Hà Nội','2026-05-24','https://hanoionline.vn/nga-tu-khong-den-tin-hieu-gay-mat-an-toan-giao-thong-246400238.htm']]},
-{h:'ray',ten:'Đường sắt Bắc - Nam dọc Quốc lộ 1A',vt:'Đoạn qua xã Phú Xuyên',kv:'Phú Xuyên',l:['sat'],gio:'Hằng ngày, khi đi học và về',nd:'Nhiều trường từ tiểu học đến THPT nằm dọc quốc lộ. Học sinh đi học phải qua các đường ngang và lối đi tự mở cắt qua đường sắt.',src:[['Đại biểu Nhân dân','2025-09-19','https://daibieunhandan.vn/ha-noi-csgt-phoi-hop-cong-an-co-so-bao-dam-an-toan-duong-sat-cho-hoc-sinh-10387218.html']]},
-{h:'lach',tr:['THCS Khương Đình','THPT Khương Hạ'],ten:'Trường THCS Khương Đình và trường liên cấp Khương Hạ',vt:'Phố Khương Hạ',kv:'Thanh Xuân',l:['xe','qua'],gio:'Khoảng 8h30 sáng ngày làm thủ tục thi',nd:'Hai trường đối diện nhau. Phụ huynh đỗ xe dưới lòng đường và vỉa hè, giao thông tắc kéo dài, thí sinh khó qua đường.',src:[['VOV','2025-06-06','https://vov.vn/xa-hoi/giao-thong-diem-thi-thcs-khuong-dinh-thanh-xuan-tac-nghen-truoc-gio-lam-thu-tuc-post1205047.vov']]},
-{h:'khuat',tr:['THCS Trưng Vương'],ten:'Trường THCS Trưng Vương',vt:'Trung tâm Hà Nội (bài báo không nêu tên phố)',kv:'Hoàn Kiếm',l:['hep'],gio:'Giờ đến lớp và giờ tan trường',nd:'Phương tiện đông đúc trước cổng trường, cần có lực lượng phân luồng và sắp xếp xe của phụ huynh.',src:[['VTV','2025-09-06','https://vtv.vn/keo-giam-un-tac-giao-thong-truoc-cong-truong-hoc-100250906114137058.htm']]},
-{h:'lan',ten:'Đường Ỷ Lan, đoạn Đặng Xá',vt:'Tuyến đường học sinh đi lại',kv:'Gia Lâm',l:['hv'],gio:'Vụ việc xảy ra khoảng 20h35',nd:'Tối 9/11/2024 một xe máy vượt ô tô, lấn sang làn ngược chiều và gây tai nạn nghiêm trọng giữa ba xe máy. Những người đi xe đều chưa có giấy phép lái xe.',src:[['Znews','2024-11-12','https://znews.vn/chua-ai-co-bang-trong-vu-tai-nan-khien-hai-hoc-sinh-tu-vong-o-ha-noi-post1510508.html']]},
-{h:'re',tr:['THPT Dương Xá','THCS Dương Xá'],ten:'Chân cầu vượt Quốc lộ 5 rẽ vào đường Ỷ Lan',vt:'Dương Xá',kv:'Gia Lâm',l:['tai','qua'],gio:'Vụ việc xảy ra khoảng 9h40',nd:'Ngày 1/4/2025 xảy ra tai nạn nghiêm trọng giữa xe tải rẽ từ quốc lộ vào đường Ỷ Lan và một xe máy. Trường THPT Dương Xá và THCS Dương Xá có địa chỉ trên đường này.',src:[['Hà Nội Mới','2025-04-01','https://hanoimoi.vn/tai-nan-nghiem-trong-tai-gia-lam-khien-nan-nhan-tu-vong-697513.html'],['Giáo dục và Thời đại (địa chỉ trường)','','https://giaoducthoidai.vn/danh-sach-201-diem-thi-vao-lop-10-nam-2025-tai-ha-noi-post733826.html']]},
-{h:'lan',ten:'Quốc lộ 6, đoạn Phú Nghĩa',vt:'Tuyến đường học sinh đi lại',kv:'Chương Mỹ',l:['tai','hv'],gio:'Vụ việc xảy ra khoảng 16h55',nd:'Ngày 16/12/2024 một xe máy chở ba người ở tuổi học sinh lao sang làn đối diện và gặp tai nạn nghiêm trọng với xe tải.',src:[['Hà Nội Mới','2024-12-16','https://hanoimoi.vn/chuong-my-3-hoc-sinh-thuong-vong-duoi-gam-xe-tai-687595.html']]},
-{h:'doidau',ten:'Trục đường Minh Trí',vt:'Xã Minh Trí (tên cũ)',kv:'Sóc Sơn',l:['tai'],gio:'Vụ việc xảy ra khoảng 7h',nd:'Sáng 13/1/2025 xảy ra tai nạn nghiêm trọng giữa máy xúc và xe máy chở hai học sinh đi ngược chiều.',src:[['Dân trí','2025-01-13','https://dantri.com.vn/xa-hoi/ha-noi-xe-may-va-cham-voi-may-xuc-2-hoc-sinh-tu-vong-20250113162300935.htm']]},
-{h:'khuat',tr:['THCS Nhị Khê'],ten:'Khu vực gần Trường THCS Nhị Khê',vt:'Xã Thường Tín',kv:'Thường Tín',l:['hep'],gio:'Giờ cao điểm',nd:'Từng là một trong các điểm thường xuyên ùn tắc của xã.',moi:'Báo ngày 25/11/2026 cho biết xã đã cơ bản xử lý xong ùn tắc cục bộ tại đây.',src:[['Hà Nội Mới','2026-11-25','https://hanoimoi.vn/xoa-diem-nghen-un-tac-giao-thong-tren-dia-ban-xa-thuong-tin-1767521.html']]},
-{h:'dauTran',tr:['THPT Vạn Xuân'],ten:'Khu vực Trường THPT Vạn Xuân - Hoài Đức',vt:'Xã Dương Hòa',kv:'Hoài Đức',l:['hv'],gio:'Buổi sáng, giờ đến trường',nd:'Cảnh sát giao thông kiểm tra ngày 17/9/2025 và ghi nhận các lỗi không đội mũ bảo hiểm, xe không gương, chưa đủ tuổi điều khiển xe.',src:[['Đại biểu Nhân dân','2025-09-18','https://daibieunhandan.vn/ha-noi-csgt-kiem-tra-dot-xuat-2-diem-truong-xu-ly-hang-chuc-hoc-sinh-vi-pham-10387045.html']]},
-{h:'dauTran',tr:['THPT Trần Phú'],ten:'Khu vực Trường THPT Trần Phú - Ba Vì',vt:'Xã Quảng Oai',kv:'Ba Vì',l:['hv'],gio:'Buổi sáng, giờ đến trường',nd:'Cảnh sát giao thông kiểm tra ngày 17/9/2025 và ghi nhận các lỗi không đội mũ bảo hiểm, xe không gương, chưa đủ tuổi điều khiển xe.',src:[['Đại biểu Nhân dân','2025-09-18','https://daibieunhandan.vn/ha-noi-csgt-kiem-tra-dot-xuat-2-diem-truong-xu-ly-hang-chuc-hoc-sinh-vi-pham-10387045.html']]},
-{h:'dauTran',tr:['THPT Thạch Thất','THPT Hai Bà Trưng','THPT Phùng Khắc Khoan'],ten:'Tỉnh lộ 419 và đường quanh các trường THPT',vt:'Khu vực THPT Thạch Thất, Hai Bà Trưng, Phùng Khắc Khoan',kv:'Thạch Thất',l:['hv'],gio:'Giờ đến trường và tan học',nd:'Phóng viên ghi nhận học sinh đi xe điện không đội mũ, chở hai đến ba người, chạy nhanh và len lỏi giữa dòng xe.',src:[['Bạn Đường','2023-09-06','https://banduong.vn/thach-that-nhieu-hoc-sinh-luon-xe-dien-khong-mu-bao-hiem-ngay-khai-truong-d8161.html']]},
-{h:'oga',ten:'Đường nhánh tỉnh lộ 422',vt:'Từ Nhà máy nước Long Long đến Trường Tiểu học Tân Lập B và cầu Xây, xã Ô Diên',kv:'Đan Phượng',l:['hu'],gio:'Giờ đưa đón',nd:'Mặt đường lồi lõm, ổ gà, bong tróc. Đoạn gần cổng trường đông người, xe máy và xe đạp đi lại khó khăn.',moi:'Xã đã phê duyệt chủ trương sửa đường, dự kiến khởi công quý I/2027.',src:[['Hà Nội Mới','2026-11-28','https://hanoimoi.vn/xa-o-dien-go-noi-lo-mat-an-toan-tren-con-duong-den-truong-1768018.html']]},
-{h:'oga',ten:'Đường 21B đang mở rộng',vt:'Tuyến từ xã Ứng Thiên về phường Thanh Liệt',kv:'Ứng Hòa',l:['hu'],gio:'Nguy hiểm nhất vào buổi tối',nd:'Đường làm xong từng đoạn. Nắp hố ga cao hoặc thấp hơn mặt đường, có cát bụi, sỏi, đèn đường chỗ có chỗ không.',src:[['Hà Nội Mới','2026-12-08','https://hanoimoi.vn/con-duong-nguy-hiem-1769462.html']]},
-{h:'dauTran',tr:['THCS Phúc Lộc'],ten:'Khu vực trường học xã Phúc Lộc',vt:'Có học sinh Trường THCS Phúc Lộc',kv:'Phúc Thọ',l:['hv'],gio:'Giờ đến trường',nd:'Công an kiểm tra ngày 25/9/2026, xử lý gần 20 trường hợp: không đội mũ, xe không biển số, thiếu gương, chưa đủ điều kiện điều khiển xe.',src:[['Sức khỏe và Đời sống','2026-09-25','https://suckhoedoisong.vn/hoc-sinh-vi-pham-giao-thong-phuong-tien-duoc-dua-thang-vao-truong-xu-ly-16926092510295464.htm'],['Hà Nội Mới','2026-09-25','https://baomoi.com/siet-chat-an-toan-giao-thong-tai-khu-vuc-cac-truong-hoc-o-xa-phuc-loc-c56132686.epi']]},
-{h:'nga',ten:'Ngã tư gần trường học ở Sơn Đông',vt:'Tỉnh lộ 418, đoạn Km0 đến Km3',kv:'Sơn Tây',l:['qua'],gio:'Giờ cao điểm',nd:'Đường hẹp, uốn cong nên có nhiều điểm mù. Học sinh và người dân qua lại đông, thường xảy ra va chạm.',moi:'Khi đó chủ đầu tư cho biết sẽ nghiên cứu thêm gờ giảm tốc và biển cảnh báo.',src:[['Báo Xây dựng','2025-06-27','https://baoxaydung.vn/ha-noi-nhieu-diem-mu-gay-mat-an-toan-giao-thong-tren-tinh-lo-418-19225062522121411.htm']]},
-{h:'oga',tr:['THCS Mậu Lương'],ten:'Đường đến Trường Tiểu học và THCS Mậu Lương',vt:'Nối khu đô thị Thanh Hà với phố Hoàng Công, phường Kiến Hưng',kv:'Hà Đông',l:['hu','tai'],gio:'Giờ đi học',nd:'Đường đất sụt lún, nhiều ổ gà, bị đổ phế liệu xây dựng, có xe tải đi qua. Học sinh có nguy cơ ngã xuống mương.',src:[['VOV Giao thông','2024-10-26','https://vovgiaothong.vn/newsaudio/duong-di-hoc-sut-lun-tran-ngap-phe-lieu-d41526.html']]}
+{h:'hep',tr:['THPT Trần Nhân Tông'],ten:'Trường THPT Trần Nhân Tông',vt:'Phố Hương Viên, phường Hai Bà Trưng',kv:['Hai Bà Trưng'],cu:'Hai Bà Trưng',l:['xe','hep'],gio:'Giờ tan học',nd:'Mặt đường không rộng. Chỉ cần một số phụ huynh dừng xe dưới lòng đường là xe phía sau bị dồn lại.',moi:'Theo các bài báo tháng 10/2026, công an phường và nhà trường đã phân luồng nên khu vực này thông thoáng hơn trước.',src:[['Cổng Thông tin điện tử Chính phủ, trang Thủ đô Hà Nội','2026-10-22','https://thanglong.chinhphu.vn/ha-noi-to-chuc-lai-viec-don-hoc-sinh-de-giam-un-tac-truoc-cong-truong-103261022112753739.htm'],['Hà Nội Mới','2026-10-21','https://hanoimoi.vn/bai-hoc-chu-dong-xoa-nut-that-giao-thong-truoc-cong-truong-gio-tan-tam-1762197.html']]},
+{h:'hep',tr:['THCS Minh Khai'],ten:'Trường THCS Minh Khai',vt:'Ngõ 84 phố Kim Ngưu',kv:['Bạch Mai'],cu:'Hai Bà Trưng',l:['hep'],gio:'Giờ tan trường',nd:'Ngõ trước cổng rộng nhưng thường ùn tắc do hàng quán ăn vặt.',moi:'Bài báo cho biết lực lượng xung kích đã trực tại cổng một số trường và ùn tắc giờ tan trường giảm.',src:[['Hà Nội Mới','2026-10-09','https://hanoimoi.vn/xung-kich-giam-un-tac-giao-thong-tai-cong-truong-hoc-1760175.html']]},
+{h:'hep',tr:['THCS Ngô Quyền'],ten:'Trường THCS Ngô Quyền',vt:'Ngõ Quỳnh',kv:['Bạch Mai'],cu:'Hai Bà Trưng',l:['hep','xe'],gio:'Giờ đưa đón',nd:'Cổng trường nằm trong ngõ hẹp. Bài báo nêu đây là nơi cần kẻ vạch và bố trí chỗ dừng đỗ cho xe đưa đón.',moi:'Từ giữa tháng 4 đến cuối tháng 5/2026 có lực lượng xung kích trực tại cổng trường.',src:[['Hà Nội Mới','2026-10-09','https://hanoimoi.vn/xung-kich-giam-un-tac-giao-thong-tai-cong-truong-hoc-1760175.html']]},
+{h:'doidau',ten:'Phố Kim Ngưu, gần số nhà 297',vt:'Tuyến đường học sinh đi lại',kv:[],cu:'Hai Bà Trưng',l:['tai'],gio:'Vụ việc xảy ra khoảng 10h05',nd:'Ngày 30/9/2024 xảy ra tai nạn nghiêm trọng giữa xe tải và xe máy điện do một học sinh lớp 10 điều khiển.',src:[['VOV','2024-09-30','https://vov.gov.vn/nu-sinh-lop-10-tu-vong-thuong-tam-sau-va-cham-voi-xe-tai-o-ha-noi-dtnew-1028038?keyDevice=true']]},
+{h:'via',tr:['THCS Phan Chu Trinh'],ten:'Trường THCS Phan Chu Trinh',vt:'Phố Nguyễn Công Hoan',kv:['Giảng Võ'],cu:'Ba Đình',l:['xe','qua'],gio:'Giờ cao điểm và giờ tan trường',nd:'Ba trường nằm gần nhau trên một phố. Ô tô đậu kín vỉa hè nên học sinh phải đi xuống lòng đường. Phóng viên ghi nhận nhiều xe chạy nhanh, phanh gấp trước học sinh đang sang đường.',src:[['VOV','2025-10-27','https://vov.vn/xa-hoi/giai-phap-nao-cai-thien-an-toan-giao-thong-khu-vuc-truong-hoc-post1240180.vov']]},
+{h:'hep',tr:['THCS Giảng Võ'],ten:'Trường THCS Giảng Võ',vt:'Phường Giảng Võ (bài báo không nêu tên phố)',kv:['Giảng Võ'],cu:'Ba Đình',l:['hep'],gio:'Đầu và cuối giờ học',nd:'Học sinh, phụ huynh và phương tiện tập trung đông trước cổng, dễ ùn tắc và va chạm nếu không tổ chức giao thông hợp lý.',moi:'Ngày 21/9/2026 trường và công an phường ra mắt mô hình cổng trường an toàn giao thông.',src:[['An ninh Thủ đô','2026-09-21','https://anninhthudo.vn/de-cong-truong-khong-con-la-diem-nghen-giao-thong-post669164.antd']]},
+{h:'lach',tr:['THCS Tân Mai'],ten:'Trường THCS Tân Mai',vt:'Phố Tân Mai',kv:['Tương Mai'],cu:'Hoàng Mai',l:['qua'],gio:'Khoảng 6h50 sáng',nd:'Xe cộ đông, không giảm tốc độ hay nhường đường. Học sinh và phụ huynh phải lách giữa các làn xe để sang đường. Trường Tiểu học Tân Mai nằm sát bên.',src:[['VOV','2025-10-27','https://vov.vn/xa-hoi/giai-phap-nao-cai-thien-an-toan-giao-thong-khu-vuc-truong-hoc-post1240180.vov']]},
+{h:'re',ten:'Nút giao Ngọc Hồi và Vành đai 3',vt:'Đường Đỗ Mười, trước bến xe Nước Ngầm',kv:[],cu:'Hoàng Mai',l:['tai','qua'],gio:'Vụ việc xảy ra khoảng 6h50',nd:'Sáng 17/10/2025 xảy ra tai nạn nghiêm trọng giữa xe tải đang rẽ phải và một học sinh lớp 9 đạp xe đến trường.',src:[['VOV','2025-10-17','https://vov.vn/xa-hoi/be-gai-lop-9-bi-xe-tai-can-thuong-tam-tren-duong-den-truong-o-ha-noi-post1238558.vov'],['Tiền Phong','2025-10-17','https://tienphong.vn/nu-sinh-lop-9-o-ha-noi-va-cham-voi-xe-tai-tren-duong-ngoc-hoi-dan-den-cai-ket-thuong-tam-post1787994.tpo']]},
+{h:'taigan',tr:['THCS Gia Thụy'],ten:'Trường THCS Gia Thụy',vt:'Phố Gia Thụy, phường Bồ Đề',kv:['Bồ Đề'],cu:'Long Biên',l:['tai'],gio:'Vụ việc xảy ra khoảng 6h50',nd:'Sáng 24/9/2025 xảy ra tai nạn nghiêm trọng giữa ô tô tải và một học sinh lớp 6, ngay gần cổng trường.',src:[['VietNamNet','2025-09-24','https://vietnamnet.vn/va-cham-voi-o-to-tai-nam-sinh-lop-6-o-ha-noi-tu-vong-2445648.html'],['Báo Xây dựng','2025-09-24','https://baoxaydung.vn/ha-noi-dieu-tra-vu-nam-sinh-lop-6-tu-vong-gan-cong-truong-sau-va-cham-xe-tai-192250924103607292.htm']]},
+{h:'hep',ten:'Trường Phổ thông liên cấp Wellspring',vt:'Ngõ 95 phố Ái Mộ, phường Bồ Đề',kv:['Bồ Đề'],cu:'Long Biên',l:['xe','hep'],gio:'Giờ cao điểm đưa đón',nd:'Hàng chục xe đưa đón đỗ gần kín ngõ và khu vực xung quanh. Phụ huynh đỗ xe thành hàng hai.',src:[['Hà Nội Mới','2026-03-16','https://hanoimoi.vn/go-nut-that-giao-thong-truoc-cong-truong-hoc-gio-cao-diem-739102.html']]},
+{h:'via',tr:['THCS Từ Liêm 3'],ten:'Trường THCS Từ Liêm 3',vt:'Ngõ 54 Lê Quang Đạo',kv:['Từ Liêm'],cu:'Nam Từ Liêm',l:['xe'],gio:'Khoảng 7h sáng',nd:'Hàng chục ô tô đỗ kín vỉa hè và lấn lòng đường quanh trường, học sinh phải đi xuống lòng đường.',src:[['Dân trí','2026-09-18','https://dantri.com.vn/ban-doc/ha-noi-duong-den-truong-bi-o-to-bua-vay-hoc-sinh-phai-xuong-long-duong-20260918111754815.htm']]},
+{h:'khuat',tr:['THPT Xuân Đỉnh','THCS Xuân Đỉnh'],ten:'Cụm trường Tiểu học, THCS, THPT Xuân Đỉnh',vt:'Phường Xuân Đỉnh',kv:['Xuân Đỉnh'],cu:'Bắc Từ Liêm',l:['xe','hep'],gio:'Đông nhất khoảng 17h đến 18h',nd:'Nhiều trường có cổng trên cùng một tuyến đường nên hay ùn tắc vào giờ cao điểm.',moi:'Đây là một trong các điểm thí điểm tổ chức lại giao thông. Báo Công lý ngày 15/11/2025 cho biết ùn tắc ở các điểm thí điểm đã giảm đáng kể.',src:[['Báo Xây dựng','2025-04-11','https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm'],['Giáo dục và Thời đại','2024-03-06','https://giaoducthoidai.vn/ngan-chan-o-to-vay-cong-truong-hoc-tao-khong-gian-an-toan-cho-hoc-sinh-post674277.html'],['Công lý','2025-11-15','https://congly.vn/nhan-rong-mo-hinh-cong-truong-an-toan-ha-noi-huong-toi-van-hoa-giao-thong-ben-vung-501408.html']]},
+{h:'via',tr:['THCS Nghĩa Tân'],ten:'Trường THCS Nghĩa Tân',vt:'Cầu Giấy (bài báo không nêu tên phố)',kv:['Nghĩa Đô'],cu:'Cầu Giấy',l:['xe','hep'],gio:'Giờ tan học',nd:'Đoạn đường hơn 100 mét có hai trường liền kề. Phụ huynh đỗ xe đầy vỉa hè, tràn xuống lòng đường, cộng thêm hàng quán lấn đường.',src:[['VOV Giao thông','2026-01-27','https://vovgiaothong.vn/newsaudio/cong-truong-an-toan-bai-1-mat-an-toan-ngay-tu-cong-d50204.html']]},
+{h:'khuat',tr:['THPT Chuyên Hà Nội - Amsterdam'],ten:'Trường Hà Nội - Toronto và THPT chuyên Hà Nội - Amsterdam',vt:'Khu vực trước cổng hai trường (bài báo không nêu tên phố)',kv:['Yên Hòa'],cu:'Cầu Giấy',l:['hep'],gio:'Bài báo không nêu giờ cụ thể',nd:'Giao thông trước cổng luôn đông đúc, ùn tắc.',src:[['VOV','2025-10-27','https://vov.vn/xa-hoi/giai-phap-nao-cai-thien-an-toan-giao-thong-khu-vuc-truong-hoc-post1240180.vov']]},
+{h:'cat',ten:'Đường Lạc Long Quân',vt:'Tuyến đường học sinh đi lại (bài báo không nêu vị trí cụ thể)',kv:[],cu:'Tây Hồ',l:['qua'],gio:'Trên đường đến trường',nd:'Ngày 12/10/2026 một học sinh lớp 10 đi xe đạp điện bị xe máy cắt ngang, ngã xuống đường và gặp tai nạn nghiêm trọng với xe khách 45 chỗ.',src:[['Dân trí','2026-10-15','https://dantri.com.vn/giao-duc/xot-xa-loi-keu-goi-ho-tro-nu-sinh-lop-10-o-ha-noi-bi-tai-nan-thuong-tam-20261015164157085.htm']]},
+{h:'hep',tr:['THPT Đống Đa','THCS Tô Vĩnh Diện'],ten:'Trường THPT Đống Đa và THCS Tô Vĩnh Diện',vt:'Khu vực ngõ Quan Thổ 1, phố Tôn Đức Thắng',kv:['Ô Chợ Dừa'],cu:'Đống Đa',l:['hep'],gio:'Giờ tan học',nd:'Hàng nghìn học sinh của ba trường cùng đi qua khu vực này. Chợ dân sinh và hàng quán lấn chiếm lòng đường, ngõ.',src:[['Nhân Dân','2023-05-22','https://nhandan.vn/nguy-hiem-rinh-rap-noi-cong-truong-post753965.html']]},
+{h:'hep',tr:['THCS Trung Phụng'],ten:'Trường Tiểu học và THCS Trung Phụng',vt:'Phố Chợ Khâm Thiên',kv:['Văn Miếu - Quốc Tử Giám'],cu:'Đống Đa',l:['hep'],gio:'Giờ đến lớp và giờ tan học',nd:'Trường nằm trong khu dân cư, lối đi nhỏ và hẹp.',src:[['Nhân Dân','2023-05-22','https://nhandan.vn/nguy-hiem-rinh-rap-noi-cong-truong-post753965.html']]},
+{h:'tron',tr:['THCS Hà Đông'],ten:'Trường Tiểu học và THCS Hà Đông',vt:'Đường Hoàng Đôn Hòa, nút giao Tô Hiệu kéo dài, phường Hà Đông',kv:['Hà Đông'],cu:'Hà Đông',l:['qua'],gio:'Giờ học sinh đến trường và tan học',nd:'Giao thông quanh trường đang thay đổi. Từ 23/12/2026 thành phố thí điểm 10 đến 15 ngày: làn xe đạp, đảo tròn tại nút giao, giới hạn 30 km/h, cấm đỗ xe quanh trường. Hãy để ý biển báo mới.',src:[['Kinh tế và Đô thị','2026-12-24','https://kinhtedothi.vn/ha-noi-thi-diem-lan-xe-dap-gioi-han-toc-do-30km-h-quanh-truong-hoc.993345.html']]},
+{h:'congtrinh',tr:['THCS Newton 5'],ten:'Trường Tiểu học và THCS Newton 5',vt:'Khu đô thị Thanh Hà, xã Bình Minh',kv:['Bình Minh'],cu:'Thanh Oai',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Cần cẩu, xe bơm bê tông của công trình đối diện cổng trường hoạt động cả vào giờ cao điểm. Học sinh phải đi sát lòng đường.',src:[['Dân trí','2026-10-06','https://dantri.com.vn/ban-doc/ha-noi-xe-cho-vat-lieu-xay-dung-lien-tuc-hoat-dong-gio-hoc-sinh-den-truong-20261006105529433.htm']]},
+{h:'hep',tr:['THCS Đông Mỹ'],ten:'Trường Tiểu học và THCS Đông Mỹ',vt:'Xã Nam Phù',kv:['Nam Phù'],cu:'Thanh Trì',l:['hep'],gio:'Buổi trưa',nd:'Đường trước cổng hẹp, mặt đường gồ ghề. Xe đưa đón đan xen với xe qua lại.',src:[['Hà Nội Mới','2026-11-01','https://hanoimoi.vn/ap-luc-giao-thong-tai-nhieu-cong-truong-gio-cao-diem-1763774.html']]},
+{h:'taigan',tr:['THCS Mai Lâm'],ten:'Trường THCS Mai Lâm',vt:'Đông Anh (bài báo không nêu tên đường)',kv:['Đông Anh'],cu:'Đông Anh',l:['tai'],gio:'Giờ tan học',nd:'Phụ huynh phản ánh xe tải đi sát học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
+{h:'taigan',tr:['THCS Tiền Phong'],ten:'Trường THCS Tiền Phong',vt:'Mê Linh (bài báo không nêu tên đường)',kv:[],cu:'Mê Linh',l:['tai'],gio:'Giờ đến trường và tan học',nd:'Xe tải ra vào đúng lúc học sinh đến trường và tan học, đi sát phụ huynh và học sinh.',src:[['Công an Nhân dân','2025-10-01','https://cand.vn/Phong-su/am-anh-hung-than-xa-lo-gio-tan-hoc-i783203']]},
+{h:'taigan',tr:['THCS Sài Sơn'],ten:'Trường THCS Sài Sơn',vt:'Cụm trường Sài Sơn, Quốc Oai',kv:['Quốc Oai'],cu:'Quốc Oai',l:['tai','hep'],gio:'Giờ đưa đón',nd:'Cổng trường thường xuyên ùn tắc và có nhiều xe tải lưu thông.',moi:'Đây là một trong các điểm thí điểm tổ chức lại giao thông. Báo Công lý ngày 15/11/2025 cho biết ùn tắc ở các điểm thí điểm đã giảm đáng kể.',src:[['Báo Xây dựng','2025-04-11','https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm'],['Công lý','2025-11-15','https://congly.vn/nhan-rong-mo-hinh-cong-truong-an-toan-ha-noi-huong-toi-van-hoa-giao-thong-ben-vung-501408.html']]},
+{h:'nga',ten:'Nút giao đường 419 đi xã Hương Sơn',vt:'Đoạn nối từ ngã năm Mỹ Đức',kv:[],cu:'Mỹ Đức',l:['qua'],gio:'Bài báo không nêu giờ cụ thể',nd:'Nút giao gần 4 trường từ tiểu học đến THCS với hơn 4.000 học sinh, khi đó chưa có đèn tín hiệu hay biển báo.',src:[['Báo và Phát thanh, Truyền hình Hà Nội','2026-05-24','https://hanoionline.vn/nga-tu-khong-den-tin-hieu-gay-mat-an-toan-giao-thong-246400238.htm']]},
+{h:'ray',ten:'Đường sắt Bắc - Nam dọc Quốc lộ 1A',vt:'Đoạn qua xã Phú Xuyên',kv:['Phú Xuyên'],cu:'Phú Xuyên',l:['sat'],gio:'Hằng ngày, khi đi học và về',nd:'Nhiều trường từ tiểu học đến THPT nằm dọc quốc lộ. Học sinh đi học phải qua các đường ngang và lối đi tự mở cắt qua đường sắt.',src:[['Đại biểu Nhân dân','2025-09-19','https://daibieunhandan.vn/ha-noi-csgt-phoi-hop-cong-an-co-so-bao-dam-an-toan-duong-sat-cho-hoc-sinh-10387218.html']]},
+{h:'lach',tr:['THCS Khương Đình','THPT Khương Hạ'],ten:'Trường THCS Khương Đình và trường liên cấp Khương Hạ',vt:'Phố Khương Hạ',kv:['Khương Đình'],cu:'Thanh Xuân',l:['xe','qua'],gio:'Khoảng 8h30 sáng ngày làm thủ tục thi',nd:'Hai trường đối diện nhau. Phụ huynh đỗ xe dưới lòng đường và vỉa hè, giao thông tắc kéo dài, thí sinh khó qua đường.',src:[['VOV','2025-06-06','https://vov.vn/xa-hoi/giao-thong-diem-thi-thcs-khuong-dinh-thanh-xuan-tac-nghen-truoc-gio-lam-thu-tuc-post1205047.vov']]},
+{h:'khuat',tr:['THCS Trưng Vương'],ten:'Trường THCS Trưng Vương',vt:'Trung tâm Hà Nội (bài báo không nêu tên phố)',kv:['Cửa Nam'],cu:'Hoàn Kiếm',l:['hep'],gio:'Giờ đến lớp và giờ tan trường',nd:'Phương tiện đông đúc trước cổng trường, cần có lực lượng phân luồng và sắp xếp xe của phụ huynh.',src:[['VTV','2025-09-06','https://vtv.vn/keo-giam-un-tac-giao-thong-truoc-cong-truong-hoc-100250906114137058.htm']]},
+{h:'lan',ten:'Đường Ỷ Lan, đoạn Đặng Xá',vt:'Tuyến đường học sinh đi lại',kv:[],cu:'Gia Lâm',l:['hv'],gio:'Vụ việc xảy ra khoảng 20h35',nd:'Tối 9/11/2024 một xe máy vượt ô tô, lấn sang làn ngược chiều và gây tai nạn nghiêm trọng giữa ba xe máy. Những người đi xe đều chưa có giấy phép lái xe.',src:[['Znews','2024-11-12','https://znews.vn/chua-ai-co-bang-trong-vu-tai-nan-khien-hai-hoc-sinh-tu-vong-o-ha-noi-post1510508.html']]},
+{h:'re',tr:['THPT Dương Xá','THCS Dương Xá'],ten:'Chân cầu vượt Quốc lộ 5 rẽ vào đường Ỷ Lan',vt:'Dương Xá',kv:['Gia Lâm'],cu:'Gia Lâm',l:['tai','qua'],gio:'Vụ việc xảy ra khoảng 9h40',nd:'Ngày 1/4/2025 xảy ra tai nạn nghiêm trọng giữa xe tải rẽ từ quốc lộ vào đường Ỷ Lan và một xe máy. Trường THPT Dương Xá và THCS Dương Xá có địa chỉ trên đường này.',src:[['Hà Nội Mới','2025-04-01','https://hanoimoi.vn/tai-nan-nghiem-trong-tai-gia-lam-khien-nan-nhan-tu-vong-697513.html'],['Giáo dục và Thời đại (địa chỉ trường)','','https://giaoducthoidai.vn/danh-sach-201-diem-thi-vao-lop-10-nam-2025-tai-ha-noi-post733826.html']]},
+{h:'lan',ten:'Quốc lộ 6, đoạn Phú Nghĩa',vt:'Tuyến đường học sinh đi lại',kv:['Phú Nghĩa'],cu:'Chương Mỹ',l:['tai','hv'],gio:'Vụ việc xảy ra khoảng 16h55',nd:'Ngày 16/12/2024 một xe máy chở ba người ở tuổi học sinh lao sang làn đối diện và gặp tai nạn nghiêm trọng với xe tải.',src:[['Hà Nội Mới','2024-12-16','https://hanoimoi.vn/chuong-my-3-hoc-sinh-thuong-vong-duoi-gam-xe-tai-687595.html']]},
+{h:'doidau',ten:'Trục đường Minh Trí',vt:'Xã Minh Trí (tên cũ)',kv:['Kim Anh'],cu:'Sóc Sơn',l:['tai'],gio:'Vụ việc xảy ra khoảng 7h',nd:'Sáng 13/1/2025 xảy ra tai nạn nghiêm trọng giữa máy xúc và xe máy chở hai học sinh đi ngược chiều.',src:[['Dân trí','2025-01-13','https://dantri.com.vn/xa-hoi/ha-noi-xe-may-va-cham-voi-may-xuc-2-hoc-sinh-tu-vong-20250113162300935.htm']]},
+{h:'khuat',tr:['THCS Nhị Khê'],ten:'Khu vực gần Trường THCS Nhị Khê',vt:'Xã Thường Tín',kv:['Thường Tín'],cu:'Thường Tín',l:['hep'],gio:'Giờ cao điểm',nd:'Từng là một trong các điểm thường xuyên ùn tắc của xã.',moi:'Báo ngày 25/11/2026 cho biết xã đã cơ bản xử lý xong ùn tắc cục bộ tại đây.',src:[['Hà Nội Mới','2026-11-25','https://hanoimoi.vn/xoa-diem-nghen-un-tac-giao-thong-tren-dia-ban-xa-thuong-tin-1767521.html']]},
+{h:'dauTran',tr:['THPT Vạn Xuân'],ten:'Khu vực Trường THPT Vạn Xuân - Hoài Đức',vt:'Xã Dương Hòa',kv:['Dương Hòa'],cu:'Hoài Đức',l:['hv'],gio:'Buổi sáng, giờ đến trường',nd:'Cảnh sát giao thông kiểm tra ngày 17/9/2025 và ghi nhận các lỗi không đội mũ bảo hiểm, xe không gương, chưa đủ tuổi điều khiển xe.',src:[['Đại biểu Nhân dân','2025-09-18','https://daibieunhandan.vn/ha-noi-csgt-kiem-tra-dot-xuat-2-diem-truong-xu-ly-hang-chuc-hoc-sinh-vi-pham-10387045.html']]},
+{h:'dauTran',tr:['THPT Trần Phú'],ten:'Khu vực Trường THPT Trần Phú - Ba Vì',vt:'Xã Quảng Oai',kv:['Quảng Oai'],cu:'Ba Vì',l:['hv'],gio:'Buổi sáng, giờ đến trường',nd:'Cảnh sát giao thông kiểm tra ngày 17/9/2025 và ghi nhận các lỗi không đội mũ bảo hiểm, xe không gương, chưa đủ tuổi điều khiển xe.',src:[['Đại biểu Nhân dân','2025-09-18','https://daibieunhandan.vn/ha-noi-csgt-kiem-tra-dot-xuat-2-diem-truong-xu-ly-hang-chuc-hoc-sinh-vi-pham-10387045.html']]},
+{h:'dauTran',tr:['THPT Thạch Thất','THPT Hai Bà Trưng','THPT Phùng Khắc Khoan'],ten:'Tỉnh lộ 419 và đường quanh các trường THPT',vt:'Khu vực THPT Thạch Thất, Hai Bà Trưng, Phùng Khắc Khoan',kv:['Thạch Thất','Hạ Bằng','Tây Phương'],cu:'Thạch Thất',l:['hv'],gio:'Giờ đến trường và tan học',nd:'Phóng viên ghi nhận học sinh đi xe điện không đội mũ, chở hai đến ba người, chạy nhanh và len lỏi giữa dòng xe.',src:[['Bạn Đường','2023-09-06','https://banduong.vn/thach-that-nhieu-hoc-sinh-luon-xe-dien-khong-mu-bao-hiem-ngay-khai-truong-d8161.html']]},
+{h:'oga',ten:'Đường nhánh tỉnh lộ 422',vt:'Từ Nhà máy nước Long Long đến Trường Tiểu học Tân Lập B và cầu Xây, xã Ô Diên',kv:['Ô Diên'],cu:'Đan Phượng',l:['hu'],gio:'Giờ đưa đón',nd:'Mặt đường lồi lõm, ổ gà, bong tróc. Đoạn gần cổng trường đông người, xe máy và xe đạp đi lại khó khăn.',moi:'Xã đã phê duyệt chủ trương sửa đường, dự kiến khởi công quý I/2027.',src:[['Hà Nội Mới','2026-11-28','https://hanoimoi.vn/xa-o-dien-go-noi-lo-mat-an-toan-tren-con-duong-den-truong-1768018.html']]},
+{h:'oga',ten:'Đường 21B đang mở rộng',vt:'Tuyến từ xã Ứng Thiên về phường Thanh Liệt',kv:['Ứng Thiên'],cu:'Ứng Hòa',l:['hu'],gio:'Nguy hiểm nhất vào buổi tối',nd:'Đường làm xong từng đoạn. Nắp hố ga cao hoặc thấp hơn mặt đường, có cát bụi, sỏi, đèn đường chỗ có chỗ không.',src:[['Hà Nội Mới','2026-12-08','https://hanoimoi.vn/con-duong-nguy-hiem-1769462.html']]},
+{h:'dauTran',tr:['THCS Phúc Lộc'],ten:'Khu vực trường học xã Phúc Lộc',vt:'Có học sinh Trường THCS Phúc Lộc',kv:['Phúc Lộc'],cu:'Phúc Thọ',l:['hv'],gio:'Giờ đến trường',nd:'Công an kiểm tra ngày 25/9/2026, xử lý gần 20 trường hợp: không đội mũ, xe không biển số, thiếu gương, chưa đủ điều kiện điều khiển xe.',src:[['Sức khỏe và Đời sống','2026-09-25','https://suckhoedoisong.vn/hoc-sinh-vi-pham-giao-thong-phuong-tien-duoc-dua-thang-vao-truong-xu-ly-16926092510295464.htm'],['Hà Nội Mới','2026-09-25','https://baomoi.com/siet-chat-an-toan-giao-thong-tai-khu-vuc-cac-truong-hoc-o-xa-phuc-loc-c56132686.epi']]},
+{h:'nga',ten:'Ngã tư gần trường học ở Sơn Đông',vt:'Tỉnh lộ 418, đoạn Km0 đến Km3',kv:['Đoài Phương'],cu:'Sơn Tây',l:['qua'],gio:'Giờ cao điểm',nd:'Đường hẹp, uốn cong nên có nhiều điểm mù. Học sinh và người dân qua lại đông, thường xảy ra va chạm.',moi:'Khi đó chủ đầu tư cho biết sẽ nghiên cứu thêm gờ giảm tốc và biển cảnh báo.',src:[['Báo Xây dựng','2025-06-27','https://baoxaydung.vn/ha-noi-nhieu-diem-mu-gay-mat-an-toan-giao-thong-tren-tinh-lo-418-19225062522121411.htm']]},
+{h:'oga',tr:['THCS Mậu Lương'],ten:'Đường đến Trường Tiểu học và THCS Mậu Lương',vt:'Nối khu đô thị Thanh Hà với phố Hoàng Công, phường Kiến Hưng',kv:['Kiến Hưng'],cu:'Hà Đông',l:['hu','tai'],gio:'Giờ đi học',nd:'Đường đất sụt lún, nhiều ổ gà, bị đổ phế liệu xây dựng, có xe tải đi qua. Học sinh có nguy cơ ngã xuống mương.',src:[['VOV Giao thông','2024-10-26','https://vovgiaothong.vn/newsaudio/duong-di-hoc-sut-lun-tran-ngap-phe-lieu-d41526.html']]}
 ];
 // ===== Hình mô phỏng nhìn từ trên xuống, vẽ bằng SVG nên không cần mạng =====
 const HINH=(function(){
@@ -90,43 +90,200 @@ const HINH=(function(){
 })();
 const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dnhk" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#ef4444" opacity=".2"/><rect width="4" height="9" fill="#ef4444" opacity=".42"/></pattern><marker id="dnhd" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#dc2626"/></marker><marker id="dnhx" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#15803d"/></marker></defs></svg>';
 const hinh=k=>`<figure class="dnh-h"><svg viewBox="0 0 360 200" role="img" aria-label="${HINH[k].t}">${HINH[k].s}</svg><figcaption>Hình mô phỏng loại nguy cơ, không phải ảnh hiện trường. Ví dụ: ${HINH[k].t}</figcaption></figure>`;
-// Danh sách trường để tra cứu theo khu vực (tên quận, huyện cũ). "Tên|địa chỉ"; P = THPT, C = THCS.
-// Nguồn: danh sách khối THPT của Sở GD&ĐT Hà Nội và danh sách 201 điểm thi lớp 10 năm 2025. Chưa đủ mọi trường THCS và trường tư thục.
+// Trường theo phường, xã mới (chính quyền địa phương 2 cấp, từ 1/7/2025). Mỗi trường: "loại tên|địa chỉ|tên các trường cũ đã gộp vào".
+// Loại: P = THPT, N = THCS và THPT, C = THCS, L = Tiểu học và THCS.
+// THPT: danh mục mã trường THPT 2026. THCS: danh sách sau đợt sắp xếp trường tháng 8/2026.
 const TRUONG={
-'Ba Đình':'P Nguyễn Trãi|50 Nam Cao;P Phạm Hồng Thái|1 Nguyễn Văn Ngọc;P Phan Đình Phùng|30 Phan Đình Phùng;C Phan Chu Trinh|24 Nguyễn Công Hoan;C Thành Công|Khu tập thể Thành Công;C Ba Đình|145 Hoàng Hoa Thám;C Giảng Võ',
-'Ba Vì':'P Ba Vì|Xã Ba Trại;P Bất Bạt|Xã Sơn Đà;P Minh Quang|Xã Minh Quang;P Ngô Quyền|Xã Vạn Thắng;P Quảng Oai|288 đường Quảng Oai;P Dân tộc Nội trú;P Trần Phú;C Ba Trại|Xã Ba Trại;C Vạn Thắng|Xã Vạn Thắng;C Tây Đằng|163 đường Quảng Oai',
-'Bắc Từ Liêm':'P Nguyễn Thị Minh Khai|4 Võ Quý Huân;P Thượng Cát|Đường Sùng Khang;P Xuân Đỉnh|178 đường Xuân Đỉnh;C Thượng Cát|Đường Kỳ Vũ;C Xuân Đỉnh|188 đường Xuân Đỉnh',
-'Cầu Giấy':'P Cầu Giấy|Ngõ 118 Nguyễn Khánh Toàn;P Chuyên Đại học Sư phạm;P Chuyên Hà Nội - Amsterdam|1 Hoàng Minh Giám;P Global;P Hồng Bàng;P Yên Hòa|251 Nguyễn Khang;C Dịch Vọng Hậu|Ngõ 78 Duy Tân;C Trần Duy Hưng|5 Nguyễn Xuân Linh;C Dịch Vọng|186 Nguyễn Khánh Toàn;C Nghĩa Tân',
-'Chương Mỹ':'P Chúc Động|Xã Tốt Động;P Chương Mỹ A|Thị trấn Chúc Sơn;P Chương Mỹ B|Xã Hồng Phú;P Nguyễn Văn Trỗi|Xã Hữu Văn;P Xuân Mai|Thị trấn Xuân Mai;C Tốt Động|Xã Tốt Động;C Ngọc Hòa|Xã Ngọc Hòa;C Đồng Phú|Xã Hồng Phú;C Lương Mỹ|Xã Hoàng Văn Thụ;C Phú Nghĩa A|Xã Phú Nghĩa',
-'Đan Phượng':'P Đan Phượng|Thị trấn Phùng;P Hồng Thái|Xã Hồng Hà;P Tân Lập|Xã Tân Lập;P Thọ Xuân|Xã Thọ Xuân;C Tân Lập|Xã Tân Lập',
-'Đông Anh':'P Bắc Thăng Long|Xã Kim Chung;P Cổ Loa|Xã Đông Hội;P Đông Anh;P Liên Hà|Xã Liên Hà;P Vân Nội|Xã Vân Nội;C Kim Chung|Xã Kim Chung;C Cổ Loa|Xã Cổ Loa;C Thị trấn Đông Anh|Thị trấn Đông Anh;C Nguyên Khê|Xã Nguyên Khê;C Thụy Lâm|Xã Thụy Lâm;C Bắc Hồng|Xã Bắc Hồng;C Mai Lâm',
-'Đống Đa':'P Đống Đa|10 ngõ Quan Thổ 1, Tôn Đức Thắng;P Kim Liên|1 ngõ 4C Đặng Văn Ngữ;P Lê Quý Đôn|195 ngõ Xã Đàn 2;P Quang Trung|178 đường Láng;P Phan Huy Chú|34 ngõ 49 Huỳnh Thúc Kháng;P Hoàng Cầu;P Ngô Tất Tố;P Quốc tế Phú Châu;C Nguyễn Trường Tộ|28 ngõ 371 La Thành;C Đống Đa|28 Lương Định Của;C Thái Thịnh|131A Thái Thịnh;C Tô Vĩnh Diện;C Trung Phụng|Phố Chợ Khâm Thiên',
-'Gia Lâm':'P Cao Bá Quát|57 đường Cổ Bi;P Dương Xá|48 đường Ỷ Lan;P Nguyễn Văn Cừ;P Yên Viên;C Cao Bá Quát|Khu đô thị Đặng Xá;C Dương Xá|28 đường Ỷ Lan;C Bát Tràng|Xã Bát Tràng;C Thị trấn Trâu Quỳ|25 Nguyễn Khiêm Ích;C Ninh Hiệp|Xã Ninh Hiệp;C Thị trấn Yên Viên|12/670 Hà Huy Tập',
-'Hà Đông':'P Chuyên Nguyễn Huệ|560B Quang Trung;P Lê Lợi;P Lê Quý Đôn|4 Nhuệ Giang;P Quang Trung|Ngõ 2 Quang Trung;P Trần Hưng Đạo|157 phố Xốm;C Nguyễn Trãi|2 Nguyễn Thị Minh Khai;C Lê Quý Đôn|Phường Dương Nội;C Dương Nội|101 đường Chùa Võ;C Trần Đăng Ninh|Phường Quang Trung;C Phú La|Phố Văn Phú;C Phú Lương|Phường Phú Lương;C Hà Đông|Đường Hoàng Đôn Hòa;C Mậu Lương|Phường Kiến Hưng',
-'Hai Bà Trưng':'P Trần Nhân Tông|15 phố Hương Viên;P Thăng Long|44 Tạ Quang Bửu;P Đoàn Kết;P Ngô Gia Tự;C Ngô Quyền|273 ngõ Quỳnh;C Quỳnh Mai|8 phố Quỳnh Lôi;C Hà Huy Tập|14 ngõ 204 Hồng Mai;C Lương Yên|Ngõ 63 phố Lương Yên;C Minh Khai|Ngõ 84 phố Kim Ngưu;C Ngô Gia Tự',
-'Hoài Đức':'P Hoài Đức A;P Hoài Đức B|Xã An Khánh;P Hoài Đức C|Xã Song Phương;P Vạn Xuân|Xã Cát Quế;C Đức Giang|Xã Đức Giang;C An Khánh|Xã An Khánh;C Yên Sở|Xã Yên Sở;C Nguyễn Văn Huyên|Xã Sơn Đồng',
-'Hoàn Kiếm':'P Trần Phú|8 Hai Bà Trưng;P Việt Đức;C Nguyễn Du|44-46 Hàng Quạt;C Ngô Sĩ Liên|27-29 Hàm Long;C Trưng Vương',
-'Hoàng Mai':'P Hoàng Văn Thụ;P Trương Định|204 phố Tân Mai;P Việt Nam - Ba Lan;C Lĩnh Nam|Ngõ 649 đường Lĩnh Nam;C Trần Phú|16 đường Khuyến Lương;C Tân Mai|147 phố Tân Mai;C Hoàng Liệt|2 đường Hoàng Liệt',
-'Long Biên':'P Lý Thường Kiệt;P Nguyễn Gia Thiều|27 ngõ 298 Ngọc Lâm;P Phúc Lợi|Phường Phúc Lợi;P Thạch Bàn;C Thượng Thanh|Phường Thượng Thanh;C Lý Sơn|99 phố Đức Giang;C Ngọc Lâm|6 ngõ 370 Nguyễn Văn Cừ;C Thạch Bàn|193 đường Thạch Bàn;C Gia Thụy|Phố Gia Thụy',
-'Mê Linh':'P Mê Linh|Xã Đại Thịnh;P Quang Minh|Thị trấn Chi Đông;P Tiền Phong;P Tiến Thịnh|Xã Tiến Thịnh;P Tự Lập|Xã Tự Lập;P Yên Lãng|Xã Liên Mạc;C Chi Đông|Thị trấn Chi Đông;C Tiền Phong|Xã Tiền Phong',
-'Mỹ Đức':'P Đinh Tiên Hoàng;P Hợp Thanh|Xã Hợp Thanh;P Mỹ Đức A|Thị trấn Đại Nghĩa;P Mỹ Đức B;P Mỹ Đức C|Xã Vạn Tín;C Mỹ Đức|Thị trấn Đại Nghĩa;C Hồng Sơn|Xã Hồng Sơn;C Tuy Lai|Xã Tuy Lai',
-'Nam Từ Liêm':'P Đại Mỗ;P Mỹ Đình|89 đường Mỹ Đình;P Trung Văn;P Xuân Phương|Phường Xuân Phương;C Nguyễn Quý Đức|Ngõ 8 đường Quang Tiến;C Tây Mỗ|2 phố Cầu Cốc;C Mễ Trì|6 ngõ Đồng Me;C Nam Từ Liêm|26 phố Thị Cấm;C Mỹ Đình 1|Phường Mỹ Đình 1;C Từ Liêm 3|Ngõ 54 Lê Quang Đạo',
-'Phú Xuyên':'P Đồng Quan|Xã Phượng Dực;P Phú Xuyên A|Thị trấn Phú Xuyên;P Phú Xuyên B|Xã Tri Thủy;P Tân Dân|Xã Tân Dân;C Trần Phú|Thị trấn Phú Xuyên;C Tân Dân|Xã Tân Dân',
-'Phúc Thọ':'P Ngọc Tảo|Xã Ngọc Tảo;P Phúc Thọ|Xã Võng Xuyên;P Vân Cốc;P Hữu Nghị T78;C Ngọc Tảo|Xã Ngọc Tảo;C Vân Phúc|Xã Vân Phúc;C Long Xuyên|Xã Long Thượng;C Phúc Lộc|Xã Phúc Lộc',
-'Quốc Oai':'P Cao Bá Quát|Xã Cộng Hòa;P Minh Khai|Xã Cấn Hữu;P Quốc Oai|Thị trấn Quốc Oai;P Phan Huy Chú|Xã Sài Sơn;P Phú Bình;C Cộng Hòa|Xã Cộng Hòa;C Cấn Hữu|Xã Cấn Hữu;C Sài Sơn|Xã Sài Sơn',
-'Sóc Sơn':'P Đa Phúc;P Kim Anh|Xã Thanh Xuân;P Minh Phú|Đường 35, xã Minh Phú;P Minh Trí;P Sóc Sơn;P Trung Giã|Phố Nỉ, xã Trung Giã;P Xuân Giang;P Nguyễn Thượng Hiền;P Phùng Khắc Khoan;C Thị trấn Sóc Sơn|Thị trấn Sóc Sơn;C Thanh Xuân|Xã Thanh Xuân;C Minh Phú|Xã Minh Phú;C Nguyễn Du|Km 2 Quốc lộ 2, xã Phù Lỗ;C Phú Minh|Xã Phú Minh;C Trung Giã|Phố Nỉ, xã Trung Giã;C Xuân Giang|Xã Xuân Giang;C Đông Xuân|Xã Đông Xuân',
-'Sơn Tây':'P Chuyên Sơn Tây|57 đường Đền Và;P Tùng Thiện|20 phố Tùng Thiện;P Xuân Khanh|175 đường Đá Bạc;P Hữu Nghị 80;C Phùng Hưng|Đường Quang Trung',
-'Tây Hồ':'P Chuyên Chu Văn An|10 Thụy Khuê;P Tây Hồ|41 phố Phú Thượng;C Chu Văn An|17 Thụy Khuê;C Đông Thái|149 Trích Sài;C Xuân La|34 Xuân La;C Phú Thượng|37 Phú Gia',
-'Thạch Thất':'P Bắc Lương Sơn|Xã Yên Bình;P Hai Bà Trưng|Xã Tân Xã;P Minh Hà|Xã Lam Sơn;P Phùng Khắc Khoan|Xã Quang Trung;P Thạch Thất|Xã Kim Quan;C Bình Yên|Xã Bình Yên;C Đại Đồng|Xã Đại Đồng;C Thạch Thất|Thị trấn Liên Quan',
-'Thanh Oai':'P Bắc Hà;P Nguyễn Du|Xã Dân Hòa;P Thanh Oai A|Xã Đỗ Động;P Thanh Oai B;C Nguyễn Trực|Thị trấn Kim Bài;C Cao Viên|Xã Cao Viên;C Newton 5|Khu đô thị Thanh Hà',
-'Thanh Trì':'P Đông Mỹ;P Ngô Thì Nhậm|Xã Tả Thanh Oai;P Ngọc Hồi;C Ngũ Hiệp|Xã Ngũ Hiệp;C Thanh Liệt|Xã Thanh Liệt;C Liên Ninh|Xã Liên Ninh;C Đại Áng|Xã Đại Áng;C Vĩnh Quỳnh|Xã Vĩnh Quỳnh;C Đông Mỹ|Xã Nam Phù',
-'Thanh Xuân':'P Chuyên Khoa học Tự nhiên;P Dân lập Hà Nội;P Đông Nam Á;P Hồ Xuân Hương;P Khương Đình|Ngõ 29/78 Khương Hạ;P Khương Hạ|31 Khương Hạ;P Nhân Chính;P Trần Hưng Đạo;C Nguyễn Trãi|90 Nguyễn Tuân;C Thanh Xuân Trung|126 Khương Trung;C Kim Giang|Đường Hoàng Đạo Thành;C Khương Đình|16 Khương Hạ',
-'Thường Tín':'P Lý Tử Tấn|Xã Nguyễn Trãi;P Nguyễn Trãi|Xã Nhị Khê;P Thường Tín|Xã Văn Phú;P Tô Hiệu|Xã Tô Hiệu;P Vân Tảo|34 Vân Hòa, xã Vân Tảo;C Nguyễn Trãi|Xã Nguyễn Trãi;C Văn Tự|Xã Văn Tự;C Nguyễn Trãi A|Thị trấn Thường Tín;C Liên Phương|8 Nguyễn Vĩnh Tích;C Nhị Khê|Xã Thường Tín',
-'Ứng Hòa':'P Đại Cường|Xã Đại Cường;P Lưu Hoàng|Xã Bình Lưu Quang;P Trần Đăng Ninh|Xã Hoa Viên;P Ứng Hòa A;P Ứng Hòa B|Xã Đồng Tân;C Hoa Sơn|Thôn Miêng Hạ;C Nguyễn Thượng Hiền|Thị trấn Vân Đình'
+'Hoàn Kiếm':'C Hoàn Kiếm||Thanh Quan,Lê Lợi;C Nguyễn Du|44-46 Hàng Quạt',
+'Cửa Nam':'P Trần Phú - Hoàn Kiếm|8 Hai Bà Trưng;P Việt Đức|47 Lý Thường Kiệt;C Ngô Sĩ Liên|27-29 Hàm Long;C Trưng Vương',
+'Ba Đình':'P Phan Đình Phùng|30 Phan Đình Phùng;C Ba Đình||Nguyễn Công Trứ,Nguyễn Tri Phương,Mạc Đĩnh Chi',
+'Ngọc Hà':'P Hoàng Long;C Ngọc Hà||Ba Đình,Hoàng Hoa Thám,Thống Nhất',
+'Giảng Võ':'P Nguyễn Trãi - Ba Đình|50 Nam Cao;P Phạm Hồng Thái|1 Nguyễn Văn Ngọc;P Thực nghiệm Khoa học Giáo dục|50, 52 Liễu Giai;C Giảng Võ||Phan Chu Trinh,Nguyễn Trãi;C Giảng Võ 2;C Thành Công||Thăng Long',
+'Hai Bà Trưng':'P Trần Nhân Tông|15 phố Hương Viên;C Lê Ngọc Hân;C Tây Sơn;C Trưng Nhị;L Lương Yên|Ngõ 63 phố Lương Yên',
+'Vĩnh Tuy':'P Vinschool;C Mai Động||Hai Bà Trưng',
+'Bạch Mai':'P Đoàn Kết;P Thăng Long|44 Tạ Quang Bửu;P Hoàng Diệu;P Tạ Quang Bửu;C Ngô Gia Tự||Tô Hoàng;C Ngô Quyền||Quỳnh Mai,Minh Khai;C Nguyễn Phong Sắc||Hà Huy Tập',
+'Đống Đa':'P Lê Quý Đôn - Đống Đa|195 ngõ Xã Đàn 2;P Quang Trung - Đống Đa|178 đường Láng;C Đống Đa||Bế Văn Đàn,Quang Trung;C Thái Thịnh||Thịnh Quang',
+'Kim Liên':'P Kim Liên|1 ngõ 4C Đặng Văn Ngữ;P Phùng Khắc Khoan - Kim Liên;P TH School;C Đống Đa|28 Lương Định Của;C Khương Thượng||Phương Mai,Tam Khương',
+'Văn Miếu - Quốc Tử Giám':'C Văn Miếu - Quốc Tử Giám||Trung Phụng,Huy Văn;L Lý Thường Kiệt',
+'Láng':'P Phan Huy Chú - Đống Đa|34 ngõ 49 Huỳnh Thúc Kháng;P Alfred Nobel;P Bắc Hà|1A ngõ 538 đường Láng;L Huỳnh Thúc Kháng||Láng Thượng,Láng Hạ',
+'Ô Chợ Dừa':'P Đống Đa|10 ngõ Quan Thổ 1, Tôn Đức Thắng;P Hoàng Cầu;P Văn Lang;C Cát Linh||Tô Vĩnh Diện;C Nguyễn Trường Tộ|28 ngõ 371 La Thành',
+'Hồng Hà':'P Đinh Tiên Hoàng|10 Chương Dương Độ;P Hồng Hà;C Hồng Hà||Tứ Liên,Phúc Xá;L Chương Dương',
+'Lĩnh Nam':'C Lĩnh Nam||Trần Phú',
+'Hoàng Mai':'P Hoàng Văn Thụ;P Trương Định|204 phố Tân Mai;P Mai Hắc Đế;P Trần Quang Khải;C Hoàng Mai;C Thịnh Liệt||Yên Sở',
+'Vĩnh Hưng':'L Nam Dư||Lĩnh Nam;L Tân Khai||Vĩnh Tuy;L Thanh Đàm||Thanh Trì;L Vĩnh Hưng',
+'Tương Mai':'P Đông Kinh;P Nguyễn Đình Chiểu;P Văn Hiến;C Giáp Bát||Phương Liệt;C Hoàng Văn Thụ||Đền Lừ;C Tân Định;C Tân Mai|147 phố Tân Mai',
+'Định Công':'P Quốc tế Thăng Long;P Ngôi Sao Hà Nội - Hoàng Mai;C Định Công',
+'Hoàng Liệt':'P Việt Nam - Ba Lan|1 ngõ 48 đường Ngọc Hồi;C Hoàng Liệt||Linh Đàm',
+'Yên Sở':'P Galileo;C Chu Văn An;L Tứ Hiệp',
+'Thanh Xuân':'P Chuyên Khoa học Tự nhiên;P Nhân Chính;P Chuyên Khoa học Xã hội và Nhân văn;P Đào Duy Từ;P Nguyễn Tất Thành;P Hoàng Mai;P SenTia;C Nhân Chính;C Thanh Xuân;C Việt Nam - Angiêri',
+'Khương Đình':'P Khương Đình|Ngõ 29/78 Khương Hạ;P Khương Hạ|31 Khương Hạ;P Hồ Tùng Mậu;P Huỳnh Thúc Kháng;C Khương Đình||Nguyễn Trãi;C Kim Giang||Hạ Đình',
+'Phương Liệt':'P May',
+'Cầu Giấy':'P Chuyên Đại học Sư phạm;P Chuyên Ngoại ngữ;N Nguyễn Tất Thành;P Đa Trí Tuệ;C Cầu Giấy A||Dịch Vọng,Hạ Yên Quyết;C Cầu Giấy B||Dịch Vọng Hậu,Trương Công Giai',
+'Nghĩa Đô':'P Cầu Giấy|Ngõ 118 Nguyễn Khánh Toàn;P Hà Thành;P Nguyễn Bỉnh Khiêm - Cầu Giấy;P Nguyễn Huệ;P Everest;C Lê Quý Đôn;C Nghĩa Tân;L Nghĩa Đô',
+'Yên Hòa':'P Chuyên Hà Nội - Amsterdam|1 Hoàng Minh Giám;P Yên Hòa|251 Nguyễn Khang;P Einstein;P Lương Thế Vinh;P Lương Văn Can;P Lý Thái Tổ;P Nguyễn Siêu;C Trần Duy Hưng|5 Nguyễn Xuân Linh;C Cầu Giấy;C Trung Hòa||Nam Trung Yên;C Yên Hòa||Nguyễn Như Uyên',
+'Tây Hồ':'P Chuyên Chu Văn An|10 Thụy Khuê;P Đông Đô|8 Võng Thị;P Phan Chu Trinh;P Horizon;L Chu Văn An|17 Thụy Khuê;L Đông Thái|149 Trích Sài;L Quảng Tân||Quảng An,Nhật Tân;L Tây Hồ||Xuân La',
+'Phú Thượng':'P Tây Hồ|41 phố Phú Thượng;P Hà Nội Academy;L Phú Thượng|37 Phú Gia',
+'Tây Tựu':'C Tây Tựu||Minh Khai;C Bắc Từ Liêm',
+'Phú Diễn':'P Nguyễn Thị Minh Khai|4 Võ Quý Huân;P Hermann Gmeiner;P Newton|Khu đô thị TNR Goldmark City;C Phú Diễn||Phúc Diễn,Phú Diễn A',
+'Xuân Đỉnh':'P Xuân Đỉnh|178 đường Xuân Đỉnh;P Dewey;C Xuân Đỉnh|188 đường Xuân Đỉnh',
+'Đông Ngạc':'P Đoàn Thị Điểm;C Đông Ngạc||Đức Thắng,Thụy Phương;C Đông Ngạc A||Cổ Nhuế 2,Chế Lan Viên;L Đông Ngạc',
+'Thượng Cát':'P Thượng Cát|Đường Sùng Khang;C Thượng Cát||Liên Mạc;L Nguyễn Thị Minh Khai',
+'Từ Liêm':'P Năng khiếu TDTT Hà Nội;N Trần Quốc Tuấn|Tổ dân phố số 3 Phú Mỹ;P Mỹ Đình|89 đường Mỹ Đình;P M.V. Lô-mô-nô-xốp;P Marie Curie;P Trí Đức;P Việt Úc Hà Nội;P Lê Quý Đôn;C Từ Liêm 1||Mai Dịch,Cầu Diễn;C Từ Liêm 2||Mỹ Đình 1,Mỹ Đình 2;C Từ Liêm 3||Mễ Trì,Phú Đô',
+'Xuân Phương':'P Xuân Phương|Khu đô thị mới Xuân Phương;P Nguyễn Văn Huyên;P Xuân Thủy;P Phenikaa;P FPT Tây Hà Nội;C Nam Từ Liêm|26 phố Thị Cấm;C Xuân Phương||Phương Canh,Lý Nam Đế',
+'Tây Mỗ':'P Đại Mỗ;P Phạm Văn Đồng;P Vinschool Smart City;C Tây Mỗ||Tây Mỗ 3,Nguyễn Quý Đức',
+'Đại Mỗ':'P Trung Văn|Phố Tố Hữu;P Olympia;P Trần Thánh Tông;C Đại Mỗ||Trung Văn;L Nguyễn Du',
+'Long Biên':'P Thạch Bàn|Phố Vũ Đình Tụng;C Long Biên||Thạch Bàn;L Cự Khối',
+'Bồ Đề':'P Nguyễn Gia Thiều|27 ngõ 298 Ngọc Lâm;P Tây Sơn;P Vạn Xuân - Long Biên|56 Hoàng Như Tiếp;P Wellspring - Mùa Xuân|95 phố Ái Mộ;C Ái Mộ;C Gia Thụy|Phố Gia Thụy;C Ngọc Lâm||Bồ Đề;C Ngọc Thụy||Lý Thường Kiệt;L Gia Quất',
+'Việt Hưng':'P Lý Thường Kiệt;P Lê Văn Thiêm;C Đức Giang||Ngô Gia Tự;C Giang Biên||Lý Sơn;C Thượng Thanh||Thanh Am;C Việt Hưng||Đô thị Việt Hưng',
+'Phúc Lợi':'P Phúc Lợi|Tổ 4;P Vinschool The Harmony;C Phúc Lợi||Lê Quý Đôn;C Sài Đồng||Nguyễn Bỉnh Khiêm,Phúc Đồng',
+'Hà Đông':'P Lê Lợi;P Lê Quý Đôn - Hà Đông|4 Nhuệ Giang;P Quang Trung - Hà Đông|Ngõ 2 đường Quang Trung;P Hà Đông;P Phan Bội Châu;P Xa La;P Ngô Gia Tự|Ngõ 2 Xa La;P Quốc tế Nhật Bản;P Lê Hồng Phong;C Lê Lợi;C Nguyễn Trãi|2 Nguyễn Thị Minh Khai;C Văn Khê;C Văn Yên;L Lê Hồng Phong;L Vạn Phúc;L Hà Đông|Đường Hoàng Đôn Hòa',
+'Dương Nội':'P Chuyên Nguyễn Huệ|560B Quang Trung;P H.A.S;P Quốc tế Việt Nam;P Lômônôxốp Tây Hà Nội;C Dương Nội|101 đường Chùa Võ;C Lê Quý Đôn',
+'Yên Nghĩa':'C Yên Nghĩa||Đồng Mai',
+'Phú Lương':'P Trần Hưng Đạo - Hà Đông|157 phố Xốm;C Phú Lương;L Phú Cường;L Phú Lãm',
+'Kiến Hưng':'P Ban Mai;P Marie Curie - Hà Đông;C Kiến Hưng;C Phú La|Phố Văn Phú;L Mậu Lương',
+'Thanh Liệt':'P Trần Hưng Đạo - Thanh Xuân|Ngõ 477 Nguyễn Trãi;P Tô Hiến Thành;C Chu Văn An;C Phạm Tu||Tân Triều,Thanh Xuân Nam,Nguyễn Lân',
+'Thanh Trì':'P Ngọc Hồi;L Thanh Trì||Yên Mỹ',
+'Đại Thanh':'P Ngô Thì Nhậm;C Đỗ Ngọc Du;C Vương Thừa Vũ',
+'Nam Phù':'P Đông Mỹ|Thôn 1 Đông Mỹ;P Lê Thánh Tông;L Đông Mỹ;L Nam Phù||Ngũ Hiệp',
+'Ngọc Hồi':'P Nguyễn Quốc Trinh;C Ngọc Hồi||Đại Áng;L Liên Ninh',
+'Chương Mỹ':'P Chương Mỹ A;P Đặng Tiến Đông;C Ngô Sỹ Liên',
+'Phú Nghĩa':'C Phú Nghĩa A||Phú Nghĩa,Trung Hòa;C Phú Nghĩa B||Đông Phương Yên,Đông Sơn,Thanh Bình',
+'Xuân Mai':'P Lâm Nghiệp;P Xuân Mai|Thôn Tân Bình;P Ngô Sỹ Liên;C Tân Tiến||Nam Phương Tiến A,Nam Phương Tiến B;C Thủy Xuân Tiên||Bê Tông;C Xuân Mai||Xuân Mai A,Xuân Mai B',
+'Trần Phú':'P Nguyễn Văn Trỗi;C Trần Phú A||Trần Phú,Lương Mỹ;C Trần Phú B||Hữu Văn,Hoàng Văn Thụ,Mỹ Lương',
+'Hòa Phú':'P Chương Mỹ B;C Hòa Phú||Thượng Vực,Văn Võ,Phú Nam An,Hòa Chính,Đồng Phú,Hồng Phong,Đồng Lạc',
+'Quảng Bị':'P Chúc Động;C Quảng Bị 1||Quảng Bị,Tốt Động;C Quảng Bị 2||Hợp Đồng,Hoàng Diệu,Lam Điền',
+'Sơn Tây':'P Hữu Nghị 80;P Chuyên Sơn Tây|57 đường Đền Và;C Sơn Tây||Viên Sơn,Phú Thịnh,Đường Lâm,Ngô Quyền,Phùng Hưng,Trung Hưng,Sơn Lộc',
+'Tùng Thiện':'P Tùng Thiện|20 phố Tùng Thiện;P Xuân Khanh|175 đường Đá Bạc;C Tùng Thiện||Thanh Mỹ,Trung Sơn Trầm,Xuân Khanh,Xuân Sơn',
+'Đoài Phương':'C Đoài Phương||Cổ Đông,Sơn Đông,Kim Sơn',
+'Thượng Phúc':'P Lý Tử Tấn;C Dương Trực Nguyên||Dũng Tiến,Nghiêm Xuyên;L Thượng Phúc||Nguyễn Trãi,Quất Động',
+'Thường Tín':'P Nguyễn Trãi - Thường Tín;P Thường Tín|Đường Doãn Tuế;C Khánh Hà;C Nguyễn Trãi A;C Văn Bình',
+'Chương Dương':'P Tô Hiệu - Thường Tín|Thôn An Duyên;C Chương Dương 1||Tô Hiệu,Thắng Lợi,Lê Lợi;C Chương Dương 2||Thư Phú,Chương Dương,Tự Nhiên',
+'Hồng Vân':'P Vân Tảo|34 Vân Hòa;C Hồng Vân 1||Vân Tảo,Hồng Vân,Ninh Sở;C Hồng Vân 2||Hà Hồi,Duyên Thái,Liên Phương',
+'Phú Xuyên':'P Phú Xuyên A;C Nam Phong;C Phú Xuyên;C Trần Phú;C Vạn Điểm',
+'Phượng Dực':'P Đồng Quan',
+'Chuyên Mỹ':'P Tân Dân|Thôn Đại Nghiệp;C Chuyên Mỹ||Tân Dân,Vân Từ,Phú Yên,Châu Can',
+'Đại Xuyên':'P Phú Xuyên B|Thôn Tri Thủy;P Nguyễn Bỉnh Khiêm;C Đại Xuyên||Phúc Tiến,Bạch Hạ,Tri Thủy;C Minh Tân||Quang Lãng,Khai Thái',
+'Thanh Oai':'P Thanh Oai A|Thôn Văn Quán;P IVS;C Kim Bài||Nguyễn Trực,Đỗ Động;C Phương Trung;C Thanh Oai||Kim An,Kim Thư,Thanh Mai',
+'Bình Minh':'C Bình Minh||Thanh Cao;C Cao Viên;C Trần Hưng Đạo||Bích Hòa,Cự Khê;L Newton 5|Khu đô thị Thanh Hà',
+'Tam Hưng':'P Thanh Oai B|Thôn Tê Quả;P Thanh Xuân;C Tam Hưng 1||Tam Hưng,Mỹ Hưng;C Tam Hưng 2||Thanh Văn,Thanh Thùy',
+'Dân Hòa':'P Nguyễn Du;C Hồng Dương||Tân Ước,Liên Châu;C Nguyễn Đức Lượng||Xuân Dương,Cao Dương',
+'Vân Đình':'P Ứng Hòa A|175 thôn Nguyễn Thượng Hiền;P Nguyễn Thượng Hiền|2 đường Đê Thanh Ấm;C Vân Đình 1||Cao Thành,Sơn Công,Đồng Tiến,Vân Đình;C Vân Đình 2||Phương Tú,Tảo Dương Văn',
+'Ứng Thiên':'P Trần Đăng Ninh|Thôn Miêng Hạ;C Bùi Bằng Đoàn;C Ứng Thiên',
+'Hòa Xá':'P Lưu Hoàng;C Hòa Xá||Vạn Thái,Hòa Nam;C Hồng Quang||Hòa Phú,Phù Lưu,Lưu Hoàng,Đội Bình',
+'Ứng Hòa':'P Đại Cường;P Ứng Hòa B|Thôn Đồng Xung;C Ứng Hòa A||Hòa Lâm,Trầm Lộng,Đại Hùng,Đại Cường,Đông Lỗ;C Ứng Hòa B||Trung Tú,Đồng Tân,Minh Đức,Kim Đường',
+'Mỹ Đức':'P Hợp Thanh;P Mỹ Đức A;C Mỹ Đức||An Phú,Hợp Thanh,Đại Hưng,Đại Nghĩa,Phù Lưu Tế,Trinh Tiết;L Mỹ Đức',
+'Hồng Sơn':'P Mỹ Đức B;L Hồng Sơn||An Mỹ;L Hợp Tiến;L Lê Thanh;L Xuy Xá||Phùng Xá',
+'Phúc Sơn':'C Phúc Sơn A||Phúc Lâm,Đồng Tâm;C Phúc Sơn B||Tuy Lai,Thượng Lâm;L Phúc Sơn||Mỹ Thành,Bột Xuyên',
+'Hương Sơn':'P Mỹ Đức C;C Hương Sơn',
+'Minh Châu':'C Minh Châu',
+'Quảng Oai':'P Quảng Oai|288 đường Quảng Oai;P Trần Phú - Ba Vì;C Quảng Oai 1||Tây Đằng,Cam Thượng,Chu Minh;C Quảng Oai 2||Tản Đà,Thụy An',
+'Vật Lại':'P Lương Thế Vinh - Ba Vì;C Đồng Thái||Phú Châu,Thái Hòa;C Vật Lại||Phú Sơn',
+'Cổ Đô':'P Ngô Quyền - Ba Vì;C Cổ Đô 1||Vạn Thắng,Phú Đông,Phong Vân;C Cổ Đô 2||Tản Hồng,Châu Sơn,Phú Phương,Phú Cường,Cổ Đô',
+'Bất Bạt':'P Bất Bạt;L Bất Bạt A;L Bất Bạt B;L Bất Bạt C',
+'Suối Hai':'P Ba Vì;P Dân tộc Nội trú;C Suối Hai',
+'Ba Vì':'P Minh Quang|Thôn Lặt;C Ba Vì||Minh Quang,Khánh Thượng;L Ba Vì||Yên Sơn',
+'Yên Bài':'',
+'Phúc Thọ':'P Hữu Nghị T78;P Hồng Đức;C Bùi Gia Ấp||Thọ Lộc,Tích Giang,Trạch Mỹ Lộc;C Hai Bà Trưng||Phụng Thượng,Thị trấn Phúc Thọ;C Trịnh Thế Xương||Long Xuyên,Phúc Hòa,Thượng Cốc',
+'Phúc Lộc':'P Phúc Thọ|Thôn Nghĩa Lộ;P Vân Cốc|Thôn Nam Hà 5;C Phúc Lộc||Võng Xuyên,Võng Xuyên B,Sen Phương;C Vân Cốc||Vân Nam,Vân Phúc,Vân Hà,Xuân Đình',
+'Hát Môn':'P Ngọc Tảo;C Hát Môn;C Tam Hiệp',
+'Thạch Thất':'P Thạch Thất|120 đường 420;C Thạch Thất 1||Phú Kim,Liên Quan,Kim Quan,Thạch Thất;C Thạch Thất 2||Cẩm Yên,Đại Đồng,Lại Thượng',
+'Hạ Bằng':'P Hai Bà Trưng;C Hạ Bằng 1||Đồng Trúc,Cần Kiệm,Hạ Bằng;C Hạ Bằng 2||Bình Yên,Tân Xã',
+'Tây Phương':'P Phùng Khắc Khoan;P Minh Hà;P Phan Huy Chú - Thạch Thất',
+'Hòa Lạc':'P Khoa học Giáo dục|Khu đô thị Đại học Quốc gia Hà Nội;P FPT;P TH School Hòa Lạc',
+'Yên Xuân':'P Bắc Lương Sơn',
+'Quốc Oai':'P Quốc Oai|Thôn Phủ Quốc;P Phan Huy Chú - Quốc Oai|Thôn Sài Khê;C Quốc Oai 1||Quốc Oai,Kiều Phú,Thạch Thán;C Quốc Oai 2||Sài Sơn,Phượng Cách,Yên Sơn',
+'Hưng Đạo':'P Cao Bá Quát - Quốc Oai;P Nguyễn Trực;C Hưng Đạo A||Cộng Hòa,Đồng Quang;C Hưng Đạo B||Đại Thành,Tân Hòa,Tân Phú',
+'Kiều Phú':'P Minh Khai;C Kiều Phú 1||Ngọc Liệp,Ngọc Mỹ,Liệp Tuyết;C Kiều Phú 2||Nghĩa Hương,Cấn Hữu,Tuyết Nghĩa',
+'Phú Cát':'C Phú Cát||Phú Mãn,Hòa Thạch,Đông Yên',
+'Hoài Đức':'P Hoài Đức A;P Bình Minh;P Việt Hoàng;C Hoài Đức||Kim Chung,Di Trạch;C Lý Nam Đế||Đức Giang,Đức Thượng;L Vạn Xuân||Trạm Trôi',
+'Dương Hòa':'P Vạn Xuân - Hoài Đức|Đội 2;C Dương Hòa 1||Minh Khai,Dương Liễu,Cát Quế A;C Dương Hòa 2||Yên Sở,Đắc Sở,Cát Quế B',
+'Sơn Đồng':'P Hoài Đức C;C Sơn Đồng||Lại Yên,Tiền Yên,Song Phương;L Nguyễn Viết Thứ||Sơn Đồng;L Vân Canh',
+'An Khánh':'P Hoài Đức B;C An Khánh;C An Thượng||Vân Côn;C Đông La||La Phù',
+'Đan Phượng':'P Đan Phượng;C Đan Phượng||Thượng Mỗ;C Lương Thế Vinh||Đồng Tháp,Song Phượng',
+'Ô Diên':'P Hồng Thái;P Tân Lập|251 đường Hạ Hội;P Green City Academy;C Hồng Hà||Liên Hồng,Liên Hà;C Tân Lập||Liên Trung;C Tô Hiến Thành||Tân Hội',
+'Liên Minh':'P Thọ Xuân;C Liên Minh',
+'Gia Lâm':'P Cao Bá Quát - Gia Lâm|57 đường Cổ Bi;P Dương Xá|48 đường Ỷ Lan;P Lý Thánh Tông;P Tô Hiệu - Gia Lâm;P Vinschool Ocean Park;C Gia Lâm||Trâu Quỳ,Kiêu Kỵ;C Lý Nhân Tông||Dương Xá,Cổ Bi',
+'Thuận An':'C Cao Bá Quát||Đặng Xá,Phú Thị;C Thuận An||Kim Sơn,Lệ Chi,Dương Quang',
+'Bát Tràng':'P Nguyễn Văn Cừ;C Đa Tốn||Đông Dư;C Bát Tràng||Kim Lan,Văn Đức',
+'Phù Đổng':'P Yên Viên|18/670 Hà Huy Tập;P Bắc Đuống;P Lê Ngọc Hân;P Võ thuật Bảo Long;C Ninh Hiệp;C Thị trấn Yên Viên|12/670 Hà Huy Tập',
+'Thư Lâm':'P Đông Anh;P Liên Hà;L Liên Hà;L Thư Lâm;L Thụy Lâm;L Vân Hà;L Xuân Nộn',
+'Đông Anh':'P Cổ Loa;P An Dương Vương;P Kinh Đô;C Ngô Quyền;C Nguyễn Huy Tưởng;C Việt Hùng||An Dương Vương;C Xuân Canh||Đông Hội;L Cổ Loa;L Đào Duy Tùng;L Dục Tú;L Mai Lâm;L Uy Nỗ',
+'Phúc Thịnh':'P Vân Nội|Thôn Ba Chữ;P Phạm Ngũ Lão;P Archimedes Đông Anh;L Bắc Hồng;L Lê Hữu Tựu||Nguyên Khê;L Nam Hồng;L Tiên Dương;L Vân Nội',
+'Thiên Lộc':'P Bắc Thăng Long;P Chu Văn An;C Kim Chung;C Thiên Lộc;L Đại Mạch||Bùi Quang Mai;L Kim Nỗ;L Võng La',
+'Vĩnh Thanh':'P Ngô Quyền - Đông Anh',
+'Mê Linh':'P Tiền Phong|Thôn Trung Hậu Đoài',
+'Yên Lãng':'P Tiến Thịnh|Thôn Chu Trần;P Yên Lãng|Thôn Bồng Mạc',
+'Tiến Thắng':'P Tự Lập|Thôn Phú Mỹ;C Tiến Thắng;L Tiến Thắng A;L Tiến Thắng B',
+'Quang Minh':'P Mê Linh;P Quang Minh|Thôn Chi Đông 2;C Đại Thịnh||Thanh Lâm B;C Quang Minh||Chi Đông;C Trưng Vương;L Quang Minh||Kim Hoa',
+'Sóc Sơn':'P Đa Phúc;P Sóc Sơn|Km 1 Quốc lộ 2;P Lam Hồng;P Lạc Long Quân;L Chu Văn An||Tiên Dược;L Lê Quý Đôn||Đông Xuân;L Ngô Chi Lan||Tân Minh A,Tân Minh B;L Nguyễn Bỉnh Khiêm||Phù Linh;L Nguyễn Du|Km 2 Quốc lộ 2, xã Phù Lỗ;L Nguyễn Trãi||Mai Đình;L Sóc Sơn||Thị trấn Sóc Sơn',
+'Đa Phúc':'P Xuân Giang|179 thôn Ba Hàng;C Xuân Giang',
+'Nội Bài':'P Kim Anh;P Mạc Đĩnh Chi;C Thanh Xuân',
+'Trung Giã':'P Trung Giã|Phố Nỉ;P Đặng Thai Mai;C Kỳ Sơn||Bắc Sơn,Nam Sơn;C Trung Giã||Hồng Kỳ',
+'Kim Anh':'P Minh Phú|Đường 35;P Minh Trí;L Minh Phú;L Minh Trí;L Tân Dân'
 };
-const DST=Object.entries(TRUONG).flatMap(([kv,s])=>s.split(';').map(x=>{const [a,b]=x.slice(2).split('|');return{ten:(x[0]=='P'?'THPT ':'THCS ')+a,dc:b||'',kv};}));
+// Quận, huyện cũ -> phường, xã mới, chỉ để người dùng gõ tên cũ vẫn tìm ra
+const VUNGCU={
+'Hoàn Kiếm':'Hoàn Kiếm,Cửa Nam',
+'Ba Đình':'Ba Đình,Ngọc Hà,Giảng Võ',
+'Hai Bà Trưng':'Hai Bà Trưng,Vĩnh Tuy,Bạch Mai',
+'Đống Đa':'Đống Đa,Kim Liên,Văn Miếu - Quốc Tử Giám,Láng,Ô Chợ Dừa',
+'Hoàng Mai':'Lĩnh Nam,Hoàng Mai,Vĩnh Hưng,Tương Mai,Định Công,Hoàng Liệt,Yên Sở',
+'Thanh Xuân':'Thanh Xuân,Khương Đình,Phương Liệt',
+'Cầu Giấy':'Cầu Giấy,Nghĩa Đô,Yên Hòa',
+'Tây Hồ':'Tây Hồ,Phú Thượng',
+'Bắc Từ Liêm':'Tây Tựu,Phú Diễn,Xuân Đỉnh,Đông Ngạc,Thượng Cát',
+'Nam Từ Liêm':'Từ Liêm,Xuân Phương,Tây Mỗ,Đại Mỗ',
+'Long Biên':'Long Biên,Bồ Đề,Việt Hưng,Phúc Lợi',
+'Hà Đông':'Hà Đông,Dương Nội,Yên Nghĩa,Phú Lương,Kiến Hưng',
+'Thanh Trì':'Thanh Liệt,Thanh Trì,Đại Thanh,Nam Phù,Ngọc Hồi',
+'Chương Mỹ':'Chương Mỹ,Phú Nghĩa,Xuân Mai,Trần Phú,Hòa Phú,Quảng Bị',
+'Sơn Tây':'Sơn Tây,Tùng Thiện,Đoài Phương',
+'Thường Tín':'Thượng Phúc,Thường Tín,Chương Dương,Hồng Vân',
+'Phú Xuyên':'Phú Xuyên,Phượng Dực,Chuyên Mỹ,Đại Xuyên',
+'Thanh Oai':'Thanh Oai,Bình Minh,Tam Hưng,Dân Hòa',
+'Ứng Hòa':'Vân Đình,Ứng Thiên,Hòa Xá,Ứng Hòa',
+'Mỹ Đức':'Mỹ Đức,Hồng Sơn,Phúc Sơn,Hương Sơn',
+'Ba Vì':'Minh Châu,Quảng Oai,Vật Lại,Cổ Đô,Bất Bạt,Suối Hai,Ba Vì,Yên Bài',
+'Phúc Thọ':'Phúc Thọ,Phúc Lộc,Hát Môn',
+'Thạch Thất':'Thạch Thất,Hạ Bằng,Tây Phương,Hòa Lạc,Yên Xuân',
+'Quốc Oai':'Quốc Oai,Hưng Đạo,Kiều Phú,Phú Cát',
+'Hoài Đức':'Hoài Đức,Dương Hòa,Sơn Đồng,An Khánh',
+'Đan Phượng':'Đan Phượng,Ô Diên,Liên Minh',
+'Gia Lâm':'Gia Lâm,Thuận An,Bát Tràng,Phù Đổng',
+'Đông Anh':'Thư Lâm,Đông Anh,Phúc Thịnh,Thiên Lộc,Vĩnh Thanh',
+'Mê Linh':'Mê Linh,Yên Lãng,Tiến Thắng,Quang Minh',
+'Sóc Sơn':'Sóc Sơn,Đa Phúc,Nội Bài,Trung Giã,Kim Anh'
+};
+// Trường chưa xác định chắc phường, xã mới: vẫn tìm được theo tên, không gắn vào khu vực nào. Khóa là quận, huyện cũ.
+const CHUACHAC={
+'Ba Vì':'C Ba Trại|Xã Ba Trại',
+'Cầu Giấy':'P Global;P Hồng Bàng',
+'Chương Mỹ':'C Ngọc Hòa|Xã Ngọc Hòa',
+'Đông Anh':'C Thị trấn Đông Anh|Thị trấn Đông Anh',
+'Đống Đa':'P Ngô Tất Tố;P Quốc tế Phú Châu',
+'Hà Đông':'C Trần Đăng Ninh|Phường Quang Trung',
+'Hoài Đức':'C Nguyễn Văn Huyên|Xã Sơn Đồng',
+'Mê Linh':'C Tiền Phong|Xã Tiền Phong',
+'Phúc Thọ':'C Ngọc Tảo|Xã Ngọc Tảo',
+'Quốc Oai':'P Phú Bình',
+'Sóc Sơn':'P Phùng Khắc Khoan;C Phú Minh|Xã Phú Minh',
+'Thanh Trì':'C Thanh Liệt|Xã Thanh Liệt;C Vĩnh Quỳnh|Xã Vĩnh Quỳnh',
+'Thanh Xuân':'P Dân lập Hà Nội;P Đông Nam Á;P Hồ Xuân Hương;C Thanh Xuân Trung|126 Khương Trung',
+'Thường Tín':'C Văn Tự|Xã Văn Tự;C Nhị Khê|Xã Thường Tín',
+'Ứng Hòa':'C Hoa Sơn|Thôn Miêng Hạ;C Nguyễn Thượng Hiền|Thị trấn Vân Đình'
+};
+// Phường, xã chưa tra được đủ danh sách THCS
+const THIEUTHCS=['Phương Liệt','Phượng Dực','Yên Bài','Tây Phương','Hòa Lạc','Yên Xuân','Vĩnh Thanh','Mê Linh','Yên Lãng','Xuân Đỉnh','Phù Đổng','Nội Bài','Đa Phúc'];
+const PHUONG=['Hoàn Kiếm','Cửa Nam','Ba Đình','Ngọc Hà','Giảng Võ','Hai Bà Trưng','Vĩnh Tuy','Bạch Mai','Đống Đa','Kim Liên','Văn Miếu - Quốc Tử Giám','Láng','Ô Chợ Dừa','Hồng Hà','Lĩnh Nam','Hoàng Mai','Vĩnh Hưng','Tương Mai','Định Công','Hoàng Liệt','Yên Sở','Thanh Xuân','Khương Đình','Phương Liệt','Cầu Giấy','Nghĩa Đô','Yên Hòa','Tây Hồ','Phú Thượng','Tây Tựu','Phú Diễn','Xuân Đỉnh','Đông Ngạc','Thượng Cát','Từ Liêm','Xuân Phương','Tây Mỗ','Đại Mỗ','Long Biên','Bồ Đề','Việt Hưng','Phúc Lợi','Hà Đông','Dương Nội','Yên Nghĩa','Phú Lương','Kiến Hưng','Thanh Liệt','Chương Mỹ','Sơn Tây','Tùng Thiện'];
+const tenKV=k=>(PHUONG.includes(k)?'Phường ':'Xã ')+k;
+const NHAN={P:'THPT ',N:'THCS và THPT ',C:'THCS ',L:'Tiểu học và THCS '};
+const doc=(o,cu)=>Object.entries(o).flatMap(([kv,s])=>s.split(';').filter(Boolean).map(x=>{const [a,b,c]=x.slice(2).split('|');return{ten:NHAN[x[0]]+a,goc:NHAN[x[0]=='L'?'C':x[0]]+a,dc:b||'',cu:c?c.split(',').map(t=>'THCS '+t):[],kv:cu?'':kv,kvcu:cu?kv:''};}));
+const DST=[...doc(TRUONG),...doc(CHUACHAC,1)];
 // ===== Lưu ý phổ thông cho trường chưa có bài báo. Đây là lưu ý chung, KHÔNG phải cảnh báo ghi nhận tại trường =====
-const NOITHANH=['Ba Đình','Hoàn Kiếm','Hai Bà Trưng','Đống Đa','Tây Hồ','Cầu Giấy','Thanh Xuân','Hoàng Mai','Long Biên','Bắc Từ Liêm','Nam Từ Liêm','Hà Đông'];
+// Nội thành: các phường thuộc 12 quận cũ và phường Thanh Liệt. Ba phường còn lại vốn là thị xã Sơn Tây và huyện Chương Mỹ.
+const NOITHANH=PHUONG.filter(k=>!['Chương Mỹ','Sơn Tây','Tùng Thiện'].includes(k));
+const QUANCU=['Ba Đình','Hoàn Kiếm','Hai Bà Trưng','Đống Đa','Tây Hồ','Cầu Giấy','Thanh Xuân','Hoàng Mai','Long Biên','Bắc Từ Liêm','Nam Từ Liêm','Hà Đông'];
+const laNoi=x=>x.kv?NOITHANH.includes(x.kv):QUANCU.includes(x.kvcu);
 // [hình trong HINH, nguy cơ, cách đi an toàn]
 const PHOTHONG={
  noi:[
@@ -149,9 +306,9 @@ const LUAT=(thpt,noi,chung)=>[
  noi?'<b>Đi bộ:</b> đi trên vỉa hè, qua đường ở nơi có đèn, vạch kẻ, cầu vượt hoặc hầm. Không trèo qua dải phân cách.':'<b>Đi bộ:</b> nơi không có vỉa hè thì đi sát mép đường bên phải. Nơi không có vạch kẻ thì chỉ qua đường khi an toàn và giơ tay ra hiệu.',
  noi?'<b>Khi lái xe:</b> chấp hành đèn tín hiệu, không đi lên vỉa hè, không dùng điện thoại, tai nghe hay che ô.':'<b>Khi lái xe:</b> không dùng điện thoại, tai nghe hay che ô. Đi xe đạp từ 18 giờ đến 6 giờ sáng phải có đèn hoặc báo hiệu trước và sau xe.'];
 // Nội dung cho một trường: ngõ thì ưu tiên nguy cơ đường hẹp, còn lại xoay vòng theo thứ tự trong danh sách
-const MAU=[{ten:'THPT',dc:'',kv:'Ba Đình',nhan:'Trường ở nội thành',mota:'12 quận cũ'},{ten:'THPT',dc:'',kv:'Sóc Sơn',nhan:'Trường ở ngoại thành',mota:'17 huyện cũ và thị xã Sơn Tây'}];
+const MAU=[{ten:'THPT',dc:'',kv:'Ba Đình',nhan:'Trường ở nội thành',mota:'Các phường thuộc 12 quận cũ'},{ten:'THPT',dc:'',kv:'Sóc Sơn',nhan:'Trường ở ngoại thành',mota:'Các xã, phường thuộc 17 huyện cũ và thị xã Sơn Tây'}];
 function phoThong(x,i){
- const noi=NOITHANH.includes(x.kv),ds=PHOTHONG[noi?'noi':'ngoai'];
+ const noi=laNoi(x),ds=PHOTHONG[noi?'noi':'ngoai'];
  let b=/ngõ/i.test(x.dc)&&noi?4:/quốc lộ|đường 35/i.test(x.dc)?0:i%ds.length;
  const chon=[0,1,2].map(k=>ds[(b+k)%ds.length]);
  return `<div class="dnh-pt"><p class="dnh-luu">${x.nhan?'Đây là':'Chưa tìm thấy bài báo riêng về trường này. Dưới đây là'} lưu ý chung cho cổng trường ở ${noi?'nội thành':'ngoại thành'}, không phải cảnh báo đã ghi nhận tại trường.</p>${hinh(chon[0][0])}
@@ -171,7 +328,7 @@ const CSS=`.dnh{padding-bottom:24px}.dnh h2{font-size:18px;margin:26px 0 10px;co
 .dnh-loc{display:grid;gap:10px;margin-bottom:12px}.dnh-loc input,.dnh-loc select{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #94a3b8;border-radius:10px;background:#fff;color:#0f172a}
 .dnh-loc input:focus-visible,.dnh-loc select:focus-visible,.dnh summary:focus-visible,.dnh a:focus-visible{outline:3px solid var(--navy,#0b3d91);outline-offset:2px}
 .dnh-dem{font-size:14px;color:#475569;margin:0 0 10px}
-@media(min-width:560px){.dnh-loc{grid-template-columns:1fr 1fr}.dnh-loc input{grid-column:1/-1}}
+@media(min-width:560px){.dnh-loc{grid-template-columns:1fr}}
 .dnh-the{background:#fff;border:1px solid var(--line,#d5deeb);border-radius:14px;padding:16px;margin-bottom:12px}
 .dnh-the h3{margin:0;font-size:17px;line-height:1.3;color:#0f172a}.dnh-vt{font-size:14px;color:#475569;margin:3px 0 10px!important}
 .dnh-l{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px;font-weight:700}.dnh-l span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:currentColor;margin-right:6px}
@@ -181,12 +338,15 @@ const CSS=`.dnh{padding-bottom:24px}.dnh h2{font-size:18px;margin:26px 0 10px;co
 .dnh-h{margin:-16px -16px 14px}.dnh-h svg{display:block;width:100%;height:auto;border-radius:13px 13px 0 0}.dnh-h figcaption{font-size:12.5px;line-height:1.45;color:#475569;padding:8px 16px 0}
 .dnh-them{display:block;width:100%;min-height:48px;border:1px solid var(--navy,#0b3d91);border-radius:12px;background:#fff;color:var(--navy,#0b3d91);font-weight:700;margin-bottom:12px}
 .dnh-tr{list-style:none;padding:0!important}.dnh-tr li{padding:10px 0;border-bottom:1px solid var(--line,#d5deeb);margin:0!important}.dnh-tr small{display:block;font-size:13px;color:#475569}.dnh-tr summary small{font-weight:400}.dnh-tr summary{padding:0;color:#0f172a}.dnh-tr .dnh-xem{color:var(--navy,#0b3d91);font-size:14px;font-weight:700;text-decoration:underline;display:inline-block;padding:6px 0}.dnh-tr details[open] .dnh-xem{display:none}.dnh-pt h3{font-size:16px;margin:14px 0 6px}.dnh-pt ol{margin:0;padding-left:20px}.dnh-pt .dnh-h{margin:0 0 8px}.dnh-pt .dnh-h svg{border-radius:12px}.dnh-pt .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-pt ul{list-style:disc;padding-left:20px!important}.dnh-tr .dnh-pt li{border:0;padding:0;margin-bottom:6px!important}.dnh-tr button{border:0;background:none;padding:6px 0;color:#b91c1c;font-weight:700;font-size:14px;text-align:left;text-decoration:underline}
+.dnh-tr .dnh-do{color:#b91c1c}.dnh-tr .dnh-the{border:0;padding:0;margin:8px 0 0}.dnh-tr .dnh-the .dnh-h{margin:0 0 10px}.dnh-tr .dnh-the .dnh-h svg{border-radius:12px}.dnh-tr .dnh-the .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-the li{border:0;padding:0}.dnh-the>h3+.dnh-tr{margin-bottom:18px}.dnh h2[tabindex]{outline:0;scroll-margin-top:70px}.dnh [data-kvs]{scroll-margin-top:70px}
+.dnh-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:18px}.dnh-kv button{min-height:52px;padding:8px 10px;border:1px solid var(--line,#d5deeb);border-radius:10px;background:#fff;color:#0f172a;text-align:left;font:inherit;font-size:15px;line-height:1.25}.dnh-kv small{display:block;font-size:13px;color:#475569}
+.dnh-tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dnh-tab button{min-height:46px;border:1px solid var(--navy,#0b3d91);border-radius:10px;background:#fff;color:var(--navy,#0b3d91);font:inherit;font-weight:700}.dnh-tab [aria-pressed=true]{background:var(--navy,#0b3d91);color:#fff}.dnh button:focus-visible{outline:3px solid var(--gold,#facc15);outline-offset:2px}
 .dnh-c{animation:0s ease-in-out infinite alternate}.dnh-h.chay .dnh-c{animation-duration:2.2s}.phai{animation-name:dnh-p}.trai{animation-name:dnh-t}.len{animation-name:dnh-l}.xuong{animation-name:dnh-x}.phaicham{animation-name:dnh-pc}.traicham{animation-name:dnh-tc}.catngang{animation-name:dnh-cn}.re{animation-name:dnh-pc}.lac{animation-name:dnh-lc}.lang{animation-name:dnh-lg}
 @keyframes dnh-p{to{transform:translateX(22px)}}@keyframes dnh-t{to{transform:translateX(-22px)}}@keyframes dnh-l{to{transform:translateY(-16px)}}@keyframes dnh-x{to{transform:translateY(16px)}}@keyframes dnh-pc{to{transform:translateX(9px)}}@keyframes dnh-tc{to{transform:translateX(-9px)}}@keyframes dnh-cn{to{transform:translate(8px,11px)}}@keyframes dnh-lc{from{transform:translateX(-5px)}to{transform:translateX(5px)}}@keyframes dnh-lg{to{transform:translate(12px,-10px)}}
 .dnh-bang{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.dnh-bang td,.dnh-bang th{border-bottom:1px solid var(--line,#d5deeb);padding:8px 10px;text-align:left}.dnh-bang td:last-child,.dnh-bang th:last-child{text-align:right;font-variant-numeric:tabular-nums}`;
 function the(p){
  const lam=p.l.length>1?p.l.flatMap(k=>LOAI[k].lam.slice(0,2)):LOAI[p.l[0]].lam;
- return `<article class="dnh-the">${hinh(p.h)}<h3>${esc(p.ten)}</h3><p class="dnh-vt">${esc(p.vt)}</p>
+ return `<article class="dnh-the">${hinh(p.h)}<h3>${esc(p.ten)}</h3><p class="dnh-vt">${esc(p.vt)}<br>${p.kv.length?esc(p.kv.map(tenKV).join(", ")):`Chưa xác định chắc phường, xã mới. Khu vực ${esc(p.cu)} (tên cũ)`}</p>
 <div class="dnh-l">${p.l.map(k=>`<span style="color:${LOAI[k].mau}">${LOAI[k].ten}</span>`).join('')}</div>
 <p>${esc(p.nd)}</p><p class="dnh-gio"><b>Thời điểm:</b> ${esc(p.gio)}</p>
 ${p.moi?`<p class="dnh-moi">${esc(p.moi)}</p>`:''}${cu(p)?'<p class="dnh-cu">Nguồn đã hơn 18 tháng, tình hình có thể đã thay đổi.</p>':''}
@@ -195,14 +355,13 @@ ${p.moi?`<p class="dnh-moi">${esc(p.moi)}</p>`:''}${cu(p)?'<p class="dnh-cu">Ngu
 }
 window.renderDiemNguyHiem=function(el){
  if(!document.getElementById('dnh-css')){const s=document.createElement('style');s.id='dnh-css';s.textContent=CSS;document.head.appendChild(s);}
- const kvs=[...new Set(DIEM.map(p=>p.kv))].sort((a,b)=>a.localeCompare(b,'vi'));
  el.innerHTML=`<div class="dnh">${DEFS}
-<p class="dnh-in">${DIEM.length} điểm gần trường và trên đường đi học đã được báo chí phản ánh, có ở đủ ${kvs.length} quận, huyện, thị xã cũ của Hà Nội. Tìm trường của em, xem nguy cơ và cách đi an toàn. Trường chưa có bài báo vẫn có lưu ý riêng cho nội thành hoặc ngoại thành.</p>
+<p class="dnh-in">${DIEM.length} điểm gần trường và trên đường đi học đã được báo chí phản ánh, trải khắp Hà Nội. Chọn phường, xã của em để xem tất cả các trường ở đó, kèm nguy cơ và cách đi an toàn.</p>
 <p class="dnh-luu">Đây chưa phải danh sách đầy đủ. Trường chưa có cảnh báo riêng không có nghĩa là đường trước cổng đã an toàn. Tổng hợp đến ${CAPNHAT}.</p>
-<div class="dnh-loc"><input type="search" data-q placeholder="Tìm tên trường hoặc tên phố" aria-label="Tìm tên trường hoặc tên phố">
-<select data-kv aria-label="Khu vực"><option value="">Tất cả khu vực</option>${kvs.map(k=>`<option>${k}</option>`).join('')}</select>
-<select data-l aria-label="Loại nguy cơ"><option value="">Tất cả nguy cơ</option>${Object.keys(LOAI).map(k=>`<option value="${k}">${LOAI[k].ten}</option>`).join('')}</select></div>
-<p class="dnh-dem" data-dem aria-live="polite"></p><div data-ds></div><div data-tr></div>
+<div class="dnh-loc"><input type="search" data-q placeholder="Tìm trường, phường, xã, tên phố" aria-label="Tìm trường, phường, xã, tên phố"></div>
+<div data-kvs></div><div data-tr></div>
+<div class="dnh-loc" data-ll><select data-l aria-label="Loại nguy cơ"><option value="">Tất cả nguy cơ</option>${Object.keys(LOAI).map(k=>`<option value="${k}">${LOAI[k].ten}</option>`).join('')}</select></div>
+<p class="dnh-dem" data-dem aria-live="polite"></p><div data-ds></div>
 <h2>Trường em chưa có trong danh sách?</h2>
 <div class="dnh-the"><p>Chọn theo nơi trường em đang ở:</p><ul class="dnh-tr">${MAU.map((m,i)=>`<li><details data-pt="${-i-1}"><summary><b>${m.nhan}</b><small>${m.mota}</small></summary><div></div></details></li>`).join('')}</ul></div>
 <div class="dnh-the"><p>Tự quan sát đoạn đường trước cổng vào giờ tan học. Càng nhiều câu trả lời "có", em càng cần cẩn thận:</p>
@@ -212,25 +371,42 @@ window.renderDiemNguyHiem=function(el){
 <div class="dnh-the"><p>Tháng 4/2025, Hà Nội có 152 cổng trường thường xuyên ùn tắc, tính cả tiểu học. Nguồn không công bố tên từng trường.</p>
 <table class="dnh-bang"><thead><tr><th>Khu vực (tên cũ)</th><th>Số trường</th></tr></thead><tbody>${[['Hoàng Mai',26],['Thanh Xuân',16],['Hoàn Kiếm',14],['Đống Đa',14],['Tây Hồ',9],['Bắc Từ Liêm',8],['Cầu Giấy',7],['Long Biên',5],['Hà Đông',5],['Nam Từ Liêm',3],['Ba Đình',1],['Các huyện, thị xã ngoại thành',44]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
 <div class="dnh-ng" style="border:0">Nguồn: <a href="https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm" target="_blank" rel="noopener noreferrer">Báo Xây dựng, 11/4/2025</a></div></div>
-<p class="dnh-dem">Khu vực ghi theo tên quận, huyện trước ngày 1/7/2025 để dễ tìm. Mở bài báo nguồn cần có mạng.</p></div>`;
- const $=s=>el.querySelector(s),q=$('[data-q]'),kv=$('[data-kv]'),l=$('[data-l]');
- let so=8;
+<p class="dnh-dem">Phường, xã theo tên mới từ ngày 1/7/2025. Mở bài báo nguồn cần có mạng.</p></div>`;
+ const $=s=>el.querySelector(s),q=$('[data-q]'),l=$('[data-l]');
+ let so=8,khu='',loai='p';
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('chay',e.isIntersecting))):null;
- const khop=t=>DIEM.find(p=>p.kv===t.kv&&p.tr&&p.tr.includes(t.ten));
+ const khop=t=>DIEM.find(p=>p.tr&&p.tr.some(n=>n===t.goc.replace(/ - .*/,'')||n===t.goc||t.cu.includes(n))&&(t.kv?p.kv.includes(t.kv):p.cu===t.kvcu));
+ const vungCu=k=>Object.keys(VUNGCU).find(v=>VUNGCU[v].split(',').includes(k))||'';
+ const KVS=Object.keys(TRUONG).sort((a,b)=>a.localeCompare(b,'vi'));
+ const nutKV=ks=>`<div class="dnh-kv">${ks.map(k=>`<button type="button" data-k="${esc(k)}"><b>${esc(k)}</b><small>${DST.filter(x=>x.kv===k).length} trường</small></button>`).join('')}</div>`;
+ function dong(x,mot){
+  const p=khop(x),i=DST.indexOf(x);
+  const noiO=x.kv?(khu?'':tenKV(x.kv)):`Khu vực ${x.kvcu} (tên cũ). Chưa xác định chắc phường, xã mới${/THPT/.test(x.ten)?'':' và tên trường sau đợt sắp xếp tháng 8/2026'}`;
+  const phu=[x.dc,noiO].filter(Boolean).join(', ');
+  return `<li><details data-pt="${i}"${p?` data-p="${DIEM.indexOf(p)}"`:''}${mot?' open':''}><summary><b>${esc(x.ten)}</b>${phu?`<small>${esc(phu)}</small>`:''}${x.cu.length?`<small>Gồm trường cũ: ${esc(x.cu.map(t=>t.slice(5)).join(', '))}</small>`:''}<span class="dnh-xem${p?' dnh-do':''}">${p?'Có cảnh báo, bấm để xem':'Xem nguy cơ thường gặp và lưu ý'}</span></summary><div></div></details></li>`;
+ }
  function ve(){
-  const t=bo(q.value.trim()).replace(/^truong /,'');
-  const loc=DIEM.filter(p=>(!kv.value||p.kv===kv.value)&&(!l.value||p.l.includes(l.value))&&(!t||bo(p.ten+' '+p.vt+' '+p.kv).includes(t)));
+  const t=bo(q.value.trim()).replace(/^(truong|phuong|xa) /,'');
+  const kvK=t?KVS.filter(k=>bo(k+' '+vungCu(k)).includes(t)):[];
+  $('[data-kvs]').innerHTML=khu?`<button type="button" class="dnh-them" data-lai>Chọn phường, xã khác</button>`
+   :t?(kvK.length?`<h2>Phường, xã khớp với tìm kiếm</h2>${nutKV(kvK)}`:'')
+   :`<h2>Chọn phường, xã</h2><div class="dnh-tab">${[['p','51 phường'],['x','75 xã']].map(a=>`<button type="button" data-lo="${a[0]}" aria-pressed="${loai===a[0]}">${a[1]}</button>`).join('')}</div>${nutKV(KVS.filter(k=>PHUONG.includes(k)===(loai==='p')))}`;
+  const tr=khu?DST.filter(x=>x.kv===khu):t?DST.filter(x=>bo([x.ten,x.dc,...x.cu].join(' ')).includes(t)):[];
+  const nhom=[['THPT',tr.filter(x=>/THPT/.test(x.ten))],['THCS',tr.filter(x=>!/THPT/.test(x.ten))]].filter(n=>n[1].length);
+  $('[data-tr]').innerHTML=(khu?`<h2 data-dau tabindex="-1">${tenKV(khu)}: ${tr.length} trường</h2><p class="dnh-dem">Khu vực ${NOITHANH.includes(khu)?'nội thành':'ngoại thành'}${vungCu(khu)?', trước đây chủ yếu thuộc '+vungCu(khu):''}.${THIEUTHCS.includes(khu)?' Danh sách THCS ở đây chưa đủ.':''}</p>`:tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
+   +(khu&&!tr.length?`<div class="dnh-the"><p>Chưa tra được trường nào ở đây từ nguồn tin cậy. Em xem lưu ý chung bên dưới, phần Trường em chưa có trong danh sách.</p></div>`:'')+(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${n[0]} (${n[1].length})</h3><ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1)).join('')}</ul>`).join('')}<div class="dnh-ng">Chưa gồm đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a></div></div>`:'');
+  const loc=DIEM.filter(p=>(!khu||p.kv.includes(khu))&&(!l.value||p.l.includes(l.value))&&(!t||bo([p.ten,p.vt,p.cu,...p.kv].join(' ')).includes(t)));
   const ds=loc.slice(0,so);
-  const tr=(t||kv.value)?DST.filter(x=>(!kv.value||x.kv===kv.value)&&(!t||bo(x.ten+' '+x.dc+' '+x.kv).includes(t))):[];
-  $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:'';
-  $('[data-ds]').innerHTML=(ds.length?ds.map(the).join(''):tr.length?'':'<div class="dnh-the"><p>Không tìm thấy trường hoặc điểm nào khớp. Em thử gõ ngắn hơn, hoặc mở phần lưu ý theo nội thành, ngoại thành bên dưới.</p></div>')+(loc.length>so?`<button type="button" class="dnh-them">Xem thêm ${loc.length-so} điểm</button>`:'');
-  const nut=$('.dnh-them');if(nut)nut.onclick=()=>{so=999;ve();};
+  $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:khu||tr.length?`Chưa có điểm cảnh báo nào từ báo chí${khu?' ở '+tenKV(khu).replace(/^./,c=>c.toLowerCase()):' khớp với tìm kiếm'}${l.value?' cho loại nguy cơ này':''}.`:'';
+  $('[data-ds]').innerHTML=(ds.length?ds.map(the).join(''):tr.length||kvK.length||khu?'':'<div class="dnh-the"><p>Không tìm thấy trường, khu vực hoặc điểm nào khớp. Em thử gõ ngắn hơn, hoặc mở phần lưu ý theo nội thành, ngoại thành bên dưới.</p></div>')+(loc.length>so?`<button type="button" class="dnh-them" data-nua>Xem thêm ${loc.length-so} điểm</button>`:'');
+  const nut=$('[data-nua]');if(nut)nut.onclick=()=>{so=999;ve();};
   if(io){io.disconnect();el.querySelectorAll('.dnh-h').forEach(f=>io.observe(f));}
-  $('[data-tr]').innerHTML=tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2><div class="dnh-the"><ul class="dnh-tr">${tr.map((x,i)=>{const p=khop(x);const ten=`<b>${esc(x.ten)}</b><small>${esc((x.dc?x.dc+', ':'')+x.kv)}, ${NOITHANH.includes(x.kv)?'nội thành':'ngoại thành'}</small>`;if(!p)return `<li><details data-pt="${DST.indexOf(x)}"${tr.length===1?' open':''}><summary>${ten}<span class="dnh-xem">Xem nguy cơ thường gặp và lưu ý</span></summary><div></div></details></li>`;return `<li>${ten}${p?`<button type="button" data-i="${DIEM.indexOf(p)}">Có cảnh báo, bấm để xem</button>`:''}</li>`}).join('')}</ul><div class="dnh-ng">Danh sách để tra cứu, chưa đủ mọi trường THCS và trường tư thục. Địa chỉ theo tên xã, phường năm 2025. Nguồn: <a href="https://hanoi.edu.vn/DSDonvi?codekhoi=THPT" target="_blank" rel="noopener noreferrer">Sở GD&ĐT Hà Nội</a>; <a href="https://giaoducthoidai.vn/danh-sach-201-diem-thi-vao-lop-10-nam-2025-tai-ha-noi-post733826.html" target="_blank" rel="noopener noreferrer">Giáo dục và Thời đại, 201 điểm thi lớp 10 năm 2025</a></div></div>`:'';
-  el.querySelectorAll('[data-pt]').forEach(d=>{const mo=()=>{const o=d.lastElementChild;if(d.open&&!o.firstChild){const i=+d.dataset.pt;o.innerHTML=phoThong(i<0?MAU[-i-1]:DST[i],Math.max(i,0));if(io)io.observe(o.querySelector('.dnh-h'));}};d.ontoggle=mo;mo();});
-  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const p=DIEM[b.dataset.i];q.value=p.ten;kv.value='';l.value='';loc1();$('[data-dem]').scrollIntoView({block:'start'});});
+  el.querySelectorAll('[data-pt]').forEach(d=>{const mo=()=>{const o=d.lastElementChild;if(d.open&&!o.firstChild){const i=+d.dataset.pt;o.innerHTML=d.dataset.p?the(DIEM[d.dataset.p]):phoThong(i<0?MAU[-i-1]:DST[i],Math.max(i,0));if(io)io.observe(o.querySelector('.dnh-h'));}};d.ontoggle=mo;mo();});
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{khu=b.dataset.k;q.value='';loc1();const h=$('[data-dau]');h.focus({preventScroll:true});h.scrollIntoView({block:'start'});});
+  el.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{loai=b.dataset.lo;ve();});
+  const lai=$('[data-lai]');if(lai)lai.onclick=()=>{khu='';loc1();$('[data-kvs]').scrollIntoView({block:'start'});};
  }
  function loc1(){so=8;ve();}
- q.oninput=loc1;kv.onchange=loc1;l.onchange=loc1;ve();
+ q.oninput=()=>{khu='';loc1();};l.onchange=loc1;ve();
 };
 })();
