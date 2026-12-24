@@ -142,9 +142,11 @@ ul.act{counter-reset:a}ul.act li{background:#f0fdf4}ul.act li:before{counter-inc
 .lres{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}.lres.ok{background:#dcfce7;color:#14532d}.lres.bad{background:#fee2e2;color:#7f1d1d}
 @media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#cbox,#cbox *{visibility:visible}#cbox{position:fixed;inset:0}#cbox svg{display:none}#cbox #cprint{display:block;width:100vw;height:100vh;object-fit:contain}}#cprint{display:none}
 .next{display:flex;gap:10px;margin-top:14px}
-.dlbox{margin-top:12px;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:12px 14px;font-size:14px}.dlbox.ok{background:#f0fdf4;border-color:#86efac}
+.dlbox{margin:0 0 14px;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:12px 14px;font-size:14px}.dlbox.ok{background:#f0fdf4;border-color:#86efac}
 .dlbox b{display:block;font-size:15px}.dlbox .btn{width:100%;margin-top:10px}.dlbox .prog{margin-top:8px}.dlbox .er{color:#b91c1c;font-weight:700;margin-top:6px}
-.dlm{color:#15803d;font-weight:800}
+.cell{display:flex;flex-direction:column;min-width:0}.cell .tile{flex:1}
+.dlt{margin-top:8px;border:2px solid #7dd3fc;border-radius:14px;background:linear-gradient(90deg,#fde68a var(--p,0%),#f0f9ff var(--p,0%));color:var(--navy);font-weight:800;font-size:14px;min-height:44px;padding:8px}
+.dlt:disabled{cursor:default;opacity:1}.dlt.ok{background:#f0fdf4;border-color:#86efac;color:#15803d}.dlt[hidden]{display:none}
 .btn{border:0;border-radius:16px;padding:13px 16px;font-weight:900;background:var(--c);color:#fff;flex:1;box-shadow:0 5px 0 rgba(15,23,42,.35),0 10px 18px rgba(15,23,42,.15);transition:transform .1s}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(15,23,42,.35)}
 .btn.ghost{background:#fff;color:var(--ink)}
@@ -1213,7 +1215,7 @@ function flip(el){el.classList.toggle('open');Snd.play(el.classList.contains('op
 /* ====== Tải bài về máy để học khi không có mạng ====== */
 // Trang, tranh và câu hỏi do sw.js lưu sẵn; phần này tải thêm video. DL_CACHE phải trùng VCACHE trong sw.js.
 const DL_CACHE='atgt360-video-v3', DL_MB=3.4;
-const DL={have:new Set(),queue:[],id:null,frac:0,ctl:null,err:''};
+const DL={have:new Set(),queue:[],id:null,frac:0,sum:0,fin:0,ctl:null,err:''};
 const dlURL=id=>new URL(`video/${id}.mp4`,location.href).href;
 const dlOK=()=>'serviceWorker' in navigator&&'caches' in window;
 async function dlSync(){
@@ -1221,31 +1223,33 @@ async function dlSync(){
   dlDraw();
 }
 function dlDraw(){
-  document.querySelectorAll('[data-dlm]').forEach(e=>{e.textContent=DL.have.has(e.dataset.dlm)?' · 📥 Đã tải':''});
-  const el=$('[data-dl]');if(!el)return;
-  const id=el.dataset.dl,all=id==='ALL',n=DL.have.size,left=DATA.length-n,ok=all?!left:DL.have.has(id);
-  const busy=!ok&&(all?!!DL.id:DL.id===id||DL.queue.includes(id));
-  el.classList.toggle('ok',ok);
+  document.querySelectorAll('[data-dlt]').forEach(e=>{const id=e.dataset.dlt,ok=DL.have.has(id),now=DL.id===id,wait=DL.queue.includes(id),pct=Math.round(DL.frac*100);
+    e.hidden=!dlOK();e.disabled=ok||now||wait;e.classList.toggle('ok',ok);e.style.setProperty('--p',now&&!ok?pct+'%':'0%');
+    const t=ok?'✅ Đã tải đủ bài':now?`⏳ Đang tải ${pct}%`:wait?'⏳ Chờ tới lượt':'⬇️ Tải trọn bài';
+    if(e.textContent!==t){e.textContent=t;e.setAttribute('aria-label',`${t} ${id}`)}});
+  const el=$('#dlall');if(!el)return;
+  const n=DL.have.size,left=DATA.length-n;
+  el.classList.toggle('ok',!left);
   const bar=pct=>`<div class="prog"><i style="width:${pct}%"></i></div>`;
   let h;
   if(!dlOK())h=`<b>📥 Trình duyệt này không lưu được bài</b>Em hãy mở trang bằng Chrome hoặc Safari rồi bấm tải. Trình duyệt bên trong Zalo, Facebook thường không lưu được.`;
-  else if(ok)h=`<b>✅ Đã tải, dùng được khi không có mạng</b>Khi mất mạng, em mở lại đúng trang này trên cùng trình duyệt.`;
-  else if(busy){const pct=Math.round(all?(n+DL.frac)*100/DATA.length:DL.id===id?DL.frac*100:0);
-    h=`<b>${all?`⏳ Đang tải ${DL.id} · đã xong ${n}/${DATA.length} bài`:DL.id===id?`⏳ Đang tải bài ${id}`:`⏳ Bài ${id} đang chờ tới lượt`} · ${pct}%</b>Em giữ trang này mở đến khi tải xong nhé.${bar(pct)}<button class="btn ghost" onclick="dlStop()">Dừng tải</button>`;}
-  else h=`<b>${all?(n?`📥 Đã tải ${n}/${DATA.length} bài`:'📥 Tải cả 10 bài về máy'):'📥 Tải bài về máy'}</b>${all?'Tải một lần khi có mạng, sau đó xem video, đọc bài và làm câu hỏi không cần mạng. Nên dùng Wi-Fi.':'Tải khi có mạng để xem lại cả video và câu hỏi khi không có mạng.'}
-    ${DL.err?`<div class="er">${DL.err}</div>`:''}${all&&n?bar(n*100/DATA.length):''}<button class="btn" onclick="dlStart('${id}')">⬇️ ${all?(n?`Tải ${left} bài còn lại (khoảng ${Math.round(left*DL_MB)} MB)`:`Tải cả 10 bài (khoảng ${Math.round(left*DL_MB)} MB)`):`Tải bài ${id} (khoảng 3–4 MB)`}</button>`;
-  // Đang tải thì chỉ đổi khi nội dung khác, để nút "Dừng tải" luôn bấm được
+  else if(!left)h=`<b>✅ Đã tải đủ 10 bài, dùng được khi không có mạng</b>Khi mất mạng, em mở lại đúng trang này trên cùng trình duyệt.`;
+  else if(DL.id){const pct=Math.round((DL.fin+DL.frac)*100/DL.sum);
+    h=`<b>⏳ Đang tải ${DL.id}${DL.sum>1?` · bài ${DL.fin+1}/${DL.sum}`:''} · ${pct}%</b>Em giữ trang này mở đến khi tải xong nhé.${bar(pct)}<button class="btn ghost" onclick="dlStop()">Dừng tải</button>`;}
+  else h=`<b>${n?`📥 Đã tải ${n}/${DATA.length} bài`:'📥 Tải bài về máy để học không cần mạng'}</b>Mỗi bài tải đủ 6 mục: Video, Tìm nguy cơ, Tình huống, Nguy cơ, Xử lý, Thi đấu (khoảng 3–4 MB). Bấm nút dưới từng tình huống, hoặc tải hết một lần, nên dùng Wi-Fi.
+    ${DL.err?`<div class="er">${DL.err}</div>`:''}<button class="btn" onclick="dlStart('ALL')">⬇️ ${n?`Tải ${left} bài còn lại`:'Tải cả 10 bài'} (khoảng ${Math.round(left*DL_MB)} MB)</button>`;
+  // Chỉ đổi khi nội dung khác, để nút "Dừng tải" luôn bấm được
   if(el._h!==h){el._h=h;el.innerHTML=h}
 }
 function dlStart(id){
-  Snd.play('tap');DL.err='';
-  (id==='ALL'?DATA.map(d=>d.id):[id]).forEach(x=>{if(!DL.have.has(x)&&DL.id!==x&&!DL.queue.includes(x))DL.queue.push(x)});
+  Snd.play('tap');DL.err='';if(!DL.ctl)DL.sum=DL.fin=0;
+  (id==='ALL'?DATA.map(d=>d.id):[id]).forEach(x=>{if(!DL.have.has(x)&&DL.id!==x&&!DL.queue.includes(x)){DL.queue.push(x);DL.sum++}});
+  if(!DL.queue.length)return dlDraw();
   if(!DL.ctl)dlRun();else dlDraw();
 }
 function dlStop(){DL.queue=[];if(DL.ctl)DL.ctl.abort()}
 async function dlRun(){
   const ctl=DL.ctl=new AbortController();DL.id=DL.queue.shift();DL.frac=0;dlDraw();
-  let got=0;
   try{
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // xin máy đừng tự xóa
     // Chờ sw.js lưu xong trang chính, nếu không thì có video mà mất mạng vẫn không mở được trang
@@ -1262,11 +1266,12 @@ async function dlRun(){
         if(size&&n<size)throw new Error('thiếu');
         await c.put(url,new Response(new Blob(parts,{type:'video/mp4'}),{headers:{'Content-Type':'video/mp4','Content-Length':String(n)}}));
       }
-      DL.have.add(id);got++;DL.id=DL.queue.shift()||null;DL.frac=0;dlDraw();
+      DL.have.add(id);DL.fin++;DL.id=DL.queue.shift()||null;DL.frac=0;dlDraw();
     }
-    toast(got>1?`Đã tải xong ${got} bài 🎉`:'Đã tải xong bài 🎉');
+    toast(DL.fin>1?`Đã tải xong ${DL.fin} bài 🎉`:'Đã tải xong bài 🎉');
   }catch(e){
     if(e.name!=='AbortError')DL.err=e.name==='QuotaExceededError'?'Máy không đủ chỗ trống. Em xóa bớt dữ liệu rồi tải tiếp nhé.':'Chưa tải được. Em kiểm tra mạng rồi bấm tải lại, bài đã tải xong vẫn được giữ.';
+    if(DL.err)toast(DL.err);
   }
   DL.queue=[];DL.id=null;DL.frac=0;DL.ctl=null;dlSync();
 }
@@ -1287,11 +1292,10 @@ function home(){
    <div style="flex:1"><div class="lv">${lv[0]}</div><small>Tổng điểm cao nhất: ${total}/300</small><div class="prog"><i style="width:${total/3}%"></i></div></div></div>
   <div class="panel certhome">${certProgress()}<div class="next">${certOK()?'':`<button class="btn ghost" onclick="location.hash='CHUNGNHAN'">🎖️ Điều kiện nhận giấy</button>`}</div></div>
   <h2 class="sec">Góc tuyên truyền của chú CSGT</h2><div class="feat"><img src="${CURL.SCENE}" alt="Chú cảnh sát giao thông: Tham gia giao thông an toàn là bảo vệ chính bạn và cộng đồng"></div>${posterStrip()}
-  <h2 class="sec">Học khi không có mạng</h2><div class="dlbox" data-dl="ALL"></div>
-  <h2 class="sec">Chọn tình huống</h2>
-  <div class="grid">${DATA.map((d,i)=>`<button class="tile" style="--c:${d.color};--d:${i*.4}s;animation-delay:${i*.06}s" onclick="Snd.play('tap');go('${d.id}')">
+  <h2 class="sec">Chọn tình huống</h2><div class="dlbox" id="dlall"></div>
+  <div class="grid">${DATA.map((d,i)=>`<div class="cell"><button class="tile" style="--c:${d.color};--d:${i*.4}s;animation-delay:${i*.06}s" onclick="Snd.play('tap');go('${d.id}')">
     <div class="pic">${IL[d.id]||''}</div><span class="num">${i+1} · ${d.id}</span>${best[i]!=null?`<span class="done">★ ${best[i]}/30</span>`:''}
-    <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 30 câu<span class="dlm" data-dlm="${d.id}"></span></div></div></button>`).join('')}</div>
+    <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 30 câu</div></div></button><button class="dlt" data-dlt="${d.id}" aria-label="Tải bài ${d.id} về máy" onclick="dlStart('${d.id}')"></button></div>`).join('')}</div>
   <div class="note copnote">${COP('calm')}<div><b>Chú cảnh sát hướng dẫn cách chơi:</b> chọn một tình huống. Màn 1 <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 30 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần chơi lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
   <div class="note warn"><b>Quyền riêng tư:</b> họ tên, ngày sinh, lớp, trường chỉ dùng để in giấy chứng nhận và chỉ lưu trên chính điện thoại này. Trang không gửi dữ liệu đi đâu và không có bảng xếp hạng.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
   <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;bindLookup();dlSync();
@@ -1339,10 +1343,9 @@ function renderTab(){
   if(tab==='video'){
     p.innerHTML=`<div class="panel fade"><h3>🎬 Video tuyên truyền · ${d.id}</h3>
      <video id="vid" controls playsinline preload="metadata" src="video/${d.id}.mp4" style="display:block;width:100%;max-height:72vh;border-radius:18px;background:#000;margin:6px auto 10px"></video>
-     <p class="hint">▶️ Xem video khoảng 1 phút, sau đó vào chơi <b>Tìm nguy cơ</b> nhé!</p>
-     <div class="dlbox" data-dl="${d.id}"></div>
+     <p class="hint">▶️ Xem video khoảng 1 phút, sau đó vào chơi <b>Tìm nguy cơ</b> nhé! Video đã xem một lần khi có mạng sẽ xem lại được cả khi không có mạng.</p>
      ${nav('game','🎮 Chơi Tìm nguy cơ')}</div>`;
-    dlSync();const v=$('#vid');let was=false;v.addEventListener('loadedmetadata',dlSync);
+    const v=$('#vid');let was=false;
     v.addEventListener('play',()=>{if(Snd.music){was=true;Snd.setMusic(false);syncBtns();}});
     const back=()=>{if(was){was=false;Snd.setMusic(true);syncBtns();}};
     v.addEventListener('pause',back);v.addEventListener('ended',back);
