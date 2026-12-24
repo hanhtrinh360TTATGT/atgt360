@@ -1,5 +1,5 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v17';
+const CACHE = 'atgt360-v18';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -8,6 +8,7 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VCACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Video: tải trọn file một lần rồi lưu, phát lại từ bộ nhớ (hỗ trợ tua bằng Range) để xem được khi không có mạng
+// Đổi tên này thì đổi cả DL_CACHE trong index.html
 const VCACHE = 'atgt360-video-v3';
 async function videoResponse(req) {
   const url = new URL(req.url); url.search = '';
@@ -26,6 +27,8 @@ async function videoResponse(req) {
 }
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Nút "Tải bài về máy" tự tải và tự lưu để hiện được tiến độ
+  if (e.request.headers.has('X-Tai-Bai')) return;
   if (/\/video\/T\d\d\.mp4$/.test(new URL(e.request.url).pathname)) { e.respondWith(videoResponse(e.request)); return; }
   // Trang chính: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
   if (e.request.mode === 'navigate') {
