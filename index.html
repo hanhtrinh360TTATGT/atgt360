@@ -103,6 +103,8 @@ h2.sec:before{content:"";width:4px;height:20px;border-radius:2px;background:var(
 #menu a[aria-current]{box-shadow:inset 4px 0 0 var(--gold);background:#f8fafc}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
+#pg h2.sec:first-of-type{display:none} /* thanh trên cùng đã có tiêu đề */
+
 /* ===== trang tình huống ===== */
 .topbar{position:sticky;top:0;z-index:30;background:var(--navy2);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;box-shadow:0 4px 14px rgba(11,61,145,.3)}
 .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold)}
