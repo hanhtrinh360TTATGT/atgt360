@@ -125,6 +125,40 @@ const TRUONG={
 'Ứng Hòa':'P Đại Cường|Xã Đại Cường;P Lưu Hoàng|Xã Bình Lưu Quang;P Trần Đăng Ninh|Xã Hoa Viên;P Ứng Hòa A;P Ứng Hòa B|Xã Đồng Tân;C Hoa Sơn|Thôn Miêng Hạ;C Nguyễn Thượng Hiền|Thị trấn Vân Đình'
 };
 const DST=Object.entries(TRUONG).flatMap(([kv,s])=>s.split(';').map(x=>{const [a,b]=x.slice(2).split('|');return{ten:(x[0]=='P'?'THPT ':'THCS ')+a,dc:b||'',kv};}));
+// ===== Lưu ý phổ thông cho trường chưa có bài báo. Đây là lưu ý chung, KHÔNG phải cảnh báo ghi nhận tại trường =====
+const NOITHANH=['Ba Đình','Hoàn Kiếm','Hai Bà Trưng','Đống Đa','Tây Hồ','Cầu Giấy','Thanh Xuân','Hoàng Mai','Long Biên','Bắc Từ Liêm','Nam Từ Liêm','Hà Đông'];
+// [hình trong HINH, nguy cơ, cách đi an toàn]
+const PHOTHONG={
+ noi:[
+  ['via','Ô tô, xe máy, hàng quán chiếm vỉa hè nên phải đi xuống lòng đường.','Nhìn phía sau trước khi bước xuống, đi sát mép đường và trở lại vỉa hè ngay khi có chỗ.'],
+  ['khuat','Phụ huynh đỗ xe kín trước cổng, xe đang chạy không thấy người bước ra từ giữa hai xe.','Không bước ra từ khe giữa hai xe. Đi tới chỗ thoáng rồi mới sang đường.'],
+  ['lach','Phố nhiều làn, xe đông giờ cao điểm và ít nhường người đi bộ.','Sang đường ở vạch kẻ hoặc nơi có đèn, đi cùng nhóm và giơ tay ra hiệu.'],
+  ['cat','Xe máy luồn lách, cắt ngang đầu xe khác khi đường đông.','Đi chậm, giữ khoảng cách với xe phía trước và tránh xa xe buýt, xe khách.'],
+  ['hep','Đường, ngõ quanh trường chật lại khi nhiều xe quay đầu cùng lúc.','Xuống xe dắt bộ ở đoạn đông và hẹn phụ huynh đón cách cổng một đoạn.']],
+ ngoai:[
+  ['taigan','Xe tải, xe chở vật liệu đi chung đường với học sinh, nhất là trên đường liên xã, đường tỉnh, quốc lộ.','Đi sát mép phải, không đi song song cạnh xe tải. Thấy xe tải rẽ thì dừng lại chờ.'],
+  ['nga','Từ đường thôn, ngõ ra đường lớn thường khuất tầm nhìn, nhiều ngã ba, ngã tư không có đèn tín hiệu.','Dừng hẳn trước khi ra đường lớn, nhìn hai phía rồi mới đi.'],
+  ['oga','Có đoạn đường hỏng, nhiều cát bụi, buổi tối thiếu đèn đường.','Giảm tốc độ, tránh vũng nước. Trời tối phải bật đèn và mặc áo sáng màu.'],
+  ['lan','Đường vắng nên xe chạy nhanh, dễ vượt ẩu và lấn sang làn ngược chiều.','Không vượt ở đoạn cong, đoạn khuất. Thấy xe ngược chiều vượt thì giảm tốc, nép vào lề.'],
+  ['dauTran','Nhà xa trường nên hay rủ nhau đi xe điện thành nhóm, chở ba, đi hàng ngang.','Đi hàng một, không chở quá số người và luôn đội mũ có cài quai.']]
+};
+const LUAT=(thpt,noi,chung)=>[
+ thpt||chung?'<b>Tuổi lái xe:</b> đủ 16 tuổi mới được đi xe gắn máy, kể cả xe máy điện cùng nhóm. Đủ 18 tuổi và có giấy phép mới được đi xe mô tô.':'<b>Tuổi lái xe:</b> học sinh THCS chưa đủ 16 tuổi nên không được đi xe gắn máy, xe máy điện. Em có thể đi bộ, xe đạp hoặc xe buýt.',
+ '<b>Mũ bảo hiểm:</b> đội mũ đạt chuẩn và cài quai khi đi xe đạp điện, xe gắn máy, xe máy, kể cả khi ngồi sau.',
+ '<b>Đi xe đạp, xe đạp điện:</b> đi hàng một, chỉ chở một người. Chỉ được chở thêm nếu có một trẻ dưới 7 tuổi.',
+ noi?'<b>Đi bộ:</b> đi trên vỉa hè, qua đường ở nơi có đèn, vạch kẻ, cầu vượt hoặc hầm. Không trèo qua dải phân cách.':'<b>Đi bộ:</b> nơi không có vỉa hè thì đi sát mép đường bên phải. Nơi không có vạch kẻ thì chỉ qua đường khi an toàn và giơ tay ra hiệu.',
+ noi?'<b>Khi lái xe:</b> chấp hành đèn tín hiệu, không đi lên vỉa hè, không dùng điện thoại, tai nghe hay che ô.':'<b>Khi lái xe:</b> không dùng điện thoại, tai nghe hay che ô. Đi xe đạp từ 18 giờ đến 6 giờ sáng phải có đèn hoặc báo hiệu trước và sau xe.'];
+// Nội dung cho một trường: ngõ thì ưu tiên nguy cơ đường hẹp, còn lại xoay vòng theo thứ tự trong danh sách
+const MAU=[{ten:'THPT',dc:'',kv:'Ba Đình',nhan:'Trường ở nội thành',mota:'12 quận cũ'},{ten:'THPT',dc:'',kv:'Sóc Sơn',nhan:'Trường ở ngoại thành',mota:'17 huyện cũ và thị xã Sơn Tây'}];
+function phoThong(x,i){
+ const noi=NOITHANH.includes(x.kv),ds=PHOTHONG[noi?'noi':'ngoai'];
+ let b=/ngõ/i.test(x.dc)&&noi?4:/quốc lộ|đường 35/i.test(x.dc)?0:i%ds.length;
+ const chon=[0,1,2].map(k=>ds[(b+k)%ds.length]);
+ return `<div class="dnh-pt"><p class="dnh-luu">${x.nhan?'Đây là':'Chưa tìm thấy bài báo riêng về trường này. Dưới đây là'} lưu ý chung cho cổng trường ở ${noi?'nội thành':'ngoại thành'}, không phải cảnh báo đã ghi nhận tại trường.</p>${hinh(chon[0][0])}
+<h3>Nguy cơ thường gặp ở ${noi?'nội thành':'ngoại thành'}</h3><ol>${chon.map(c=>`<li><b>${c[1]}</b> ${c[2]}</li>`).join('')}</ol>
+<h3>Chấp hành luật giao thông</h3><ul>${LUAT(/THPT/.test(x.ten),noi,!!x.nhan).map(t=>`<li>${t}</li>`).join('')}</ul>
+<p class="dnh-gio">Theo Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15, các điều 9, 30, 31, 33 và 59.</p></div>`;
+}
 const CAPNHAT='24/12/2026';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
@@ -146,7 +180,7 @@ const CSS=`.dnh{padding-bottom:24px}.dnh h2{font-size:18px;margin:26px 0 10px;co
 .dnh-ng{font-size:13px;color:#475569;border-top:1px solid var(--line,#d5deeb);padding-top:8px;margin-top:4px}.dnh-ng a{color:var(--navy,#0b3d91);display:inline-block;padding:4px 0;overflow-wrap:anywhere}
 .dnh-h{margin:-16px -16px 14px}.dnh-h svg{display:block;width:100%;height:auto;border-radius:13px 13px 0 0}.dnh-h figcaption{font-size:12.5px;line-height:1.45;color:#475569;padding:8px 16px 0}
 .dnh-them{display:block;width:100%;min-height:48px;border:1px solid var(--navy,#0b3d91);border-radius:12px;background:#fff;color:var(--navy,#0b3d91);font-weight:700;margin-bottom:12px}
-.dnh-tr{list-style:none;padding:0!important}.dnh-tr li{padding:10px 0;border-bottom:1px solid var(--line,#d5deeb);margin:0!important}.dnh-tr small{display:block;font-size:13px;color:#475569}.dnh-tr button{border:0;background:none;padding:6px 0;color:#b91c1c;font-weight:700;font-size:14px;text-align:left;text-decoration:underline}
+.dnh-tr{list-style:none;padding:0!important}.dnh-tr li{padding:10px 0;border-bottom:1px solid var(--line,#d5deeb);margin:0!important}.dnh-tr small{display:block;font-size:13px;color:#475569}.dnh-tr summary small{font-weight:400}.dnh-tr summary{padding:0;color:#0f172a}.dnh-tr .dnh-xem{color:var(--navy,#0b3d91);font-size:14px;font-weight:700;text-decoration:underline;display:inline-block;padding:6px 0}.dnh-tr details[open] .dnh-xem{display:none}.dnh-pt h3{font-size:16px;margin:14px 0 6px}.dnh-pt ol{margin:0;padding-left:20px}.dnh-pt .dnh-h{margin:0 0 8px}.dnh-pt .dnh-h svg{border-radius:12px}.dnh-pt .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-pt ul{list-style:disc;padding-left:20px!important}.dnh-tr .dnh-pt li{border:0;padding:0;margin-bottom:6px!important}.dnh-tr button{border:0;background:none;padding:6px 0;color:#b91c1c;font-weight:700;font-size:14px;text-align:left;text-decoration:underline}
 .dnh-c{animation:0s ease-in-out infinite alternate}.dnh-h.chay .dnh-c{animation-duration:2.2s}.phai{animation-name:dnh-p}.trai{animation-name:dnh-t}.len{animation-name:dnh-l}.xuong{animation-name:dnh-x}.phaicham{animation-name:dnh-pc}.traicham{animation-name:dnh-tc}.catngang{animation-name:dnh-cn}.re{animation-name:dnh-pc}.lac{animation-name:dnh-lc}.lang{animation-name:dnh-lg}
 @keyframes dnh-p{to{transform:translateX(22px)}}@keyframes dnh-t{to{transform:translateX(-22px)}}@keyframes dnh-l{to{transform:translateY(-16px)}}@keyframes dnh-x{to{transform:translateY(16px)}}@keyframes dnh-pc{to{transform:translateX(9px)}}@keyframes dnh-tc{to{transform:translateX(-9px)}}@keyframes dnh-cn{to{transform:translate(8px,11px)}}@keyframes dnh-lc{from{transform:translateX(-5px)}to{transform:translateX(5px)}}@keyframes dnh-lg{to{transform:translate(12px,-10px)}}
 .dnh-bang{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.dnh-bang td,.dnh-bang th{border-bottom:1px solid var(--line,#d5deeb);padding:8px 10px;text-align:left}.dnh-bang td:last-child,.dnh-bang th:last-child{text-align:right;font-variant-numeric:tabular-nums}`;
@@ -163,13 +197,14 @@ window.renderDiemNguyHiem=function(el){
  if(!document.getElementById('dnh-css')){const s=document.createElement('style');s.id='dnh-css';s.textContent=CSS;document.head.appendChild(s);}
  const kvs=[...new Set(DIEM.map(p=>p.kv))].sort((a,b)=>a.localeCompare(b,'vi'));
  el.innerHTML=`<div class="dnh">${DEFS}
-<p class="dnh-in">${DIEM.length} điểm gần trường và trên đường đi học đã được báo chí phản ánh, có ở đủ ${kvs.length} quận, huyện, thị xã cũ của Hà Nội. Tìm trường của em, xem nguy cơ và cách đi an toàn.</p>
-<p class="dnh-luu">Đây chưa phải danh sách đầy đủ. Trường không có tên ở đây không có nghĩa là đường trước cổng đã an toàn. Tổng hợp đến ${CAPNHAT}.</p>
+<p class="dnh-in">${DIEM.length} điểm gần trường và trên đường đi học đã được báo chí phản ánh, có ở đủ ${kvs.length} quận, huyện, thị xã cũ của Hà Nội. Tìm trường của em, xem nguy cơ và cách đi an toàn. Trường chưa có bài báo vẫn có lưu ý riêng cho nội thành hoặc ngoại thành.</p>
+<p class="dnh-luu">Đây chưa phải danh sách đầy đủ. Trường chưa có cảnh báo riêng không có nghĩa là đường trước cổng đã an toàn. Tổng hợp đến ${CAPNHAT}.</p>
 <div class="dnh-loc"><input type="search" data-q placeholder="Tìm tên trường hoặc tên phố" aria-label="Tìm tên trường hoặc tên phố">
 <select data-kv aria-label="Khu vực"><option value="">Tất cả khu vực</option>${kvs.map(k=>`<option>${k}</option>`).join('')}</select>
 <select data-l aria-label="Loại nguy cơ"><option value="">Tất cả nguy cơ</option>${Object.keys(LOAI).map(k=>`<option value="${k}">${LOAI[k].ten}</option>`).join('')}</select></div>
 <p class="dnh-dem" data-dem aria-live="polite"></p><div data-ds></div><div data-tr></div>
 <h2>Trường em chưa có trong danh sách?</h2>
+<div class="dnh-the"><p>Chọn theo nơi trường em đang ở:</p><ul class="dnh-tr">${MAU.map((m,i)=>`<li><details data-pt="${-i-1}"><summary><b>${m.nhan}</b><small>${m.mota}</small></summary><div></div></details></li>`).join('')}</ul></div>
 <div class="dnh-the"><p>Tự quan sát đoạn đường trước cổng vào giờ tan học. Càng nhiều câu trả lời "có", em càng cần cẩn thận:</p>
 <ul><li>Vỉa hè có bị xe hoặc hàng quán chiếm hết không?</li><li>Có xe tải, xe công trình chạy qua đúng giờ tan học không?</li><li>Học sinh có phải sang đường ở chỗ không có vạch kẻ, không có đèn không?</li><li>Có góc khuất, chỗ ngõ đâm ra đường lớn mà khó nhìn thấy xe không?</li><li>Có phải đi qua đường sắt không có rào chắn không?</li></ul>
 <p>Thấy nguy hiểm thì báo giáo viên chủ nhiệm hoặc công an phường, xã.</p></div>
@@ -186,12 +221,13 @@ window.renderDiemNguyHiem=function(el){
   const t=bo(q.value.trim()).replace(/^truong /,'');
   const loc=DIEM.filter(p=>(!kv.value||p.kv===kv.value)&&(!l.value||p.l.includes(l.value))&&(!t||bo(p.ten+' '+p.vt+' '+p.kv).includes(t)));
   const ds=loc.slice(0,so);
+  const tr=(t||kv.value)?DST.filter(x=>(!kv.value||x.kv===kv.value)&&(!t||bo(x.ten+' '+x.dc+' '+x.kv).includes(t))):[];
   $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:'';
-  $('[data-ds]').innerHTML=(ds.length?ds.map(the).join(''):'<div class="dnh-the"><p>Chưa có điểm cảnh báo nào khớp. Điều này không có nghĩa là khu vực đó an toàn. Hãy xem phần tự quan sát bên dưới.</p></div>')+(loc.length>so?`<button type="button" class="dnh-them">Xem thêm ${loc.length-so} điểm</button>`:'');
+  $('[data-ds]').innerHTML=(ds.length?ds.map(the).join(''):tr.length?'':'<div class="dnh-the"><p>Không tìm thấy trường hoặc điểm nào khớp. Em thử gõ ngắn hơn, hoặc mở phần lưu ý theo nội thành, ngoại thành bên dưới.</p></div>')+(loc.length>so?`<button type="button" class="dnh-them">Xem thêm ${loc.length-so} điểm</button>`:'');
   const nut=$('.dnh-them');if(nut)nut.onclick=()=>{so=999;ve();};
   if(io){io.disconnect();el.querySelectorAll('.dnh-h').forEach(f=>io.observe(f));}
-  const tr=(t||kv.value)?DST.filter(x=>(!kv.value||x.kv===kv.value)&&(!t||bo(x.ten+' '+x.dc+' '+x.kv).includes(t))):[];
-  $('[data-tr]').innerHTML=tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2><div class="dnh-the"><ul class="dnh-tr">${tr.map((x,i)=>{const p=khop(x);return `<li><b>${esc(x.ten)}</b><small>${esc((x.dc?x.dc+', ':'')+x.kv)}</small>${p?`<button type="button" data-i="${DIEM.indexOf(p)}">Có cảnh báo, bấm để xem</button>`:'<small>Chưa tìm thấy bài báo riêng về trường này</small>'}</li>`}).join('')}</ul><div class="dnh-ng">Danh sách để tra cứu, chưa đủ mọi trường THCS và trường tư thục. Địa chỉ theo tên xã, phường năm 2025. Nguồn: <a href="https://hanoi.edu.vn/DSDonvi?codekhoi=THPT" target="_blank" rel="noopener noreferrer">Sở GD&ĐT Hà Nội</a>; <a href="https://giaoducthoidai.vn/danh-sach-201-diem-thi-vao-lop-10-nam-2025-tai-ha-noi-post733826.html" target="_blank" rel="noopener noreferrer">Giáo dục và Thời đại, 201 điểm thi lớp 10 năm 2025</a></div></div>`:'';
+  $('[data-tr]').innerHTML=tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2><div class="dnh-the"><ul class="dnh-tr">${tr.map((x,i)=>{const p=khop(x);const ten=`<b>${esc(x.ten)}</b><small>${esc((x.dc?x.dc+', ':'')+x.kv)}, ${NOITHANH.includes(x.kv)?'nội thành':'ngoại thành'}</small>`;if(!p)return `<li><details data-pt="${DST.indexOf(x)}"${tr.length===1?' open':''}><summary>${ten}<span class="dnh-xem">Xem nguy cơ thường gặp và lưu ý</span></summary><div></div></details></li>`;return `<li>${ten}${p?`<button type="button" data-i="${DIEM.indexOf(p)}">Có cảnh báo, bấm để xem</button>`:''}</li>`}).join('')}</ul><div class="dnh-ng">Danh sách để tra cứu, chưa đủ mọi trường THCS và trường tư thục. Địa chỉ theo tên xã, phường năm 2025. Nguồn: <a href="https://hanoi.edu.vn/DSDonvi?codekhoi=THPT" target="_blank" rel="noopener noreferrer">Sở GD&ĐT Hà Nội</a>; <a href="https://giaoducthoidai.vn/danh-sach-201-diem-thi-vao-lop-10-nam-2025-tai-ha-noi-post733826.html" target="_blank" rel="noopener noreferrer">Giáo dục và Thời đại, 201 điểm thi lớp 10 năm 2025</a></div></div>`:'';
+  el.querySelectorAll('[data-pt]').forEach(d=>{const mo=()=>{const o=d.lastElementChild;if(d.open&&!o.firstChild){const i=+d.dataset.pt;o.innerHTML=phoThong(i<0?MAU[-i-1]:DST[i],Math.max(i,0));if(io)io.observe(o.querySelector('.dnh-h'));}};d.ontoggle=mo;mo();});
   el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const p=DIEM[b.dataset.i];q.value=p.ten;kv.value='';l.value='';loc1();$('[data-dem]').scrollIntoView({block:'start'});});
  }
  function loc1(){so=8;ve();}
