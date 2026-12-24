@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 
 /* ===== hero ===== */
 .homebar{position:sticky;top:0;z-index:30;background:var(--navy2);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
-.homebar b{font-size:15px;letter-spacing:.2px}.homebar span{margin-left:auto;font-size:12px;font-weight:600;color:#b8c7de}
+.homebar b{font-size:15px;letter-spacing:.2px}
 .mbtn{flex:0 0 44px;height:44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0}
 .mbtn svg{width:22px;height:22px}
 header.hero{position:relative;overflow:hidden;color:#fff;padding:20px 20px 0;min-height:318px;background:linear-gradient(180deg,var(--navy2) 0%,#163b70 70%,#285a96 100%)}
@@ -1442,7 +1442,8 @@ const MENU=[
   ['TINHHUONG','Học tình huống thực tế','10 tình huống trên đường đến trường, T01 đến T10','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3M9 8h7M9 12h5"/>'],
   ['DIEMNGUYHIEM','Cảnh báo điểm nguy hiểm','Gần các trường THCS, THPT ở Hà Nội','<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M12 6.5v3.5M12 13v.01"/>'],
   ['TROLY','Trợ lý AI','Giải đáp thắc mắc về an toàn giao thông','<path d="M20 4H4v13h4v4l5-4h7z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'],
-  ['BIENBAO','Biển báo phổ biến','Hình ảnh, tên và ý nghĩa từng biển','<path d="M12 3 2.5 19.5h19z"/><path d="M12 9.5v4.5M12 16.8v.01"/>']];
+  ['BIENBAO','Biển báo phổ biến','Hình ảnh, tên và ý nghĩa từng biển','<path d="M12 3 2.5 19.5h19z"/><path d="M12 9.5v4.5M12 16.8v.01"/>'],
+  ['TRACUU','Tra cứu giấy chứng nhận','Kiểm tra số giấy và họ tên ghi trên giấy','<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>']];
 const MBTN=`<button class="mbtn" onclick="menuOpen(this)" aria-label="Mở menu" aria-haspopup="dialog">${ico('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`;
 let menuFrom=null;
 const pageKey=()=>decodeURIComponent(location.hash.slice(1)).toUpperCase();
@@ -1478,7 +1479,7 @@ function home(){
   const tips=[...SK.tips(),...TIPS];
   const best=DATA.map(d=>bestOf(d.id)), done=best.filter(b=>b!=null).length, total=best.reduce((s,b)=>s+(b||0),0);
   const lv=total>=270?['Đại sứ an toàn giao thông','🏆']:total>=180?['Hiệp sĩ đường phố','🥇']:total>=90?['Người đi đường thông thái','🥈']:total>0?['Tân binh an toàn','🥉']:['Chưa có huy hiệu','🔰'];
-  app.innerHTML=`<div class="homebar">${MBTN}<b>An toàn 360°</b><span>Lớp 8–12</span></div><header class="hero">${CITY}${SK.hero()}
+  app.innerHTML=`<div class="homebar">${MBTN}<b>An toàn 360°</b></div><header class="hero">${CITY}${SK.hero()}
    <div class="ttl"><h1>Hành trình <b>an toàn 360°</b></h1><p>10 tình huống thực tế, 300 câu hỏi. Đọc tình huống, tìm nguy cơ, chọn cách xử lý.</p></div>
    <div class="bub" id="bub">${tips[0]}</div><div class="copwrap">${SK.cop(COP('wave'))}</div>
    <div class="road"><i class="a"></i><i class="a" style="animation-duration:8s;animation-delay:-4s"></i><i class="b" style="animation-delay:-3s"></i></div></header>
