@@ -117,7 +117,7 @@ const TRUONG={
 'Yên Sở':'P Galileo;C Chu Văn An;L Tứ Hiệp',
 'Thanh Xuân':'P Chuyên Khoa học Tự nhiên;P Nhân Chính;P Chuyên Khoa học Xã hội và Nhân văn;P Đào Duy Từ;P Nguyễn Tất Thành;P Hoàng Mai;P SenTia;C Nhân Chính;C Thanh Xuân;C Việt Nam - Angiêri',
 'Khương Đình':'P Khương Đình|Ngõ 29/78 Khương Hạ;P Khương Hạ|31 Khương Hạ;P Hồ Tùng Mậu;P Huỳnh Thúc Kháng;C Khương Đình||Nguyễn Trãi;C Kim Giang||Hạ Đình',
-'Phương Liệt':'P May',
+'Phương Liệt':'P May;L Phương Liệt||Khương Mai',
 'Cầu Giấy':'P Chuyên Đại học Sư phạm;P Chuyên Ngoại ngữ;N Nguyễn Tất Thành;P Đa Trí Tuệ;C Cầu Giấy A||Dịch Vọng,Hạ Yên Quyết;C Cầu Giấy B||Dịch Vọng Hậu,Trương Công Giai',
 'Nghĩa Đô':'P Cầu Giấy|Ngõ 118 Nguyễn Khánh Toàn;P Hà Thành;P Nguyễn Bỉnh Khiêm - Cầu Giấy;P Nguyễn Huệ;P Everest;C Lê Quý Đôn;C Nghĩa Tân;L Nghĩa Đô',
 'Yên Hòa':'P Chuyên Hà Nội - Amsterdam|1 Hoàng Minh Giám;P Yên Hòa|251 Nguyễn Khang;P Einstein;P Lương Thế Vinh;P Lương Văn Can;P Lý Thái Tổ;P Nguyễn Siêu;C Trần Duy Hưng|5 Nguyễn Xuân Linh;C Cầu Giấy;C Trung Hòa||Nam Trung Yên;C Yên Hòa||Nguyễn Như Uyên',
@@ -136,14 +136,14 @@ const TRUONG={
 'Bồ Đề':'P Nguyễn Gia Thiều|27 ngõ 298 Ngọc Lâm;P Tây Sơn;P Vạn Xuân - Long Biên|56 Hoàng Như Tiếp;P Wellspring - Mùa Xuân|95 phố Ái Mộ;C Ái Mộ;C Gia Thụy|Phố Gia Thụy;C Ngọc Lâm||Bồ Đề;C Ngọc Thụy||Lý Thường Kiệt;L Gia Quất',
 'Việt Hưng':'P Lý Thường Kiệt;P Lê Văn Thiêm;C Đức Giang||Ngô Gia Tự;C Giang Biên||Lý Sơn;C Thượng Thanh||Thanh Am;C Việt Hưng||Đô thị Việt Hưng',
 'Phúc Lợi':'P Phúc Lợi|Tổ 4;P Vinschool The Harmony;C Phúc Lợi||Lê Quý Đôn;C Sài Đồng||Nguyễn Bỉnh Khiêm,Phúc Đồng',
-'Hà Đông':'P Lê Lợi;P Lê Quý Đôn - Hà Đông|4 Nhuệ Giang;P Quang Trung - Hà Đông|Ngõ 2 đường Quang Trung;P Hà Đông;P Phan Bội Châu;P Xa La;P Ngô Gia Tự|Ngõ 2 Xa La;P Quốc tế Nhật Bản;P Lê Hồng Phong;C Lê Lợi;C Nguyễn Trãi|2 Nguyễn Thị Minh Khai;C Văn Khê;C Văn Yên;L Lê Hồng Phong;L Vạn Phúc;L Hà Đông|Đường Hoàng Đôn Hòa',
+'Hà Đông':'P Lê Lợi;P Lê Quý Đôn - Hà Đông|4 Nhuệ Giang;P Quang Trung - Hà Đông|Ngõ 2 đường Quang Trung;P Hà Đông;P Phan Bội Châu;P Xa La;P Ngô Gia Tự|Ngõ 2 Xa La;P Quốc tế Nhật Bản;P Lê Hồng Phong;C Lê Lợi;C Nguyễn Trãi|2 Nguyễn Thị Minh Khai;C Trần Đăng Ninh|Khu đấu giá Ngô Thì Nhậm;C Trần Phú;C Văn Khê;C Văn Yên;L Lê Hồng Phong;L Vạn Phúc;L Hà Đông|Đường Hoàng Đôn Hòa',
 'Dương Nội':'P Chuyên Nguyễn Huệ|560B Quang Trung;P H.A.S;P Quốc tế Việt Nam;P Lômônôxốp Tây Hà Nội;C Dương Nội|101 đường Chùa Võ;C Lê Quý Đôn',
 'Yên Nghĩa':'C Yên Nghĩa||Đồng Mai',
 'Phú Lương':'P Trần Hưng Đạo - Hà Đông|157 phố Xốm;C Phú Lương;L Phú Cường;L Phú Lãm',
 'Kiến Hưng':'P Ban Mai;P Marie Curie - Hà Đông;C Kiến Hưng;C Phú La|Phố Văn Phú;L Mậu Lương',
 'Thanh Liệt':'P Trần Hưng Đạo - Thanh Xuân|Ngõ 477 Nguyễn Trãi;P Tô Hiến Thành;C Chu Văn An;C Phạm Tu||Tân Triều,Thanh Xuân Nam,Nguyễn Lân',
 'Thanh Trì':'P Ngọc Hồi;L Thanh Trì||Yên Mỹ',
-'Đại Thanh':'P Ngô Thì Nhậm;C Đỗ Ngọc Du;C Vương Thừa Vũ',
+'Đại Thanh':'P Ngô Thì Nhậm;C Đỗ Ngọc Du;C Vương Thừa Vũ||Vĩnh Quỳnh',
 'Nam Phù':'P Đông Mỹ|Thôn 1 Đông Mỹ;P Lê Thánh Tông;L Đông Mỹ;L Nam Phù||Ngũ Hiệp',
 'Ngọc Hồi':'P Nguyễn Quốc Trinh;C Ngọc Hồi||Đại Áng;L Liên Ninh',
 'Chương Mỹ':'P Chương Mỹ A;P Đặng Tiến Đông;C Ngô Sỹ Liên',
@@ -160,7 +160,7 @@ const TRUONG={
 'Chương Dương':'P Tô Hiệu - Thường Tín|Thôn An Duyên;C Chương Dương 1||Tô Hiệu,Thắng Lợi,Lê Lợi;C Chương Dương 2||Thư Phú,Chương Dương,Tự Nhiên',
 'Hồng Vân':'P Vân Tảo|34 Vân Hòa;C Hồng Vân 1||Vân Tảo,Hồng Vân,Ninh Sở;C Hồng Vân 2||Hà Hồi,Duyên Thái,Liên Phương',
 'Phú Xuyên':'P Phú Xuyên A;C Nam Phong;C Phú Xuyên;C Trần Phú;C Vạn Điểm',
-'Phượng Dực':'P Đồng Quan',
+'Phượng Dực':'P Đồng Quan;C Văn Hoàng',
 'Chuyên Mỹ':'P Tân Dân|Thôn Đại Nghiệp;C Chuyên Mỹ||Tân Dân,Vân Từ,Phú Yên,Châu Can',
 'Đại Xuyên':'P Phú Xuyên B|Thôn Tri Thủy;P Nguyễn Bỉnh Khiêm;C Đại Xuyên||Phúc Tiến,Bạch Hạ,Tri Thủy;C Minh Tân||Quang Lãng,Khai Thái',
 'Thanh Oai':'P Thanh Oai A|Thôn Văn Quán;P IVS;C Kim Bài||Nguyễn Trực,Đỗ Động;C Phương Trung;C Thanh Oai||Kim An,Kim Thư,Thanh Mai',
@@ -182,15 +182,15 @@ const TRUONG={
 'Bất Bạt':'P Bất Bạt;L Bất Bạt A;L Bất Bạt B;L Bất Bạt C',
 'Suối Hai':'P Ba Vì;P Dân tộc Nội trú;C Suối Hai',
 'Ba Vì':'P Minh Quang|Thôn Lặt;C Ba Vì||Minh Quang,Khánh Thượng;L Ba Vì||Yên Sơn',
-'Yên Bài':'',
+'Yên Bài':'C Yên Bài B;C Vân Hòa',
 'Phúc Thọ':'P Hữu Nghị T78;P Hồng Đức;C Bùi Gia Ấp||Thọ Lộc,Tích Giang,Trạch Mỹ Lộc;C Hai Bà Trưng||Phụng Thượng,Thị trấn Phúc Thọ;C Trịnh Thế Xương||Long Xuyên,Phúc Hòa,Thượng Cốc',
 'Phúc Lộc':'P Phúc Thọ|Thôn Nghĩa Lộ;P Vân Cốc|Thôn Nam Hà 5;C Phúc Lộc||Võng Xuyên,Võng Xuyên B,Sen Phương;C Vân Cốc||Vân Nam,Vân Phúc,Vân Hà,Xuân Đình',
 'Hát Môn':'P Ngọc Tảo;C Hát Môn;C Tam Hiệp',
 'Thạch Thất':'P Thạch Thất|120 đường 420;C Thạch Thất 1||Phú Kim,Liên Quan,Kim Quan,Thạch Thất;C Thạch Thất 2||Cẩm Yên,Đại Đồng,Lại Thượng',
 'Hạ Bằng':'P Hai Bà Trưng;C Hạ Bằng 1||Đồng Trúc,Cần Kiệm,Hạ Bằng;C Hạ Bằng 2||Bình Yên,Tân Xã',
-'Tây Phương':'P Phùng Khắc Khoan;P Minh Hà;P Phan Huy Chú - Thạch Thất',
-'Hòa Lạc':'P Khoa học Giáo dục|Khu đô thị Đại học Quốc gia Hà Nội;P FPT;P TH School Hòa Lạc',
-'Yên Xuân':'P Bắc Lương Sơn',
+'Tây Phương':'P Phùng Khắc Khoan;P Minh Hà;P Phan Huy Chú - Thạch Thất;C Tây Phương|Thôn Yên;C Hữu Bằng;C Phùng Xá',
+'Hòa Lạc':'P Khoa học Giáo dục|Khu đô thị Đại học Quốc gia Hà Nội;P FPT;P TH School Hòa Lạc;C Thạch Hòa',
+'Yên Xuân':'P Bắc Lương Sơn;C Yên Xuân|Thôn Yên Bình 1|Yên Bình,Tiến Xuân,Yên Trung,Đông Xuân',
 'Quốc Oai':'P Quốc Oai|Thôn Phủ Quốc;P Phan Huy Chú - Quốc Oai|Thôn Sài Khê;C Quốc Oai 1||Quốc Oai,Kiều Phú,Thạch Thán;C Quốc Oai 2||Sài Sơn,Phượng Cách,Yên Sơn',
 'Hưng Đạo':'P Cao Bá Quát - Quốc Oai;P Nguyễn Trực;C Hưng Đạo A||Cộng Hòa,Đồng Quang;C Hưng Đạo B||Đại Thành,Tân Hòa,Tân Phú',
 'Kiều Phú':'P Minh Khai;C Kiều Phú 1||Ngọc Liệp,Ngọc Mỹ,Liệp Tuyết;C Kiều Phú 2||Nghĩa Hương,Cấn Hữu,Tuyết Nghĩa',
@@ -205,19 +205,19 @@ const TRUONG={
 'Gia Lâm':'P Cao Bá Quát - Gia Lâm|57 đường Cổ Bi;P Dương Xá|48 đường Ỷ Lan;P Lý Thánh Tông;P Tô Hiệu - Gia Lâm;P Vinschool Ocean Park;C Gia Lâm||Trâu Quỳ,Kiêu Kỵ;C Lý Nhân Tông||Dương Xá,Cổ Bi',
 'Thuận An':'C Cao Bá Quát||Đặng Xá,Phú Thị;C Thuận An||Kim Sơn,Lệ Chi,Dương Quang',
 'Bát Tràng':'P Nguyễn Văn Cừ;C Đa Tốn||Đông Dư;C Bát Tràng||Kim Lan,Văn Đức',
-'Phù Đổng':'P Yên Viên|18/670 Hà Huy Tập;P Bắc Đuống;P Lê Ngọc Hân;P Võ thuật Bảo Long;C Ninh Hiệp;C Thị trấn Yên Viên|12/670 Hà Huy Tập',
+'Phù Đổng':'P Yên Viên|18/670 Hà Huy Tập;P Bắc Đuống;P Lê Ngọc Hân;P Võ thuật Bảo Long;C Phù Đổng;C Yên Thường;C Yên Viên||Thị trấn Yên Viên;C Ninh Hiệp',
 'Thư Lâm':'P Đông Anh;P Liên Hà;L Liên Hà;L Thư Lâm;L Thụy Lâm;L Vân Hà;L Xuân Nộn',
 'Đông Anh':'P Cổ Loa;P An Dương Vương;P Kinh Đô;C Ngô Quyền;C Nguyễn Huy Tưởng;C Việt Hùng||An Dương Vương;C Xuân Canh||Đông Hội;L Cổ Loa;L Đào Duy Tùng;L Dục Tú;L Mai Lâm;L Uy Nỗ',
 'Phúc Thịnh':'P Vân Nội|Thôn Ba Chữ;P Phạm Ngũ Lão;P Archimedes Đông Anh;L Bắc Hồng;L Lê Hữu Tựu||Nguyên Khê;L Nam Hồng;L Tiên Dương;L Vân Nội',
 'Thiên Lộc':'P Bắc Thăng Long;P Chu Văn An;C Kim Chung;C Thiên Lộc;L Đại Mạch||Bùi Quang Mai;L Kim Nỗ;L Võng La',
-'Vĩnh Thanh':'P Ngô Quyền - Đông Anh',
-'Mê Linh':'P Tiền Phong|Thôn Trung Hậu Đoài',
-'Yên Lãng':'P Tiến Thịnh|Thôn Chu Trần;P Yên Lãng|Thôn Bồng Mạc',
+'Vĩnh Thanh':'P Ngô Quyền - Đông Anh;L Vĩnh Ngọc|Thôn Ngọc Chi;L Hải Bối',
+'Mê Linh':'P Tiền Phong|Thôn Trung Hậu Đoài;C Mê Linh||Văn Khê',
+'Yên Lãng':'P Tiến Thịnh|Thôn Chu Trần;P Yên Lãng|Thôn Bồng Mạc;L Tiến Thịnh',
 'Tiến Thắng':'P Tự Lập|Thôn Phú Mỹ;C Tiến Thắng;L Tiến Thắng A;L Tiến Thắng B',
 'Quang Minh':'P Mê Linh;P Quang Minh|Thôn Chi Đông 2;C Đại Thịnh||Thanh Lâm B;C Quang Minh||Chi Đông;C Trưng Vương;L Quang Minh||Kim Hoa',
 'Sóc Sơn':'P Đa Phúc;P Sóc Sơn|Km 1 Quốc lộ 2;P Lam Hồng;P Lạc Long Quân;L Chu Văn An||Tiên Dược;L Lê Quý Đôn||Đông Xuân;L Ngô Chi Lan||Tân Minh A,Tân Minh B;L Nguyễn Bỉnh Khiêm||Phù Linh;L Nguyễn Du|Km 2 Quốc lộ 2, xã Phù Lỗ;L Nguyễn Trãi||Mai Đình;L Sóc Sơn||Thị trấn Sóc Sơn',
 'Đa Phúc':'P Xuân Giang|179 thôn Ba Hàng;C Xuân Giang',
-'Nội Bài':'P Kim Anh;P Mạc Đĩnh Chi;C Thanh Xuân',
+'Nội Bài':'P Kim Anh;P Mạc Đĩnh Chi;C Hiền Ninh;C Phú Cường;C Phú Minh;C Quang Tiến;C Thanh Xuân',
 'Trung Giã':'P Trung Giã|Phố Nỉ;P Đặng Thai Mai;C Kỳ Sơn||Bắc Sơn,Nam Sơn;C Trung Giã||Hồng Kỳ',
 'Kim Anh':'P Minh Phú|Đường 35;P Minh Trí;L Minh Phú;L Minh Trí;L Tân Dân'
 };
@@ -261,19 +261,18 @@ const CHUACHAC={
 'Chương Mỹ':'C Ngọc Hòa|Xã Ngọc Hòa',
 'Đông Anh':'C Thị trấn Đông Anh|Thị trấn Đông Anh',
 'Đống Đa':'P Ngô Tất Tố;P Quốc tế Phú Châu',
-'Hà Đông':'C Trần Đăng Ninh|Phường Quang Trung',
 'Hoài Đức':'C Nguyễn Văn Huyên|Xã Sơn Đồng',
 'Mê Linh':'C Tiền Phong|Xã Tiền Phong',
 'Phúc Thọ':'C Ngọc Tảo|Xã Ngọc Tảo',
 'Quốc Oai':'P Phú Bình',
-'Sóc Sơn':'P Phùng Khắc Khoan;C Phú Minh|Xã Phú Minh',
-'Thanh Trì':'C Thanh Liệt|Xã Thanh Liệt;C Vĩnh Quỳnh|Xã Vĩnh Quỳnh',
+'Sóc Sơn':'P Phùng Khắc Khoan',
+'Thanh Trì':'C Thanh Liệt|Xã Thanh Liệt',
 'Thanh Xuân':'P Dân lập Hà Nội;P Đông Nam Á;P Hồ Xuân Hương;C Thanh Xuân Trung|126 Khương Trung',
 'Thường Tín':'C Văn Tự|Xã Văn Tự;C Nhị Khê|Xã Thường Tín',
 'Ứng Hòa':'C Hoa Sơn|Thôn Miêng Hạ;C Nguyễn Thượng Hiền|Thị trấn Vân Đình'
 };
 // Phường, xã chưa tra được đủ danh sách THCS
-const THIEUTHCS=['Phương Liệt','Phượng Dực','Yên Bài','Tây Phương','Hòa Lạc','Yên Xuân','Vĩnh Thanh','Mê Linh','Yên Lãng','Xuân Đỉnh','Phù Đổng','Nội Bài','Đa Phúc'];
+const THIEUTHCS=['Phương Liệt','Phượng Dực','Yên Bài','Tây Phương','Hòa Lạc','Vĩnh Thanh','Mê Linh','Yên Lãng','Nội Bài','Đa Phúc'];
 const PHUONG=['Hoàn Kiếm','Cửa Nam','Ba Đình','Ngọc Hà','Giảng Võ','Hai Bà Trưng','Vĩnh Tuy','Bạch Mai','Đống Đa','Kim Liên','Văn Miếu - Quốc Tử Giám','Láng','Ô Chợ Dừa','Hồng Hà','Lĩnh Nam','Hoàng Mai','Vĩnh Hưng','Tương Mai','Định Công','Hoàng Liệt','Yên Sở','Thanh Xuân','Khương Đình','Phương Liệt','Cầu Giấy','Nghĩa Đô','Yên Hòa','Tây Hồ','Phú Thượng','Tây Tựu','Phú Diễn','Xuân Đỉnh','Đông Ngạc','Thượng Cát','Từ Liêm','Xuân Phương','Tây Mỗ','Đại Mỗ','Long Biên','Bồ Đề','Việt Hưng','Phúc Lợi','Hà Đông','Dương Nội','Yên Nghĩa','Phú Lương','Kiến Hưng','Thanh Liệt','Chương Mỹ','Sơn Tây','Tùng Thiện'];
 const tenKV=k=>(PHUONG.includes(k)?'Phường ':'Xã ')+k;
 const NHAN={P:'THPT ',N:'THCS và THPT ',C:'THCS ',L:'Tiểu học và THCS '};
@@ -393,7 +392,7 @@ window.renderDiemNguyHiem=function(el){
    :`<h2>Chọn phường, xã</h2><div class="dnh-tab">${[['p','51 phường'],['x','75 xã']].map(a=>`<button type="button" data-lo="${a[0]}" aria-pressed="${loai===a[0]}">${a[1]}</button>`).join('')}</div>${nutKV(KVS.filter(k=>PHUONG.includes(k)===(loai==='p')))}`;
   const tr=khu?DST.filter(x=>x.kv===khu):t?DST.filter(x=>bo([x.ten,x.dc,...x.cu].join(' ')).includes(t)):[];
   const nhom=[['THPT',tr.filter(x=>/THPT/.test(x.ten))],['THCS',tr.filter(x=>!/THPT/.test(x.ten))]].filter(n=>n[1].length);
-  $('[data-tr]').innerHTML=(khu?`<h2 data-dau tabindex="-1">${tenKV(khu)}: ${tr.length} trường</h2><p class="dnh-dem">Khu vực ${NOITHANH.includes(khu)?'nội thành':'ngoại thành'}${vungCu(khu)?', trước đây chủ yếu thuộc '+vungCu(khu):''}.${THIEUTHCS.includes(khu)?' Danh sách THCS ở đây chưa đủ.':''}</p>`:tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
+  $('[data-tr]').innerHTML=(khu?`<h2 data-dau tabindex="-1">${tenKV(khu)}: ${tr.length} trường</h2><p class="dnh-dem">Khu vực ${NOITHANH.includes(khu)?'nội thành':'ngoại thành'}${vungCu(khu)?', trước đây chủ yếu thuộc '+vungCu(khu):''}.${THIEUTHCS.includes(khu)?' Danh sách THCS ở đây chưa đủ, vài trường có thể đã đổi tên từ tháng 8/2026.':''}</p>`:tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
    +(khu&&!tr.length?`<div class="dnh-the"><p>Chưa tra được trường nào ở đây từ nguồn tin cậy. Em xem lưu ý chung bên dưới, phần Trường em chưa có trong danh sách.</p></div>`:'')+(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${n[0]} (${n[1].length})</h3><ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1)).join('')}</ul>`).join('')}<div class="dnh-ng">Chưa gồm đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a></div></div>`:'');
   const loc=DIEM.filter(p=>(!khu||p.kv.includes(khu))&&(!l.value||p.l.includes(l.value))&&(!t||bo([p.ten,p.vt,p.cu,...p.kv].join(' ')).includes(t)));
   const ds=loc.slice(0,so);
