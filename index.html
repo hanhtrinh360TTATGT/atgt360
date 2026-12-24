@@ -5,22 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hành trình an toàn 360° · Ngân hàng tình huống</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b3d91">
+<meta name="theme-color" content="#0a1a35">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#eef3fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--navy:#0b3d91;--navy2:#062a66;--gold:#facc15;--ok:#16a34a;--bad:#dc2626;--r:20px;--c:#0b3d91}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f172a;--mut:#5b6b82;--navy:#12305c;--navy2:#0a1a35;--gold:#f7b917;--ok:#16a34a;--bad:#dc2626;--r:14px;--c:#12305c;--line:#dfe5ee;--sh:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:
- radial-gradient(circle at 10% 20%,rgba(250,204,21,.12) 0 120px,transparent 121px),
- radial-gradient(circle at 90% 70%,rgba(11,61,145,.08) 0 160px,transparent 161px),
- repeating-linear-gradient(45deg,transparent 0 22px,rgba(11,61,145,.025) 22px 44px)}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
 
 /* ===== màn mở đầu ===== */
-#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#1d4ed8,#0b3d91 45%,#041b44);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s,transform .5s}
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#1d4a85,#12305c 45%,#0a1a35);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s,transform .5s}
 #intro .devc{position:absolute;right:12px;bottom:10px;font-size:11px;font-weight:700;opacity:.7;letter-spacing:.3px}
 #intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
 #intro .tl{display:flex;gap:10px;background:#0f172a;padding:10px 14px;border-radius:40px;box-shadow:0 0 0 4px #334155,0 10px 30px rgba(0,0,0,.5);margin:8px 0 18px}
@@ -30,79 +26,89 @@ button{font:inherit;cursor:pointer}
 #intro h1 span{color:var(--gold)}
 #intro p{opacity:.9;margin:8px 0 18px;max-width:420px}
 #intro .cop{width:170px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
-#intro .go{border:0;border-radius:999px;padding:14px 28px;font-weight:900;font-size:18px;background:var(--gold);color:#0f172a;box-shadow:0 8px 0 #b45309,0 12px 24px rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
-#intro .go:active{transform:translateY(4px);box-shadow:0 4px 0 #b45309}
+#intro .go{border:0;border-radius:12px;padding:14px 32px;font-weight:800;font-size:17px;background:var(--gold);color:#0f172a;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#intro .go:active{transform:scale(.97)}
 #intro .opts{margin-top:14px;font-size:14px;opacity:.9;display:flex;gap:8px;align-items:center}
 #intro .opts input{width:20px;height:20px;accent-color:var(--gold)}
 #intro .count{font-size:64px;font-weight:900;color:var(--gold);height:72px;line-height:72px;text-shadow:0 0 24px rgba(250,204,21,.7)}
 @keyframes pulse{50%{transform:scale(1.06)}}
 
 /* ===== hero ===== */
-header.hero{position:relative;overflow:hidden;color:#fff;padding:22px 20px 0;min-height:350px;background:linear-gradient(180deg,#1e3a8a 0%,#2563eb 55%,#60a5fa 100%);border-radius:0 0 34px 34px}
-.hero .city{position:absolute;left:0;right:0;bottom:70px;height:90px;opacity:.55}
-.hero .ttl{position:relative;z-index:2;max-width:62%}
-.hero .tag{display:inline-block;background:rgba(250,204,21,.95);color:#0f172a;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
-.hero h1{margin:8px 0 6px;font-size:clamp(26px,7.5vw,40px);line-height:1.08;letter-spacing:-.5px;text-shadow:0 3px 12px rgba(0,0,0,.25)}
+.homebar{position:sticky;top:0;z-index:30;background:var(--navy2);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.homebar b{font-size:15px;letter-spacing:.2px}.homebar span{margin-left:auto;font-size:12px;font-weight:600;color:#b8c7de}
+.mbtn{flex:0 0 44px;height:44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0}
+.mbtn svg{width:22px;height:22px}
+header.hero{position:relative;overflow:hidden;color:#fff;padding:20px 20px 0;min-height:318px;background:linear-gradient(180deg,var(--navy2) 0%,#163b70 70%,#285a96 100%)}
+.hero .city{position:absolute;left:0;right:0;bottom:56px;width:100%;height:110px;opacity:.75}
+.hero .ttl{position:relative;z-index:2;max-width:60%}
+.hero h1{margin:0 0 8px;font-size:clamp(27px,7.6vw,40px);line-height:1.12;letter-spacing:-.5px}
 .hero h1 b{color:var(--gold)}
-.hero p{margin:0;font-size:14px;opacity:.95}
-.hero .copwrap{position:absolute;right:4px;bottom:46px;width:42%;max-width:220px;z-index:3}
-.hero .bub{position:absolute;right:40%;bottom:84px;background:#fff;color:#0f172a;font-weight:700;font-size:13px;padding:8px 12px;border-radius:14px;max-width:190px;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:4;animation:pop .4s ease}
-.hero .bub:after{content:"";position:absolute;right:-8px;bottom:12px;border:8px solid transparent;border-left-color:#fff;border-right:0}
-.hero .road{position:absolute;left:0;right:0;bottom:0;height:70px;background:#334155;z-index:1}
-.hero .road:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#f8fafc 0 18px,#ef4444 18px 36px)}
-.hero .road:after{content:"";position:absolute;left:0;right:0;top:36px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 60px);animation:mv 1.2s linear infinite}
-@keyframes mv{to{background-position:-60px 0}}
-.hero .veh{position:absolute;z-index:2;font-size:30px;line-height:1}
-.hero .v1{bottom:30px;animation:drive 7s linear infinite}
-.hero .v2{bottom:6px;animation:drive2 9s linear infinite;animation-delay:-3s}
-.hero .v3{bottom:30px;animation:drive 11s linear infinite;animation-delay:-6s}
+.hero p{margin:0;font-size:14px;color:#d5dfee}
+.hero .copwrap{position:absolute;right:6px;bottom:30px;width:38%;max-width:190px;z-index:3}
+.hero .bub{position:absolute;left:20px;right:43%;bottom:84px;max-width:260px;border-left:3px solid var(--gold);padding:2px 0 2px 10px;font-weight:600;font-size:14px;line-height:1.4;z-index:4;animation:fd .4s ease}
+@media(min-width:620px){header.hero{min-height:400px}}
+.hero .road{position:absolute;left:0;right:0;bottom:0;height:56px;background:#1b2536;border-top:3px solid var(--gold);overflow:hidden;z-index:1}
+.hero .road:before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.65) 0 26px,transparent 26px 60px)}
+/* vệt đèn xe chạy trên đường */
+.hero .road i{position:absolute;height:3px;width:130px;border-radius:3px;animation:drive 5s linear infinite}
+.hero .road .a{top:9px;background:linear-gradient(90deg,transparent,#fff2c2)}
+.hero .road .b{top:32px;background:linear-gradient(90deg,#ff5a4f,transparent);animation:drive2 7s linear infinite}
 .flip{display:inline-block;transform:scaleX(-1)}
-@keyframes drive{from{left:-15%}to{left:110%}}@keyframes drive2{from{left:110%}to{left:-15%}}
-.hero .light{position:absolute;left:10px;bottom:70px;z-index:2;width:14px}
-.cloud{position:absolute;top:14px;width:80px;height:26px;background:#fff;border-radius:20px;opacity:.5;animation:cl 40s linear infinite}
-.cloud:before{content:"";position:absolute;left:16px;top:-12px;width:36px;height:30px;background:#fff;border-radius:50%}
-@keyframes cl{from{left:-20%}to{left:110%}}
-
+@keyframes drive{from{left:-140px}to{left:110%}}@keyframes drive2{from{left:110%}to{left:-140px}}
 /* nút nhạc */
-.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:24px;box-shadow:0 8px 20px rgba(11,61,145,.45);display:grid;place-items:center}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;box-shadow:0 4px 14px rgba(15,23,42,.25);display:grid;place-items:center}
 .fab.on{background:var(--gold);color:#0f172a;animation:beat .47s ease-in-out infinite alternate}
 .fab .eq{display:none}
 @keyframes beat{to{transform:scale(1.08)}}
-.fab-sfx{bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px;font-size:18px;right:19px;background:#fff;color:var(--navy)}
+.fab-sfx{bottom:calc(66px + env(safe-area-inset-bottom));background:#fff;color:var(--navy)}
 
-.stats{display:flex;gap:10px;margin:-26px 0 10px;position:relative;z-index:5}
-.stat{flex:1;background:var(--card);border-radius:18px;padding:10px;box-shadow:0 8px 24px rgba(15,23,42,.1);text-align:center;border-bottom:4px solid var(--gold)}
-.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--mut)}
-.badgebar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 6px 18px rgba(15,23,42,.07);margin-top:12px}
+.stats{display:flex;margin:16px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.stat{flex:1;padding:12px 8px;text-align:center}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:22px;line-height:1.2;color:var(--navy)}.stat span{font-size:12px;color:var(--mut)}
+.badgebar{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh);margin-top:12px}
 .badgebar .shield{flex:0 0 46px}
 .badgebar .lv{font-weight:800}.badgebar small{color:var(--mut)}
-.prog{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:4px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f97316);border-radius:9px;transition:width .6s}
-h2.sec{font-size:19px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
-h2.sec:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.prog{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:4px}.prog i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .6s}
+h2.sec{font-size:20px;letter-spacing:-.2px;margin:28px 0 12px;display:flex;align-items:center;gap:10px;scroll-margin-top:72px}
+h2.sec:before{content:"";width:4px;height:20px;border-radius:2px;background:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
-.tile{background:var(--card);border:0;border-radius:var(--r);padding:0;text-align:left;box-shadow:0 6px 18px rgba(15,23,42,.08);overflow:hidden;transition:transform .2s,box-shadow .2s;position:relative;color:inherit;opacity:0;animation:rise .5s ease forwards}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;text-align:left;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s;position:relative;color:inherit;opacity:0;animation:rise .5s ease forwards}
 .tile:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,23,42,.15)}
 .tile:active{transform:scale(.96)}
 .tile .pic{aspect-ratio:5/3;overflow:hidden;background:#e2e8f0}.tile .pic svg{width:100%;height:100%;display:block;transition:transform .4s}
 .tile:hover .pic svg{transform:scale(1.06)}
-.tile .body{padding:10px 12px 12px;border-top:4px solid var(--c)}
-.tile .num{position:absolute;top:8px;left:8px;background:var(--c);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tile .body{padding:12px}
+.tile .num{position:absolute;top:8px;left:8px;background:var(--navy2);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:7px}
 .tile .t{font-weight:800;font-size:15px;line-height:1.25}
 .tile .s{font-size:12px;color:var(--mut);margin-top:4px}
 .tile .done{position:absolute;top:8px;right:8px;background:var(--gold);color:#0f172a;font-weight:900;font-size:12px;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.tile:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 5s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes shine{0%,80%{left:-60%}100%{left:130%}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.note{background:#fff;border-left:5px solid var(--navy);border-radius:16px;padding:14px 16px;font-size:14px;color:#1e293b;margin-top:16px;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--r);padding:14px 16px;font-size:14px;color:#1e293b;margin-top:16px;box-shadow:0 4px 12px rgba(15,23,42,.05)}
 .note.warn{border-left-color:var(--gold)}
 .copnote{display:flex;gap:10px;align-items:flex-start}
 .copnote svg{flex:0 0 64px}
 
+/* ===== menu ba gạch ===== */
+#menu{position:fixed;inset:0;z-index:48;visibility:hidden;transition:visibility 0s .25s}
+#menu.on{visibility:visible;transition:none}
+#menu .bd{position:absolute;inset:0;background:rgba(6,14,30,.55);opacity:0;transition:opacity .25s}#menu.on .bd{opacity:1}
+#menu nav{position:absolute;left:0;top:0;bottom:0;width:min(340px,88vw);background:#fff;transform:translateX(-100%);transition:transform .25s ease;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
+#menu.on nav{transform:none}
+#menu .mh{display:flex;align-items:center;justify-content:space-between;background:var(--navy2);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px 20px;font-weight:800}
+#menu a{display:flex;gap:14px;align-items:center;padding:16px 20px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#menu a:active,#menu a:hover{background:#f4f6fa}
+#menu a>svg{flex:0 0 26px;height:26px;color:var(--navy)}
+#menu a b{display:block;font-size:16px;line-height:1.3}#menu a small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mut)}
+#menu a[aria-current]{box-shadow:inset 4px 0 0 var(--gold);background:#f8fafc}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+#pg h2.sec:first-of-type{display:none} /* thanh trên cùng đã có tiêu đề */
+
 /* ===== trang tình huống ===== */
-.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;box-shadow:0 4px 14px rgba(11,61,145,.3)}
-.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,#0f172a 14px 28px)}
-.back{white-space:nowrap;border:0;background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:0 2px 8px rgba(15,23,42,.15)}
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy2);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;box-shadow:0 4px 14px rgba(11,61,145,.3)}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold)}
+.back{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:7px 12px;font-weight:700}
 .topbar .code{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .banner{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.12);margin-top:16px;position:relative}
 .banner .pic{position:relative;overflow:hidden}
@@ -113,11 +119,11 @@ h2.sec:before{content:"";width:6px;height:22px;border-radius:3px;background:var(
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{font-size:12px;background:#f1f5f9;border-radius:999px;padding:3px 10px;color:#334155;font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}
-.steps button{border:0;border-radius:16px;padding:8px 4px;background:#fff;font-weight:800;font-size:12px;color:#334155;box-shadow:0 2px 8px rgba(15,23,42,.08);display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s;position:relative}
+.steps button{border:1px solid var(--line);border-radius:12px;padding:8px 4px;background:#fff;font-weight:800;font-size:12px;color:#334155;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s;position:relative}
 .steps button .e{font-size:22px;line-height:1.1}
-.steps button.on{background:var(--c);color:#fff;transform:translateY(-3px);box-shadow:0 8px 16px rgba(15,23,42,.2)}
+.steps button.on{background:var(--c);border-color:var(--c);color:#fff}
 .steps button.seen:not(.on):after{content:"✓";position:absolute;top:-6px;right:-4px;background:var(--ok);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center}
-.panel{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 6px 18px rgba(15,23,42,.07)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
 .panel h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
 .panel p{margin:0 0 10px}
 ul.lst{list-style:none;margin:0;padding:0}
@@ -129,27 +135,27 @@ ul.risk li{background:#fef2f2}ul.risk li:before{content:"!";background:var(--bad
 ul.act{counter-reset:a}ul.act li{background:#f0fdf4}ul.act li:before{counter-increment:a;content:counter(a);background:var(--ok)}
 .copsay{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
 .copsay svg{flex:0 0 78px;height:auto}
-.copsay .b{position:relative;flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;font-weight:600;box-shadow:0 8px 18px rgba(11,61,145,.3)}
+.copsay .b{position:relative;flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;font-weight:600}
 .copsay .b small{display:block;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
 .meta{font-size:13px;color:#475569;margin-top:14px}
 .meta summary{cursor:pointer;font-weight:800;color:var(--navy)}
 .meta table{width:100%;border-collapse:collapse;margin-top:6px}.meta td{padding:6px 4px;border-top:1px solid #e2e8f0;vertical-align:top}.meta td:first-child{font-weight:700;width:38%;color:#334155}
 .pform{display:grid;gap:10px}.pform label{display:grid;gap:4px;font-weight:800;font-size:14px;color:#334155}
 .pform input{font:inherit;font-weight:600;padding:12px 14px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc}.pform input:focus{outline:none;border-color:var(--c);background:#fff}
-.certbar{background:linear-gradient(135deg,#fff7d6,#fde68a);border:2px solid #facc15;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px}.certbar .prog{margin-top:8px}
-.certhome{margin-top:14px}.lookhome{margin-top:12px;background:#fff;border:2px solid #facc15;border-radius:16px;overflow:hidden}.lookhome summary{list-style:none;cursor:pointer;padding:11px 16px;font-weight:800;color:#0b3d91;display:flex;align-items:center;justify-content:space-between}.lookhome summary::-webkit-details-marker{display:none}.lookhome summary::after{content:"▾";transition:transform .2s}.lookhome[open] summary::after{transform:rotate(180deg)}.lkbody{padding:0 16px 14px}.lkbody .hint{margin:0 0 6px}.certhome .certbar{margin-top:0}
+.certbar{background:#fff9e6;border:1px solid #f3d27a;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}.certbar .prog{margin-top:8px}
+.certhome{margin-top:14px}.lookhome{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.lookhome summary{list-style:none;cursor:pointer;padding:11px 16px;font-weight:800;color:var(--navy);display:flex;align-items:center;justify-content:space-between}.lookhome summary::-webkit-details-marker{display:none}.lookhome summary::after{content:"▾";transition:transform .2s}.lookhome[open] summary::after{transform:rotate(180deg)}.lkbody{padding:0 16px 14px}.lkbody .hint{margin:0 0 6px}.certhome .certbar{margin-top:0}
 .certbox svg{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
 .lres{margin-top:14px;padding:14px;border-radius:14px;font-weight:600}.lres.ok{background:#dcfce7;color:#14532d}.lres.bad{background:#fee2e2;color:#7f1d1d}
 @media print{@page{size:A4 landscape;margin:0}body *{visibility:hidden}#cbox,#cbox *{visibility:visible}#cbox{position:fixed;inset:0}#cbox svg{display:none}#cbox #cprint{display:block;width:100vw;height:100vh;object-fit:contain}}#cprint{display:none}
 .next{display:flex;gap:10px;margin-top:14px}
-.dlbox{margin:0 0 14px;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:12px 14px;font-size:14px}.dlbox.ok{background:#f0fdf4;border-color:#86efac}
+.dlbox{margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px}.dlbox.ok{background:#f0fdf4;border-color:#86efac}
 .dlbox b{display:block;font-size:15px}.dlbox .btn{width:100%;margin-top:10px}.dlbox .prog{margin-top:8px}.dlbox .er{color:#b91c1c;font-weight:700;margin-top:6px}
 .cell{display:flex;flex-direction:column;min-width:0}.cell .tile{flex:1}
-.dlt{margin-top:8px;border:2px solid #7dd3fc;border-radius:14px;background:linear-gradient(90deg,#fde68a var(--p,0%),#f0f9ff var(--p,0%));color:var(--navy);font-weight:800;font-size:14px;min-height:44px;padding:8px}
+.dlt{margin-top:8px;border:1px solid #c5d0e0;border-radius:12px;background:linear-gradient(90deg,#fde68a var(--p,0%),#fff var(--p,0%));color:var(--navy);font-weight:800;font-size:14px;min-height:44px;padding:8px}
 .dlt:disabled{cursor:default;opacity:1}.dlt.ok{background:#f0fdf4;border-color:#86efac;color:#15803d}.dlt[hidden]{display:none}
-.btn{border:0;border-radius:16px;padding:13px 16px;font-weight:900;background:var(--c);color:#fff;flex:1;box-shadow:0 5px 0 rgba(15,23,42,.35),0 10px 18px rgba(15,23,42,.15);transition:transform .1s}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(15,23,42,.35)}
-.btn.ghost{background:#fff;color:var(--ink)}
+.btn{border:1px solid transparent;border-radius:12px;padding:13px 16px;font-weight:800;background:var(--c);color:#fff;flex:1;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#c5d0e0}
 .btn.gold{background:var(--gold);color:#0f172a}
 /* quiz */
 .qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}
@@ -235,12 +241,11 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:26px}
 .review summary{cursor:pointer;font-weight:800;color:var(--navy);margin-bottom:10px}
 .review .exp{display:block}
 .steps button{font-size:11px}
-.feat{border-radius:22px;overflow:hidden;margin-bottom:12px;box-shadow:0 12px 28px rgba(6,26,64,.3);animation:rise .6s ease}.feat img{display:block;width:100%;height:auto}
-.pstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:22px;box-shadow:0 12px 28px rgba(6,26,64,.3);scrollbar-width:none}
+.feat{border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:var(--sh);animation:rise .6s ease}.feat img{display:block;width:100%;height:auto}
+.pstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:14px;box-shadow:var(--sh);scrollbar-width:none}
 .pstrip::-webkit-scrollbar{display:none}
 .pcard{flex:0 0 100%;scroll-snap-align:center;border:0;padding:0;background:none}
 .poster{display:block;width:100%;height:auto}
-.poster .rays{animation:spin 30s linear infinite}
 .poster .siren rect:first-child{animation:sirA .6s steps(1) infinite}.poster .siren rect:last-child{animation:sirB .6s steps(1) infinite}
 @keyframes sirA{50%{fill:#7f1d1d}}@keyframes sirB{0%{fill:#1e3a8a}50%{fill:#3b82f6}}
 .pdots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}.pdots i{width:7px;height:7px;border-radius:9px;background:#cbd5e1;transition:.3s}.pdots i.on{width:22px;background:var(--navy)}
@@ -274,6 +279,7 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:26px}
 </head>
 <body>
 <div id="app"></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"></div>
 <canvas id="confetti"></canvas>
 <button class="fab fab-sfx" id="sfxBtn" title="Âm thanh hiệu ứng" aria-label="Bật hoặc tắt âm thanh hiệu ứng">🔔</button>
 <button class="fab" id="musicBtn" title="Nhạc nền" aria-label="Bật hoặc tắt nhạc nền">🎵</button>
@@ -1104,9 +1110,8 @@ function COP(pose='wave',cls=''){
    <ellipse cx="62" cy="205" rx="40" ry="5" fill="#000" opacity=".18"/>
    <g class="body"><image href="${CURL.FULL}" x="0" y="0" width="130" height="206" preserveAspectRatio="xMidYMax meet"/></g></svg>`;
 }
-const LIGHT=`<svg class="light" viewBox="0 0 22 120" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="50" width="4" height="70" fill="#1f2937"/><rect x="1" y="0" width="20" height="54" rx="6" fill="#0f172a"/><circle class="lr" cx="11" cy="11" r="6"/><circle class="ly" cx="11" cy="27" r="6"/><circle class="lg" cx="11" cy="43" r="6"/></svg>`;
-const CITY=`<svg class="city" viewBox="0 0 400 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 90 V50 h20 V30 h26 v20 h14 V14 h30 v76 M96 90 V40 h22 V24 h18 v66 M140 90 V54 h30 V36 h24 v54 M200 90 V20 h34 v70 M240 90 V46 h22 V30 h30 v60 M296 90 V12 h28 v78 M330 90 V44 h26 V30 h22 v60 M384 90 V50 h16 v40Z" fill="#1e3a8a"/></svg>`;
-const TIPS=["Chào các bạn! Cùng chú học 10 tình huống nhé!","Đội mũ bảo hiểm đạt chuẩn, cài quai đúng!","Chưa đủ 16 tuổi thì không lái xe gắn máy.","Đèn xanh vẫn phải quan sát trước khi đi!","Xe lớn rẽ thì đừng chen vào nhé!","Đường ướt: chậm lại, xa ra, nhẹ tay.","Không dùng điện thoại khi đang lái xe!","Nhường đường cho người đi bộ nhé!"];
+const CITY=`<svg class="city" viewBox="0 0 400 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 90 V50 h20 V30 h26 v20 h14 V14 h30 v76 M96 90 V40 h22 V24 h18 v66 M140 90 V54 h30 V36 h24 v54 M200 90 V20 h34 v70 M240 90 V46 h22 V30 h30 v60 M296 90 V12 h28 v78 M330 90 V44 h26 V30 h22 v60 M384 90 V50 h16 v40Z" fill="#0d2447"/><path d="M26 38h4M36 46h4M66 24h4M76 36h4M66 50h4M124 34h4M150 62h4M178 46h4M208 30h4M220 44h4M208 58h4M270 40h4M280 54h4M302 22h4M312 38h4M302 54h4M360 40h4" stroke="#f7b917" stroke-width="3" opacity=".7"/></svg>`;
+const TIPS=["Đi đúng luật, về an toàn.","Đội mũ bảo hiểm đạt chuẩn, cài quai đúng!","Chưa đủ 16 tuổi thì không lái xe gắn máy.","Đèn xanh vẫn phải quan sát trước khi đi!","Xe lớn đang rẽ: không chen vào bên trong.","Đường ướt: chậm lại, xa ra, nhẹ tay.","Không dùng điện thoại khi đang lái xe!","Nhường đường cho người đi bộ."];
 
 /* ====== Âm thanh: nhạc nền tự soạn bằng Web Audio, không cần tệp hay mạng ====== */
 const Snd=(()=>{
@@ -1171,9 +1176,9 @@ function intro(){
   if(sessionStorage.getItem('hts360_intro'))return;
   const d=document.createElement('div');d.id='intro';
   d.innerHTML=`${COP('wave')}<div class="tl"><i class="r on"></i><i class="y"></i><i class="g"></i></div>
-   <h1>Hành trình<br><span>an toàn 360°</span></h1><p>Chú cảnh sát giao thông sẽ cùng em đi qua 10 tình huống trên đường đến trường.</p>
+   <h1>Hành trình<br><span>an toàn 360°</span></h1><p>10 tình huống thường gặp trên đường đến trường. Em sẽ xử lý thế nào?</p>
    <div class="count" id="cnt"></div>
-   <button class="go" id="goBtn">🚦 Xuất phát!</button>
+   <button class="go" id="goBtn">Bắt đầu</button>
    <label class="opts"><input type="checkbox" id="wantMusic"> Bật nhạc nền</label><div class="devc">Phát triển bởi VHĐ</div>`;
   d.querySelector('svg').classList.add('cop');d.querySelector('svg').style.width='150px';
   document.body.appendChild(d);
@@ -1276,28 +1281,69 @@ async function dlRun(){
   DL.queue=[];DL.id=null;DL.frac=0;DL.ctl=null;dlSync();
 }
 
+/* ====== Menu ba gạch và các trang nằm ở tệp riêng ====== */
+// Mỗi trang là một tệp JS cùng thư mục, tự khai báo hàm vẽ window[fn](el). Thêm tệp mới thì thêm cả vào EXTRA trong sw.js.
+const PAGES={
+  DIEMNGUYHIEM:{file:'diem-nguy-hiem.js',fn:'renderDiemNguyHiem',title:'Cảnh báo điểm nguy hiểm'},
+  TROLY:{file:'tro-ly.js',fn:'renderTroLy',title:'Trợ lý AI'},
+  BIENBAO:{file:'bien-bao.js',fn:'renderBienBao',title:'Biển báo phổ biến'}};
+const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const MENU=[
+  ['TINHHUONG','Học tình huống thực tế','10 tình huống trên đường đến trường, T01 đến T10','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3M9 8h7M9 12h5"/>'],
+  ['DIEMNGUYHIEM','Cảnh báo điểm nguy hiểm','Gần các trường THCS, THPT ở Hà Nội','<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M12 6.5v3.5M12 13v.01"/>'],
+  ['TROLY','Trợ lý AI','Giải đáp thắc mắc về an toàn giao thông','<path d="M20 4H4v13h4v4l5-4h7z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'],
+  ['BIENBAO','Biển báo phổ biến','Hình ảnh, tên và ý nghĩa từng biển','<path d="M12 3 2.5 19.5h19z"/><path d="M12 9.5v4.5M12 16.8v.01"/>']];
+const MBTN=`<button class="mbtn" onclick="menuOpen(this)" aria-label="Mở menu" aria-haspopup="dialog">${ico('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`;
+let menuFrom=null;
+const pageKey=()=>decodeURIComponent(location.hash.slice(1)).toUpperCase();
+function menuOpen(btn){
+  Snd.play('tap');menuFrom=btn;const m=$('#menu'),h=pageKey();
+  m.innerHTML=`<div class="bd" onclick="menuClose()"></div><nav><div class="mh">Menu<button class="mbtn" onclick="menuClose()" aria-label="Đóng menu">${ico('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
+   ${MENU.map(([k,t,s,p])=>`<a href="#${k}" onclick="menuGo(event,'${k}')"${h===k?' aria-current="page"':''}>${ico(p)}<span><b>${t}</b><small>${s}</small></span></a>`).join('')}</nav>`;
+  m.offsetWidth;m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.mh button').focus();
+}
+function menuClose(){const m=$('#menu');if(!m.classList.contains('on'))return;m.classList.remove('on');document.body.style.overflow='';if(menuFrom&&menuFrom.isConnected)menuFrom.focus({preventScroll:true})}
+function menuGo(ev,k){ev.preventDefault();Snd.play('tap');menuClose();if(pageKey()===k)route();else location.hash=k}
+document.addEventListener('keydown',e=>{const m=$('#menu');if(!m.classList.contains('on'))return;
+  if(e.key==='Escape')menuClose();
+  else if(e.key==='Tab'){const f=[...m.querySelectorAll('button,a')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+const loading={};
+function loadPage(pg){
+  if(window[pg.fn])return Promise.resolve();
+  return loading[pg.file]=loading[pg.file]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=pg.file;
+    s.onload=()=>window[pg.fn]?ok():no();s.onerror=()=>no();document.head.appendChild(s)}).catch(e=>{delete loading[pg.file];throw e});
+}
+function extraPage(k){
+  const pg=PAGES[k];clearInterval(window._tip);document.documentElement.style.removeProperty('--c');
+  app.innerHTML=`<div class="topbar">${MBTN}<span class="code">${pg.title}</span><button class="back" style="margin-left:auto" onclick="Snd.play('tap');location.hash=''">Trang chủ</button></div>
+   <div class="wrap fade" style="padding-top:16px" id="pg"><p class="hint">Đang mở…</p></div>`;
+  window.scrollTo(0,0);const el=$('#pg');
+  loadPage(pg).then(()=>{if(!el.isConnected)return;el.innerHTML='';window[pg.fn](el)}).catch(e=>{if(e)console.error(e);
+    if(el.isConnected)el.innerHTML=`<div class="panel"><h3>Chưa mở được mục này</h3><p>Em kiểm tra mạng rồi thử lại nhé.</p><div class="next"><button class="btn" onclick="route()">Thử lại</button></div></div>`});
+}
+
 /* ====== Trang chủ ====== */
 function home(){
   document.documentElement.style.removeProperty('--c');
   const best=DATA.map(d=>bestOf(d.id)), done=best.filter(b=>b!=null).length, total=best.reduce((s,b)=>s+(b||0),0);
   const lv=total>=270?['Đại sứ an toàn giao thông','🏆']:total>=180?['Hiệp sĩ đường phố','🥇']:total>=90?['Người đi đường thông thái','🥈']:total>0?['Tân binh an toàn','🥉']:['Chưa có huy hiệu','🔰'];
-  app.innerHTML=`<header class="hero"><div class="cloud"></div><div class="cloud" style="top:44px;animation-duration:55s;animation-delay:-20s;transform:scale(.7)"></div>${CITY}
-   <div class="ttl"><span class="tag">ATGT học đường · Lớp 8–12</span><h1>Hành trình <b>an toàn 360°</b></h1><p>10 tình huống · 300 câu hỏi · học cùng chú cảnh sát giao thông</p></div>
-   <div class="bub" id="bub">${TIPS[0]}</div><div class="copwrap">${COP('wave')}</div>${LIGHT}
-   <div class="road"></div><span class="veh v1"><span class="flip">🛵</span></span><span class="veh v2">🚌</span><span class="veh v3"><span class="flip">🚲</span></span></header>
+  app.innerHTML=`<div class="homebar">${MBTN}<b>An toàn 360°</b><span>Lớp 8–12</span></div><header class="hero">${CITY}
+   <div class="ttl"><h1>Hành trình <b>an toàn 360°</b></h1><p>10 tình huống thực tế, 300 câu hỏi. Đọc tình huống, tìm nguy cơ, chọn cách xử lý.</p></div>
+   <div class="bub" id="bub">${TIPS[0]}</div><div class="copwrap">${COP('wave')}</div>
+   <div class="road"><i class="a"></i><i class="a" style="animation-duration:8s;animation-delay:-4s"></i><i class="b" style="animation-delay:-3s"></i></div></header>
   <div class="wrap fade">
   <div class="stats"><div class="stat"><b>10</b><span>tình huống</span></div><div class="stat"><b>300</b><span>câu hỏi</span></div><div class="stat"><b>${done}/10</b><span>em đã làm</span></div></div>
   <details class="lookhome"><summary>🔎 Tra cứu giấy chứng nhận</summary><div class="lkbody"><p class="hint">Nhập số giấy và họ tên ghi trên giấy để kiểm tra.</p>${lookupForm('')}</div></details>
-  <div class="badgebar"><svg class="shield" viewBox="0 0 46 52"><path d="M23 2 L44 9 V26 Q44 42 23 50 Q2 42 2 26 V9Z" fill="#0b3d91" stroke="#facc15" stroke-width="3"/><text x="23" y="33" text-anchor="middle" font-size="20">${lv[1]}</text></svg>
+  <div class="badgebar"><svg class="shield" viewBox="0 0 46 52"><path d="M23 2 L44 9 V26 Q44 42 23 50 Q2 42 2 26 V9Z" fill="#12305c" stroke="#f7b917" stroke-width="3"/><text x="23" y="33" text-anchor="middle" font-size="20">${lv[1]}</text></svg>
    <div style="flex:1"><div class="lv">${lv[0]}</div><small>Tổng điểm cao nhất: ${total}/300</small><div class="prog"><i style="width:${total/3}%"></i></div></div></div>
   <div class="panel certhome">${certProgress()}<div class="next">${certOK()?'':`<button class="btn ghost" onclick="location.hash='CHUNGNHAN'">🎖️ Điều kiện nhận giấy</button>`}</div></div>
-  <h2 class="sec">Góc tuyên truyền của chú CSGT</h2><div class="feat"><img src="${CURL.SCENE}" alt="Chú cảnh sát giao thông: Tham gia giao thông an toàn là bảo vệ chính bạn và cộng đồng"></div>${posterStrip()}
-  <h2 class="sec">Chọn tình huống</h2><div class="dlbox" id="dlall"></div>
+  <h2 class="sec">Góc tuyên truyền</h2><div class="feat"><img src="${CURL.SCENE}" alt="Chú cảnh sát giao thông: Tham gia giao thông an toàn là bảo vệ chính bạn và cộng đồng"></div>${posterStrip()}
+  <h2 class="sec" id="chon">Chọn tình huống</h2><div class="dlbox" id="dlall"></div>
   <div class="grid">${DATA.map((d,i)=>`<div class="cell"><button class="tile" style="--c:${d.color};--d:${i*.4}s;animation-delay:${i*.06}s" onclick="Snd.play('tap');go('${d.id}')">
-    <div class="pic">${IL[d.id]||''}</div><span class="num">${i+1} · ${d.id}</span>${best[i]!=null?`<span class="done">★ ${best[i]}/30</span>`:''}
-    <div class="body"><div class="t">${d.icon} ${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 30 câu</div></div></button><button class="dlt" data-dlt="${d.id}" aria-label="Tải bài ${d.id} về máy" onclick="dlStart('${d.id}')"></button></div>`).join('')}</div>
-  <div class="note copnote">${COP('calm')}<div><b>Chú cảnh sát hướng dẫn cách chơi:</b> chọn một tình huống. Màn 1 <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 30 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần chơi lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
-  <div class="note warn"><b>Quyền riêng tư:</b> họ tên, ngày sinh, lớp, trường chỉ dùng để in giấy chứng nhận và chỉ lưu trên chính điện thoại này. Trang không gửi dữ liệu đi đâu và không có bảng xếp hạng.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
+    <div class="pic">${IL[d.id]||''}</div><span class="num">${d.id}</span>${best[i]!=null?`<span class="done">★ ${best[i]}/30</span>`:''}
+    <div class="body"><div class="t">${esc(d.title)}</div><div class="s">Mô tả · Nguy cơ · Xử lý · 30 câu</div></div></button><button class="dlt" data-dlt="${d.id}" aria-label="Tải bài ${d.id} về máy" onclick="dlStart('${d.id}')"></button></div>`).join('')}</div>
+  <div class="note copnote">${COP('calm')}<div><b>Cách học:</b> chọn một tình huống. Ở mục <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 30 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần làm lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
+  <div class="note warn"><b>Quyền riêng tư:</b> họ tên, ngày sinh, lớp, trường chỉ dùng để in giấy chứng nhận và chỉ lưu trên chính điện thoại này. Trang không gửi các thông tin này đi đâu và không có bảng xếp hạng. Riêng mục Trợ lý AI chuyển câu hỏi em gõ sang ChatGPT hoặc Google khi em bấm nút gửi, nên đừng ghi thông tin cá nhân vào câu hỏi.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
   <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;bindLookup();dlSync();
   let ti=0;clearInterval(window._tip);window._tip=setInterval(()=>{const b=$('#bub');if(!b){clearInterval(window._tip);return}ti=(ti+1)%TIPS.length;b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=TIPS[ti]},3800);
   autoStrip();window.scrollTo(0,0);
@@ -1359,7 +1405,7 @@ function renderTab(){
     $('#hunt').addEventListener('click',huntTap);
   }
   if(tab==='desc') p.innerHTML=`<div class="panel fade"><div class="scene">${IL[d.id]||''}</div><h3>📖 Mô tả tình huống</h3>${d.desc.map(x=>`<p>${esc(x)}</p>`).join('')}
-    ${copSay('Câu hỏi của chú','Nếu em là nhân vật trong tình huống, em sẽ làm gì? Nghĩ trước rồi xem tiếp phần Nguy cơ nhé!','wave')}${meta}${nav('risk','Xem nguy cơ')}</div>`;
+    ${copSay('Câu hỏi đặt ra','Nếu em là nhân vật trong tình huống, em sẽ làm gì? Nghĩ trước rồi xem tiếp phần Nguy cơ.','wave')}${meta}${nav('risk','Xem nguy cơ')}</div>`;
   if(tab==='risk'){const e=EXT[d.id];p.innerHTML=`<div class="panel fade"><h3>⚠️ Nguy cơ nguy hiểm</h3>
     <div class="alarm"><span class="beacon"></span>CẢNH BÁO: ${e.risks.length} nguy cơ trong tình huống ${d.id}</div>
     ${e.risks.map(([h,x],i)=>`<div class="rcard reveal" style="transition-delay:${(i%3)*.08}s"><div class="rn">${i+1}</div><div><b>${esc(h)}</b><p>${esc(x)}</p></div></div>`).join('')}
@@ -1388,9 +1434,9 @@ function huntTap(ev){
 /* --- Thi đấu: từng câu một, có điểm, chuỗi đúng --- */
 function quizIntro(){const best=bestOf(cur.id);if(!store.get('profile'))return profileForm(quizIntro);const pf=store.get('profile');
   $('#pane').innerHTML=`<div class="panel fade" style="text-align:center"><h3 style="justify-content:center">🏁 Thi đấu · ${cur.id}</h3>
-   ${COP('wave')}<p class="chip" style="display:inline-block">👤 ${esc(pf.name)} · Lớp ${esc(pf.lop)} · <a href="#" onclick="event.preventDefault();profileForm(quizIntro)">sửa</a></p><p>${NQ} câu hỏi, trả lời từng câu. Đạt từ ${PASS}/${NQ} câu là qua tình huống để tính vào <b>giấy chứng nhận</b>. Đúng được <b>100 điểm</b>, trả lời đúng liên tiếp được <b>thưởng chuỗi 🔥</b>. Sai cũng không sao, chú sẽ giải thích ngay.</p>
+   ${COP('wave')}<p class="chip" style="display:inline-block">👤 ${esc(pf.name)} · Lớp ${esc(pf.lop)} · <a href="#" onclick="event.preventDefault();profileForm(quizIntro)">sửa</a></p><p>${NQ} câu hỏi, trả lời từng câu. Đạt từ ${PASS}/${NQ} câu là qua tình huống để tính vào <b>giấy chứng nhận</b>. Đúng được <b>100 điểm</b>, trả lời đúng liên tiếp được <b>thưởng chuỗi 🔥</b>. Mỗi câu đều có lời giải ngay sau khi trả lời.</p>
    ${best!=null?`<p class="chip" style="display:inline-block">Kỷ lục của em: ${best}/${NQ} câu đúng</p>`:''}
-   <div class="next"><button class="btn gold" onclick="startQuiz()">🚦 Bắt đầu!</button></div></div>`;
+   <div class="next"><button class="btn gold" onclick="startQuiz()">Bắt đầu</button></div></div>`;
   $('#pane svg.cop').style.width='110px';}
 function startQuiz(){
   quiz={items:shuffle(cur.q).map(r=>{const opts=shuffle([0,1,2,3]);return{q:r[0],opts:opts.map(o=>r[1+o]),right:opts.indexOf(0),e:r[5]}}),ans:{},i:0,pts:0,streak:0,maxStreak:0,graded:false};
@@ -1553,9 +1599,9 @@ ${lookupForm(pre)}</div></div>`;
   bindLookup();
   window.scrollTo(0,0)}
 
-function route(){const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(/^T\d\d$/.test(h)&&DATA.some(d=>d.id===h))situation(h);else if(h==='CHUNGNHAN')certPage();else if(h.startsWith('TRACUU'))lookupPage(h.split('=')[1]||'');else home()}
+function route(){menuClose();const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(/^T\d\d$/.test(h)&&DATA.some(d=>d.id===h))situation(h);else if(h==='CHUNGNHAN')certPage();else if(h.startsWith('TRACUU'))lookupPage(h.split('=')[1]||'');else if(PAGES[h])extraPage(h);else{home();if(h==='TINHHUONG')$('#chon').scrollIntoView()}}
 window.addEventListener('hashchange',route);route();syncBtns();
-if(!/^#T\d\d$/i.test(location.hash))intro();
+if(!/^T\d\d$/.test(pageKey())&&pageKey()!=='TINHHUONG'&&!PAGES[pageKey()])intro();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
