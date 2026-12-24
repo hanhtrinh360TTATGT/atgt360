@@ -393,8 +393,8 @@ const CSS=`.dnh{padding-bottom:24px}.dnh h2{font-size:18px;margin:26px 0 10px;co
 .dnh-them{display:block;width:100%;min-height:48px;border:1px solid var(--navy,#0b3d91);border-radius:12px;background:#fff;color:var(--navy,#0b3d91);font-weight:700;margin-bottom:12px}
 .dnh-tr{list-style:none;padding:0!important}.dnh-tr li{padding:10px 0;border-bottom:1px solid var(--line,#d5deeb);margin:0!important}.dnh-tr small{display:block;font-size:13px;color:#475569}.dnh-tr summary small{font-weight:400}.dnh-tr summary{padding:0;color:#0f172a}.dnh-tr .dnh-xem{color:var(--navy,#0b3d91);font-size:14px;font-weight:700;text-decoration:underline;display:inline-block;padding:6px 0}.dnh-tr details[open] .dnh-xem{display:none}.dnh-pt h3{font-size:16px;margin:14px 0 6px}.dnh-pt ol{margin:0;padding-left:20px}.dnh-pt .dnh-h{margin:0 0 8px}.dnh-pt .dnh-h svg{border-radius:12px}.dnh-pt .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-pt ul{list-style:disc;padding-left:20px!important}.dnh-tr .dnh-pt li{border:0;padding:0;margin-bottom:6px!important}.dnh-tr button{border:0;background:none;padding:6px 0;color:#b91c1c;font-weight:700;font-size:14px;text-align:left;text-decoration:underline}
 .dnh-tr .dnh-do{color:#b91c1c}.dnh-tr .dnh-the{border:0;padding:0;margin:8px 0 0}.dnh-tr .dnh-the .dnh-h{margin:0 0 10px}.dnh-tr .dnh-the .dnh-h svg{border-radius:12px}.dnh-tr .dnh-the .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-the li{border:0;padding:0}.dnh-the>h3+.dnh-tr{margin-bottom:18px}.dnh h2[tabindex]{outline:0;scroll-margin-top:70px}.dnh [data-kvs]{scroll-margin-top:70px}
-.dnh-chu{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-bottom:16px}.dnh-chu button{min-height:46px;border:1px solid var(--line,#d5deeb);border-radius:10px;background:#fff;color:#0f172a;font:inherit;font-weight:700}
-.dnh-tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dnh-tab button{min-height:46px;border:1px solid var(--navy,#0b3d91);border-radius:10px;background:#fff;color:var(--navy,#0b3d91);font:inherit;font-weight:700}.dnh-tab [aria-pressed=true],.dnh-chu [aria-pressed=true]{background:var(--navy,#0b3d91);color:#fff}.dnh button:focus-visible{outline:3px solid var(--gold,#facc15);outline-offset:2px}
+
+.dnh-tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dnh-tab button{min-height:46px;border:1px solid var(--navy,#0b3d91);border-radius:10px;background:#fff;color:var(--navy,#0b3d91);font:inherit;font-weight:700}.dnh-tab [aria-pressed=true]{background:var(--navy,#0b3d91);color:#fff}.dnh button:focus-visible{outline:3px solid var(--gold,#facc15);outline-offset:2px}
 .dnh-c{animation:0s ease-in-out infinite alternate}.dnh-h.chay .dnh-c{animation-duration:2.2s}.phai{animation-name:dnh-p}.trai{animation-name:dnh-t}.len{animation-name:dnh-l}.xuong{animation-name:dnh-x}.phaicham{animation-name:dnh-pc}.traicham{animation-name:dnh-tc}.catngang{animation-name:dnh-cn}.re{animation-name:dnh-pc}.lac{animation-name:dnh-lc}.lang{animation-name:dnh-lg}
 @keyframes dnh-p{to{transform:translateX(22px)}}@keyframes dnh-t{to{transform:translateX(-22px)}}@keyframes dnh-l{to{transform:translateY(-16px)}}@keyframes dnh-x{to{transform:translateY(16px)}}@keyframes dnh-pc{to{transform:translateX(9px)}}@keyframes dnh-tc{to{transform:translateX(-9px)}}@keyframes dnh-cn{to{transform:translate(8px,11px)}}@keyframes dnh-lc{from{transform:translateX(-5px)}to{transform:translateX(5px)}}@keyframes dnh-lg{to{transform:translate(12px,-10px)}}
 .dnh-bang{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.dnh-bang td,.dnh-bang th{border-bottom:1px solid var(--line,#d5deeb);padding:8px 10px;text-align:left}.dnh-bang td:last-child,.dnh-bang th:last-child{text-align:right;font-variant-numeric:tabular-nums}`;
@@ -427,8 +427,7 @@ window.renderDiemNguyHiem=function(el){
 <div class="dnh-ng" style="border:0">Nguồn: <a href="https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm" target="_blank" rel="noopener noreferrer">Báo Xây dựng, 11/4/2025</a></div></div>
 <p class="dnh-dem">Mở bài báo nguồn cần có mạng.</p></div>`;
  const $=s=>el.querySelector(s),q=$('[data-q]'),l=$('[data-l]');
- let so=8,cap='THPT',chu='A';
- const chuDau=x=>/^\d/.test(x.ngan)?'0-9':/^đ/i.test(x.ngan)?'Đ':bo(x.ngan)[0].toUpperCase();
+ let so=8,cap='THPT',het=false;
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('chay',e.isIntersecting))):null;
  const khop=t=>DIEM.find(p=>p.tr&&p.tr.some(n=>n===t.goc.replace(/ - .*/,'')||n===t.goc||t.cu.includes(n))&&(t.kv?p.kv.includes(t.kv):p.cu===t.kvcu));
  function dong(x,mot,t){
@@ -439,14 +438,12 @@ window.renderDiemNguyHiem=function(el){
  }
  function ve(){
   const t=bo(q.value.trim()).replace(/^truong /,'');
-  const trongCap=DST.filter(x=>x.cap===cap),chuCo=[...new Set(trongCap.map(chuDau))];
-  if(!chuCo.includes(chu))chu=chuCo[0];
-  $('[data-kvs]').innerHTML=t?'':`<h2>Chọn theo tên trường</h2><div class="dnh-tab">${['THPT','THCS'].map(c=>`<button type="button" data-cap="${c}" aria-pressed="${cap===c}">${c} (${DST.filter(x=>x.cap===c).length})</button>`).join('')}</div>
-<p class="dnh-dem">Bấm chữ cái đầu của tên trường:</p><div class="dnh-chu">${chuCo.map(c=>`<button type="button" data-chu="${c}" aria-pressed="${chu===c}">${c}</button>`).join('')}</div>`;
-  const tr=t?DST.filter(x=>[x.ten,...x.cu].some(n=>bo(n).includes(t))):trongCap.filter(x=>chuDau(x)===chu);
+  const trongCap=DST.filter(x=>x.cap===cap);
+  $('[data-kvs]').innerHTML=t?'':`<h2>Chọn theo tên trường</h2><div class="dnh-tab">${['THPT','THCS'].map(c=>`<button type="button" data-cap="${c}" aria-pressed="${cap===c}">${c} (${DST.filter(x=>x.cap===c).length})</button>`).join('')}</div>`;
+  const tr=t?DST.filter(x=>[x.ten,...x.cu].some(n=>bo(n).includes(t))):het?trongCap:trongCap.slice(0,10);
   const nhom=['THPT','THCS'].map(c=>[c,tr.filter(x=>x.cap===c)]).filter(n=>n[1].length);
   $('[data-tr]').innerHTML=(t&&tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
-   +(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${t?`${n[0]} (${n[1].length})`:`${n[0]}, chữ ${chu} (${n[1].length})`}</h3><ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1,t)).join('')}</ul>`).join('')}<div class="dnh-ng">Danh sách gồm cả tên trường cũ và mới, chưa đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a>; tên cũ theo <a href="https://giasudantri.vn/truong-thcs-o-ha-noi/" target="_blank" rel="noopener noreferrer">Gia sư Dân Trí</a></div></div>`:'');
+   +(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${n[0]} (${t?n[1].length:trongCap.length})</h3><ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1,t)).join('')}</ul>`).join('')}${t||het?'':`<button type="button" class="dnh-them" data-het>Xem tất cả ${trongCap.length} trường ${cap}</button>`}<div class="dnh-ng">Danh sách gồm cả tên trường cũ và mới, chưa đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a>; tên cũ theo <a href="https://giasudantri.vn/truong-thcs-o-ha-noi/" target="_blank" rel="noopener noreferrer">Gia sư Dân Trí</a></div></div>`:'');
   const loc=DIEM.filter(p=>(!l.value||p.l.includes(l.value))&&(!t||bo([p.ten,p.vt,p.cu].join(' ')).includes(t)));
   const ds=loc.slice(0,so);
   $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:tr.length?`Chưa có điểm cảnh báo nào từ báo chí${t?' khớp với tìm kiếm':''}${l.value?' cho loại nguy cơ này':''}.`:'';
@@ -454,8 +451,8 @@ window.renderDiemNguyHiem=function(el){
   const nut=$('[data-nua]');if(nut)nut.onclick=()=>{so=999;ve();};
   if(io){io.disconnect();el.querySelectorAll('.dnh-h').forEach(f=>io.observe(f));}
   el.querySelectorAll('[data-pt]').forEach(d=>{const mo=()=>{const o=d.lastElementChild;if(d.open&&!o.firstChild){const i=+d.dataset.pt;o.innerHTML=d.dataset.p?the(DIEM[d.dataset.p]):phoThong(i<0?MAU[-i-1]:DST[i],Math.max(i,0));if(io)io.observe(o.querySelector('.dnh-h'));}};d.ontoggle=mo;mo();});
-  el.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{cap=b.dataset.cap;ve();$(`[data-cap="${cap}"]`).focus();});
-  el.querySelectorAll('[data-chu]').forEach(b=>b.onclick=()=>{chu=b.dataset.chu;ve();$(`[data-chu="${chu}"]`).focus();});
+  el.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{cap=b.dataset.cap;het=false;ve();$(`[data-cap="${cap}"]`).focus();});
+  const xemHet=$('[data-het]');if(xemHet)xemHet.onclick=()=>{het=true;ve();$('[data-tr]').querySelectorAll('summary')[10].focus({preventScroll:true});};
  }
  function loc1(){so=8;ve();}
  q.oninput=l.onchange=loc1;ve();
