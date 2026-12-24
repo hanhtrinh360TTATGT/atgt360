@@ -221,7 +221,7 @@ const TRUONG={
 'Trung Giã':'P Trung Giã|Phố Nỉ;P Đặng Thai Mai|Thôn 4;C Kỳ Sơn||Bắc Sơn,Nam Sơn;C Trung Giã||Hồng Kỳ',
 'Kim Anh':'P Minh Phú|Đường 35;L Minh Phú|Thôn Phú Hạ;L Minh Trí|Thôn Thắng Trí;L Tân Dân|Thôn Ninh Cầm'
 };
-// Quận, huyện cũ -> phường, xã mới, chỉ để người dùng gõ tên cũ vẫn tìm ra
+// Quận, huyện cũ -> phường, xã mới, để ghi khu vực khi hai trường trùng tên
 const VUNGCU={
 'Hoàn Kiếm':'Hoàn Kiếm,Cửa Nam',
 'Ba Đình':'Ba Đình,Ngọc Hà,Giảng Võ',
@@ -297,7 +297,7 @@ const TENCU={
 'Đa Phúc':'C Bắc Phú;C Đức Hòa;C Kim Lũ;C Tân Hưng;C Việt Long;C Xuân Thu',
 'Nội Bài':'C Hiền Ninh;C Phú Cường;C Phú Minh;C Quang Tiến'
 };
-// Trường chưa xác định chắc phường, xã mới: vẫn tìm được theo tên, không gắn vào khu vực nào. Khóa là quận, huyện cũ.
+// Trường chưa xác định chắc phường, xã mới. Khóa là quận, huyện cũ.
 const CHUACHAC={
 'Ba Đình':'C Vinschool Metropolis',
 'Ba Vì':'C TTNC Bò và Đồng cỏ Ba Vì',
@@ -323,13 +323,15 @@ const CHUACHAC={
 'Thanh Xuân':'P Dân lập Hà Nội;P Đông Nam Á;P Hồ Xuân Hương;C Archimedes Academy;L Ngôi sao Hà Nội;L VietSchool Padora',
 'Ứng Hòa':'C Nguyễn Thượng Hiền|Thị trấn Vân Đình'
 };
-// Phường, xã chưa tra được đủ danh sách THCS
-const THIEUTHCS=['Phương Liệt','Phượng Dực','Yên Bài','Tây Phương','Hòa Lạc','Vĩnh Thanh','Mê Linh','Yên Lãng','Nội Bài','Đa Phúc'];
+// Trang chỉ hiện tên trường. Phường, xã và địa chỉ trong dữ liệu chỉ dùng nội bộ: gắn cảnh báo, chia nội thành và ngoại thành, phân biệt trường trùng tên.
 const PHUONG=['Hoàn Kiếm','Cửa Nam','Ba Đình','Ngọc Hà','Giảng Võ','Hai Bà Trưng','Vĩnh Tuy','Bạch Mai','Đống Đa','Kim Liên','Văn Miếu - Quốc Tử Giám','Láng','Ô Chợ Dừa','Hồng Hà','Lĩnh Nam','Hoàng Mai','Vĩnh Hưng','Tương Mai','Định Công','Hoàng Liệt','Yên Sở','Thanh Xuân','Khương Đình','Phương Liệt','Cầu Giấy','Nghĩa Đô','Yên Hòa','Tây Hồ','Phú Thượng','Tây Tựu','Phú Diễn','Xuân Đỉnh','Đông Ngạc','Thượng Cát','Từ Liêm','Xuân Phương','Tây Mỗ','Đại Mỗ','Long Biên','Bồ Đề','Việt Hưng','Phúc Lợi','Hà Đông','Dương Nội','Yên Nghĩa','Phú Lương','Kiến Hưng','Thanh Liệt','Chương Mỹ','Sơn Tây','Tùng Thiện'];
-const tenKV=k=>(PHUONG.includes(k)?'Phường ':'Xã ')+k;
 const NHAN={P:'THPT ',N:'THCS và THPT ',C:'THCS ',L:'Tiểu học và THCS '};
-const doc=(o,cu)=>Object.entries(o).flatMap(([kv,s])=>s.split(';').filter(Boolean).map(x=>{const [a,b,c]=x.slice(2).split('|');return{ten:NHAN[x[0]]+a,goc:NHAN[x[0]=='L'?'C':x[0]]+a,dc:b||'',cu:c?c.split(',').map(t=>'THCS '+t):[],kv:cu?'':kv,kvcu:cu?kv:'',xua:0};}));
-const DST=[...doc(TRUONG),...doc(TENCU).map(x=>({...x,xua:1})),...doc(CHUACHAC,1)];
+const doc=(o,cu)=>Object.entries(o).flatMap(([kv,s])=>s.split(';').filter(Boolean).map(x=>{const [a,b,c]=x.slice(2).split('|');return{ten:NHAN[x[0]]+a,goc:NHAN[x[0]=='L'?'C':x[0]]+a,dc:b||'',cu:c?c.split(',').map(t=>'THCS '+t):[],kv:cu?'':kv,kvcu:cu?kv:''};}));
+const vungCu=x=>x.kvcu||Object.keys(VUNGCU).find(v=>VUNGCU[v].split(',').includes(x.kv))||'nội thành';
+// Danh sách theo tên, xếp ABC. Trùng cả tên lẫn quận, huyện cũ thì chỉ giữ một dòng.
+const DST=[...doc(TRUONG),...doc(TENCU),...doc(CHUACHAC,1)].map(x=>({...x,vung:vungCu(x),ngan:x.ten.replace(/^(THPT|THCS và THPT|THCS|Tiểu học và THCS) /,''),cap:/THPT/.test(x.ten)?'THPT':'THCS'}))
+ .filter((x,i,a)=>a.findIndex(y=>y.ten===x.ten&&y.vung===x.vung)===i).sort((a,b)=>a.ngan.localeCompare(b.ngan,'vi',{numeric:true}));
+DST.forEach(x=>x.trung=DST.some(y=>y!==x&&y.ten===x.ten));
 // ===== Lưu ý phổ thông cho trường chưa có bài báo. Đây là lưu ý chung, KHÔNG phải cảnh báo ghi nhận tại trường =====
 // Nội thành: các phường thuộc 12 quận cũ và phường Thanh Liệt. Ba phường còn lại vốn là thị xã Sơn Tây và huyện Chương Mỹ.
 const NOITHANH=PHUONG.filter(k=>!['Chương Mỹ','Sơn Tây','Tùng Thiện'].includes(k));
@@ -357,7 +359,7 @@ const LUAT=(thpt,noi,chung)=>[
  noi?'<b>Đi bộ:</b> đi trên vỉa hè, qua đường ở nơi có đèn, vạch kẻ, cầu vượt hoặc hầm. Không trèo qua dải phân cách.':'<b>Đi bộ:</b> nơi không có vỉa hè thì đi sát mép đường bên phải. Nơi không có vạch kẻ thì chỉ qua đường khi an toàn và giơ tay ra hiệu.',
  noi?'<b>Khi lái xe:</b> chấp hành đèn tín hiệu, không đi lên vỉa hè, không dùng điện thoại, tai nghe hay che ô.':'<b>Khi lái xe:</b> không dùng điện thoại, tai nghe hay che ô. Đi xe đạp từ 18 giờ đến 6 giờ sáng phải có đèn hoặc báo hiệu trước và sau xe.'];
 // Nội dung cho một trường: ngõ thì ưu tiên nguy cơ đường hẹp, còn lại xoay vòng theo thứ tự trong danh sách
-const MAU=[{ten:'THPT',dc:'',kv:'Ba Đình',nhan:'Trường ở nội thành',mota:'Các phường thuộc 12 quận cũ'},{ten:'THPT',dc:'',kv:'Sóc Sơn',nhan:'Trường ở ngoại thành',mota:'Các xã, phường thuộc 17 huyện cũ và thị xã Sơn Tây'}];
+const MAU=[{ten:'THPT',dc:'',kv:'Ba Đình',nhan:'Trường ở nội thành',mota:'Thuộc 12 quận cũ, như Ba Đình, Cầu Giấy, Hà Đông'},{ten:'THPT',dc:'',kv:'Sóc Sơn',nhan:'Trường ở ngoại thành',mota:'Thuộc 17 huyện cũ và thị xã Sơn Tây'}];
 function phoThong(x,i){
  const noi=laNoi(x),ds=PHOTHONG[noi?'noi':'ngoai'];
  let b=/ngõ/i.test(x.dc)&&noi?4:/quốc lộ|đường 35/i.test(x.dc)?0:i%ds.length;
@@ -390,14 +392,14 @@ const CSS=`.dnh{padding-bottom:24px}.dnh h2{font-size:18px;margin:26px 0 10px;co
 .dnh-them{display:block;width:100%;min-height:48px;border:1px solid var(--navy,#0b3d91);border-radius:12px;background:#fff;color:var(--navy,#0b3d91);font-weight:700;margin-bottom:12px}
 .dnh-tr{list-style:none;padding:0!important}.dnh-tr li{padding:10px 0;border-bottom:1px solid var(--line,#d5deeb);margin:0!important}.dnh-tr small{display:block;font-size:13px;color:#475569}.dnh-tr summary small{font-weight:400}.dnh-tr summary{padding:0;color:#0f172a}.dnh-tr .dnh-xem{color:var(--navy,#0b3d91);font-size:14px;font-weight:700;text-decoration:underline;display:inline-block;padding:6px 0}.dnh-tr details[open] .dnh-xem{display:none}.dnh-pt h3{font-size:16px;margin:14px 0 6px}.dnh-pt ol{margin:0;padding-left:20px}.dnh-pt .dnh-h{margin:0 0 8px}.dnh-pt .dnh-h svg{border-radius:12px}.dnh-pt .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-pt ul{list-style:disc;padding-left:20px!important}.dnh-tr .dnh-pt li{border:0;padding:0;margin-bottom:6px!important}.dnh-tr button{border:0;background:none;padding:6px 0;color:#b91c1c;font-weight:700;font-size:14px;text-align:left;text-decoration:underline}
 .dnh-tr .dnh-do{color:#b91c1c}.dnh-tr .dnh-the{border:0;padding:0;margin:8px 0 0}.dnh-tr .dnh-the .dnh-h{margin:0 0 10px}.dnh-tr .dnh-the .dnh-h svg{border-radius:12px}.dnh-tr .dnh-the .dnh-h figcaption{padding:6px 0 0}.dnh-tr .dnh-the li{border:0;padding:0}.dnh-the>h3+.dnh-tr{margin-bottom:18px}.dnh h2[tabindex]{outline:0;scroll-margin-top:70px}.dnh [data-kvs]{scroll-margin-top:70px}
-.dnh-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:18px}.dnh-kv button{min-height:52px;padding:8px 10px;border:1px solid var(--line,#d5deeb);border-radius:10px;background:#fff;color:#0f172a;text-align:left;font:inherit;font-size:15px;line-height:1.25}.dnh-kv small{display:block;font-size:13px;color:#475569}
-.dnh-tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dnh-tab button{min-height:46px;border:1px solid var(--navy,#0b3d91);border-radius:10px;background:#fff;color:var(--navy,#0b3d91);font:inherit;font-weight:700}.dnh-tab [aria-pressed=true]{background:var(--navy,#0b3d91);color:#fff}.dnh button:focus-visible{outline:3px solid var(--gold,#facc15);outline-offset:2px}
+.dnh-chu{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-bottom:16px}.dnh-chu button{min-height:46px;border:1px solid var(--line,#d5deeb);border-radius:10px;background:#fff;color:#0f172a;font:inherit;font-weight:700}
+.dnh-tab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dnh-tab button{min-height:46px;border:1px solid var(--navy,#0b3d91);border-radius:10px;background:#fff;color:var(--navy,#0b3d91);font:inherit;font-weight:700}.dnh-tab [aria-pressed=true],.dnh-chu [aria-pressed=true]{background:var(--navy,#0b3d91);color:#fff}.dnh button:focus-visible{outline:3px solid var(--gold,#facc15);outline-offset:2px}
 .dnh-c{animation:0s ease-in-out infinite alternate}.dnh-h.chay .dnh-c{animation-duration:2.2s}.phai{animation-name:dnh-p}.trai{animation-name:dnh-t}.len{animation-name:dnh-l}.xuong{animation-name:dnh-x}.phaicham{animation-name:dnh-pc}.traicham{animation-name:dnh-tc}.catngang{animation-name:dnh-cn}.re{animation-name:dnh-pc}.lac{animation-name:dnh-lc}.lang{animation-name:dnh-lg}
 @keyframes dnh-p{to{transform:translateX(22px)}}@keyframes dnh-t{to{transform:translateX(-22px)}}@keyframes dnh-l{to{transform:translateY(-16px)}}@keyframes dnh-x{to{transform:translateY(16px)}}@keyframes dnh-pc{to{transform:translateX(9px)}}@keyframes dnh-tc{to{transform:translateX(-9px)}}@keyframes dnh-cn{to{transform:translate(8px,11px)}}@keyframes dnh-lc{from{transform:translateX(-5px)}to{transform:translateX(5px)}}@keyframes dnh-lg{to{transform:translate(12px,-10px)}}
 .dnh-bang{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.dnh-bang td,.dnh-bang th{border-bottom:1px solid var(--line,#d5deeb);padding:8px 10px;text-align:left}.dnh-bang td:last-child,.dnh-bang th:last-child{text-align:right;font-variant-numeric:tabular-nums}`;
 function the(p){
  const lam=p.l.length>1?p.l.flatMap(k=>LOAI[k].lam.slice(0,2)):LOAI[p.l[0]].lam;
- return `<article class="dnh-the">${hinh(p.h)}<h3>${esc(p.ten)}</h3><p class="dnh-vt">${esc(p.vt)}<br>${p.kv.length?esc(p.kv.map(tenKV).join(", ")):`Chưa xác định chắc phường, xã mới. Khu vực ${esc(p.cu)} (tên cũ)`}</p>
+ return `<article class="dnh-the">${hinh(p.h)}<h3>${esc(p.ten)}</h3><p class="dnh-vt">${esc(p.vt)}</p>
 <div class="dnh-l">${p.l.map(k=>`<span style="color:${LOAI[k].mau}">${LOAI[k].ten}</span>`).join('')}</div>
 <p>${esc(p.nd)}</p><p class="dnh-gio"><b>Thời điểm:</b> ${esc(p.gio)}</p>
 ${p.moi?`<p class="dnh-moi">${esc(p.moi)}</p>`:''}${cu(p)?'<p class="dnh-cu">Nguồn đã hơn 18 tháng, tình hình có thể đã thay đổi.</p>':''}
@@ -407,9 +409,9 @@ ${p.moi?`<p class="dnh-moi">${esc(p.moi)}</p>`:''}${cu(p)?'<p class="dnh-cu">Ngu
 window.renderDiemNguyHiem=function(el){
  if(!document.getElementById('dnh-css')){const s=document.createElement('style');s.id='dnh-css';s.textContent=CSS;document.head.appendChild(s);}
  el.innerHTML=`<div class="dnh">${DEFS}
-<p class="dnh-in">${DIEM.length} điểm gần trường và trên đường đi học đã được báo chí phản ánh, trải khắp Hà Nội. Chọn phường, xã của em để xem tất cả các trường ở đó, kèm nguy cơ và cách đi an toàn.</p>
+<p class="dnh-in">${DIEM.length} điểm gần trường và trên đường đi học đã được báo chí phản ánh, trải khắp Hà Nội. Tìm tên trường của em để xem nguy cơ và cách đi an toàn.</p>
 <p class="dnh-luu">Đây chưa phải danh sách đầy đủ. Trường chưa có cảnh báo riêng không có nghĩa là đường trước cổng đã an toàn. Tổng hợp đến ${CAPNHAT}.</p>
-<div class="dnh-loc"><input type="search" data-q placeholder="Tìm trường, phường, xã, tên phố" aria-label="Tìm trường, phường, xã, tên phố"></div>
+<div class="dnh-loc"><input type="search" data-q placeholder="Gõ tên trường" aria-label="Tìm theo tên trường"></div>
 <div data-kvs></div><div data-tr></div>
 <div class="dnh-loc" data-ll><select data-l aria-label="Loại nguy cơ"><option value="">Tất cả nguy cơ</option>${Object.keys(LOAI).map(k=>`<option value="${k}">${LOAI[k].ten}</option>`).join('')}</select></div>
 <p class="dnh-dem" data-dem aria-live="polite"></p><div data-ds></div>
@@ -422,43 +424,39 @@ window.renderDiemNguyHiem=function(el){
 <div class="dnh-the"><p>Tháng 4/2025, Hà Nội có 152 cổng trường thường xuyên ùn tắc, tính cả tiểu học. Nguồn không công bố tên từng trường.</p>
 <table class="dnh-bang"><thead><tr><th>Khu vực (tên cũ)</th><th>Số trường</th></tr></thead><tbody>${[['Hoàng Mai',26],['Thanh Xuân',16],['Hoàn Kiếm',14],['Đống Đa',14],['Tây Hồ',9],['Bắc Từ Liêm',8],['Cầu Giấy',7],['Long Biên',5],['Hà Đông',5],['Nam Từ Liêm',3],['Ba Đình',1],['Các huyện, thị xã ngoại thành',44]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
 <div class="dnh-ng" style="border:0">Nguồn: <a href="https://batdongsan.baoxaydung.vn/ha-noi-se-to-chuc-lai-giao-thong-o-150-cong-truong-thuong-xuyen-un-tac-192250411154719137.htm" target="_blank" rel="noopener noreferrer">Báo Xây dựng, 11/4/2025</a></div></div>
-<p class="dnh-dem">Phường, xã theo tên mới từ ngày 1/7/2025. Mở bài báo nguồn cần có mạng.</p></div>`;
+<p class="dnh-dem">Mở bài báo nguồn cần có mạng.</p></div>`;
  const $=s=>el.querySelector(s),q=$('[data-q]'),l=$('[data-l]');
- let so=8,khu='',loai='p';
+ let so=8,cap='THPT',chu='A';
+ const chuDau=x=>/^\d/.test(x.ngan)?'0-9':/^đ/i.test(x.ngan)?'Đ':bo(x.ngan)[0].toUpperCase();
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('chay',e.isIntersecting))):null;
  const khop=t=>DIEM.find(p=>p.tr&&p.tr.some(n=>n===t.goc.replace(/ - .*/,'')||n===t.goc||t.cu.includes(n))&&(t.kv?p.kv.includes(t.kv):p.cu===t.kvcu));
- const vungCu=k=>Object.keys(VUNGCU).find(v=>VUNGCU[v].split(',').includes(k))||'';
- const KVS=Object.keys(TRUONG).sort((a,b)=>a.localeCompare(b,'vi'));
- const dem=k=>{const a=DST.filter(x=>x.kv===k),n=a.filter(x=>!x.xua).length;return[n&&n+' trường',a.length>n&&(a.length-n)+' tên cũ'].filter(Boolean).join(', ')||'0 trường';};
- const nutKV=ks=>`<div class="dnh-kv">${ks.map(k=>`<button type="button" data-k="${esc(k)}"><b>${esc(k)}</b><small>${dem(k)}</small></button>`).join('')}</div>`;
- function dong(x,mot){
+ function dong(x,mot,t){
   const p=khop(x),i=DST.indexOf(x);
-  const noiO=x.kv?(khu?'':tenKV(x.kv)):`Khu vực ${x.kvcu} (tên cũ). Chưa xác định chắc phường, xã mới${/THPT/.test(x.ten)?'':' và tên trường hiện nay'}`;
-  const phu=[x.dc,noiO].filter(Boolean).join(', ')+(x.kv&&!x.dc?(khu?'':'. ')+'Chưa có nguồn địa chỉ':'');
-  return `<li><details data-pt="${i}"${p?` data-p="${DIEM.indexOf(p)}"`:''}${mot?' open':''}><summary><b>${esc(x.ten)}</b>${phu?`<small>${esc(phu)}</small>`:''}${x.cu.length?`<small>Gồm trường cũ: ${esc(x.cu.map(t=>t.slice(5)).join(', '))}</small>`:''}<span class="dnh-xem${p?' dnh-do':''}">${p?'Có cảnh báo, bấm để xem':'Xem nguy cơ thường gặp và lưu ý'}</span></summary><div></div></details></li>`;
+  const cuKhop=t?x.cu.filter(c=>bo(c).includes(t)):[];
+  const phu=[x.trung&&`Khu vực ${x.vung}${x.vung==='nội thành'?'':' (tên cũ)'}`,cuKhop.length&&'Tên cũ: '+cuKhop.map(c=>c.slice(5)).join(', ')].filter(Boolean).join('. ');
+  return `<li><details data-pt="${i}"${p?` data-p="${DIEM.indexOf(p)}"`:''}${mot?' open':''}><summary><b>${esc(x.ten)}</b>${phu?`<small>${esc(phu)}</small>`:''}<span class="dnh-xem${p?' dnh-do':''}">${p?'Có cảnh báo, bấm để xem':'Xem nguy cơ thường gặp và lưu ý'}</span></summary><div></div></details></li>`;
  }
  function ve(){
-  const t=bo(q.value.trim()).replace(/^(truong|phuong|xa) /,'');
-  const kvK=t?KVS.filter(k=>bo(k+' '+vungCu(k)).includes(t)):[];
-  $('[data-kvs]').innerHTML=khu?`<button type="button" class="dnh-them" data-lai>Chọn phường, xã khác</button>`
-   :t?(kvK.length?`<h2>Phường, xã khớp với tìm kiếm</h2>${nutKV(kvK)}`:'')
-   :`<h2>Chọn phường, xã</h2><div class="dnh-tab">${[['p','51 phường'],['x','75 xã']].map(a=>`<button type="button" data-lo="${a[0]}" aria-pressed="${loai===a[0]}">${a[1]}</button>`).join('')}</div>${nutKV(KVS.filter(k=>PHUONG.includes(k)===(loai==='p')))}`;
-  const tr=khu?DST.filter(x=>x.kv===khu):t?DST.filter(x=>bo([x.ten,x.dc,...x.cu].join(' ')).includes(t)):[];
-  const nhom=[['THPT',tr.filter(x=>/THPT/.test(x.ten))],['THCS',tr.filter(x=>!x.xua&&!/THPT/.test(x.ten))],['Tên trường THCS trước đợt gộp tháng 8/2026',tr.filter(x=>x.xua)]].filter(n=>n[1].length);
-  $('[data-tr]').innerHTML=(khu?`<h2 data-dau tabindex="-1">${tenKV(khu)}: ${dem(khu)}</h2><p class="dnh-dem">Khu vực ${NOITHANH.includes(khu)?'nội thành':'ngoại thành'}${vungCu(khu)?', trước đây chủ yếu thuộc '+vungCu(khu):''}.${THIEUTHCS.includes(khu)?' Danh sách THCS theo tên mới ở đây chưa đủ.':''}</p>`:tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
-   +(khu&&!tr.length?`<div class="dnh-the"><p>Chưa tra được trường nào ở đây từ nguồn tin cậy. Em xem lưu ý chung bên dưới, phần Trường em chưa có trong danh sách.</p></div>`:'')+(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${n[0]} (${n[1].length})</h3>${n[1][0].xua?'<p class="dnh-dem">Các trường này có thể đã gộp hoặc đổi tên, em chọn đúng trường mình quen là được.</p>':''}<ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1)).join('')}</ul>`).join('')}<div class="dnh-ng">Chưa gồm đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a>; tên cũ theo <a href="https://giasudantri.vn/truong-thcs-o-ha-noi/" target="_blank" rel="noopener noreferrer">Gia sư Dân Trí</a></div></div>`:'');
-  const loc=DIEM.filter(p=>(!khu||p.kv.includes(khu))&&(!l.value||p.l.includes(l.value))&&(!t||bo([p.ten,p.vt,p.cu,...p.kv].join(' ')).includes(t)));
+  const t=bo(q.value.trim()).replace(/^truong /,'');
+  const trongCap=DST.filter(x=>x.cap===cap),chuCo=[...new Set(trongCap.map(chuDau))];
+  if(!chuCo.includes(chu))chu=chuCo[0];
+  $('[data-kvs]').innerHTML=t?'':`<h2>Chọn theo tên trường</h2><div class="dnh-tab">${['THPT','THCS'].map(c=>`<button type="button" data-cap="${c}" aria-pressed="${cap===c}">${c} (${DST.filter(x=>x.cap===c).length})</button>`).join('')}</div>
+<p class="dnh-dem">Bấm chữ cái đầu của tên trường:</p><div class="dnh-chu">${chuCo.map(c=>`<button type="button" data-chu="${c}" aria-pressed="${chu===c}">${c}</button>`).join('')}</div>`;
+  const tr=t?DST.filter(x=>[x.ten,...x.cu].some(n=>bo(n).includes(t))):trongCap.filter(x=>chuDau(x)===chu);
+  const nhom=['THPT','THCS'].map(c=>[c,tr.filter(x=>x.cap===c)]).filter(n=>n[1].length);
+  $('[data-tr]').innerHTML=(t&&tr.length?`<h2>Trường khớp với tìm kiếm (${tr.length})</h2>`:'')
+   +(tr.length?`<div class="dnh-the">${nhom.map(n=>`<h3>${t?`${n[0]} (${n[1].length})`:`${n[0]}, chữ ${chu} (${n[1].length})`}</h3><ul class="dnh-tr">${n[1].map(x=>dong(x,tr.length===1,t)).join('')}</ul>`).join('')}<div class="dnh-ng">Danh sách gồm cả tên trường cũ và mới, chưa đủ trường tư thục cấp THCS. Nguồn: <a href="https://khoahoc.vietjack.com/bai-viet/6404/tra-cuu-ma-truong-thpt-ha-noi-2026-thi-tot-nghiep-moi-nhat" target="_blank" rel="noopener noreferrer">danh mục mã trường THPT 2026</a>; <a href="https://afamily.vn/ban-do-truong-hoc-126-phuong-xa-o-ha-noi-sau-sap-xep-tra-cuu-ngay-truong-con-ban-hien-ra-sao-236260820200358728.chn" target="_blank" rel="noopener noreferrer">aFamily, trường học sau sắp xếp, 21/8/2026</a>; tên cũ theo <a href="https://giasudantri.vn/truong-thcs-o-ha-noi/" target="_blank" rel="noopener noreferrer">Gia sư Dân Trí</a></div></div>`:'');
+  const loc=DIEM.filter(p=>(!l.value||p.l.includes(l.value))&&(!t||bo([p.ten,p.vt,p.cu].join(' ')).includes(t)));
   const ds=loc.slice(0,so);
-  $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:khu||tr.length?`Chưa có điểm cảnh báo nào từ báo chí${khu?' ở '+tenKV(khu).replace(/^./,c=>c.toLowerCase()):' khớp với tìm kiếm'}${l.value?' cho loại nguy cơ này':''}.`:'';
-  $('[data-ds]').innerHTML=(ds.length?ds.map(the).join(''):tr.length||kvK.length||khu?'':'<div class="dnh-the"><p>Không tìm thấy trường, khu vực hoặc điểm nào khớp. Em thử gõ ngắn hơn, hoặc mở phần lưu ý theo nội thành, ngoại thành bên dưới.</p></div>')+(loc.length>so?`<button type="button" class="dnh-them" data-nua>Xem thêm ${loc.length-so} điểm</button>`:'');
+  $('[data-dem]').textContent=loc.length?`Có ${loc.length} điểm cảnh báo, nguồn mới nhất ở trên`:tr.length?`Chưa có điểm cảnh báo nào từ báo chí${t?' khớp với tìm kiếm':''}${l.value?' cho loại nguy cơ này':''}.`:'';
+  $('[data-ds]').innerHTML=(ds.length?ds.map(the).join(''):tr.length?'':'<div class="dnh-the"><p>Không tìm thấy trường hoặc điểm nào khớp. Em thử gõ ngắn hơn, hoặc mở phần lưu ý theo nội thành, ngoại thành bên dưới.</p></div>')+(loc.length>so?`<button type="button" class="dnh-them" data-nua>Xem thêm ${loc.length-so} điểm</button>`:'');
   const nut=$('[data-nua]');if(nut)nut.onclick=()=>{so=999;ve();};
   if(io){io.disconnect();el.querySelectorAll('.dnh-h').forEach(f=>io.observe(f));}
   el.querySelectorAll('[data-pt]').forEach(d=>{const mo=()=>{const o=d.lastElementChild;if(d.open&&!o.firstChild){const i=+d.dataset.pt;o.innerHTML=d.dataset.p?the(DIEM[d.dataset.p]):phoThong(i<0?MAU[-i-1]:DST[i],Math.max(i,0));if(io)io.observe(o.querySelector('.dnh-h'));}};d.ontoggle=mo;mo();});
-  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{khu=b.dataset.k;q.value='';loc1();const h=$('[data-dau]');h.focus({preventScroll:true});h.scrollIntoView({block:'start'});});
-  el.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{loai=b.dataset.lo;ve();});
-  const lai=$('[data-lai]');if(lai)lai.onclick=()=>{khu='';loc1();$('[data-kvs]').scrollIntoView({block:'start'});};
+  el.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{cap=b.dataset.cap;ve();$(`[data-cap="${cap}"]`).focus();});
+  el.querySelectorAll('[data-chu]').forEach(b=>b.onclick=()=>{chu=b.dataset.chu;ve();$(`[data-chu="${chu}"]`).focus();});
  }
  function loc1(){so=8;ve();}
- q.oninput=()=>{khu='';loc1();};l.onchange=loc1;ve();
+ q.oninput=l.onchange=loc1;ve();
 };
 })();
