@@ -274,6 +274,41 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:26px}
 .phase:before{content:"";position:absolute;left:-19px;top:16px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--ok)}
 .phase .ph{font-weight:900;color:#14532d;margin-bottom:6px}
 .pitem{background:#fff;border-radius:12px;padding:8px 10px;margin-top:6px}.pitem b{color:#166534}.pitem p{margin:2px 0 0;font-size:14.5px;color:#334155}
+/* ===== giao diện theo ngày lễ (xem khối "Giao diện theo ngày lễ" trong phần mã) ===== */
+html[data-sk=noel]{--navy:#17513a;--navy2:#0b3326;--c:#17513a;--h1:#08261d;--h2:#14503a;--h3:#2a6f53;--ct:#0a2a20}
+html[data-sk=nam-moi]{--navy:#3a2a78;--navy2:#1a1242;--c:#3a2a78;--h1:#140d35;--h2:#3a2a78;--h3:#6446a6;--ct:#140d35}
+html[data-sk=tet]{--navy:#a3161d;--navy2:#7a0d13;--c:#a3161d;--h1:#7a0d13;--h2:#ab1c1f;--h3:#c93c26;--ct:#5f0a10}
+html[data-sk=thong-nhat]{--navy:#8f2236;--navy2:#142a55;--c:#8f2236;--h1:#142a55;--h2:#7d2c49;--h3:#c4562f;--ct:#33163a}
+html[data-sk=quoc-khanh]{--navy:#b3151b;--navy2:#8a0f14;--c:#b3151b;--h1:#8a0f14;--h2:#b3151b;--h3:#c92a1e;--ct:#640a0e}
+html[data-sk=khai-giang]{--navy:#0b6485;--navy2:#07465e;--c:#0b6485;--h1:#07465e;--h2:#0f6f92;--h3:#2387a8;--ct:#07465e}
+html[data-sk=trung-thu]{--navy:#2f2c73;--navy2:#15143f;--c:#2f2c73;--h1:#0f0e33;--h2:#2c2a6b;--h3:#64397d;--ct:#100f36}
+html[data-sk=nha-giao]{--navy:#8a2350;--navy2:#5c1235;--c:#8a2350;--h1:#5c1235;--h2:#922a58;--h3:#ad4a6d;--ct:#4b0e2b}
+html[data-sk] header.hero{padding-top:46px;min-height:396px;background:linear-gradient(180deg,var(--h1),var(--h2) 62%,var(--h3))}
+html[data-sk] .hero .bub{bottom:128px}
+html[data-sk] .hero .copwrap svg{overflow:visible}
+html[data-sk] .city path:first-child{fill:var(--ct)}
+html[data-sk] #intro{background:radial-gradient(circle at 50% 30%,var(--h3),var(--h2) 45%,var(--h1))}
+html[data-sk] #intro svg.cop{overflow:visible}
+.skg{position:absolute;left:0;right:0;top:0;height:36px;background-repeat:repeat-x;background-position:50% 0;pointer-events:none;z-index:1}
+.skback{position:absolute;right:0;top:30px;width:190px;height:170px;pointer-events:none;z-index:0}
+.skground{position:absolute;left:8px;bottom:54px;width:54%;max-width:260px;height:70px;pointer-events:none;z-index:2}
+.skf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}#intro .skf{z-index:-1}
+.skf svg{position:absolute;top:-30px;animation:skfall 9s linear infinite}
+.skf.up svg{top:100%;animation-name:skrise}
+.skf.still svg{animation:sktw 2.6s ease-in-out infinite}
+@keyframes skfall{to{transform:translate3d(34px,min(105vh,1000px),0) rotate(320deg)}}
+.hero .skf svg{animation-name:skfallh}.hero .skf.up svg{animation-name:skriseh}.hero .skf.still svg{animation-name:sktw}
+@keyframes skfallh{to{transform:translate3d(30px,450px,0) rotate(320deg)}}
+@keyframes skrise{to{transform:translate3d(16px,-110vh,0)}}@keyframes skriseh{to{transform:translate3d(16px,-470px,0)}}
+@keyframes sktw{50%{opacity:.25;transform:scale(.7)}}
+.skfw{transform-box:fill-box;transform-origin:center;animation:skfw 2.8s ease-out infinite}
+@keyframes skfw{0%{transform:scale(.05);opacity:0}15%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
+.skbar{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.skbar>svg{flex:0 0 44px;width:44px;height:44px}.skbar div{flex:1;min-width:0}
+.skbar b{display:block;color:var(--navy);font-size:16px;line-height:1.3}.skbar p{margin:2px 0 0;font-size:14px;line-height:1.45;color:#334155}
+.skbar span{display:inline-block;margin-bottom:4px;font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:3px 9px}
+#intro .skhi{margin:0 0 10px;font-weight:800;color:var(--gold);opacity:1}
+@media (prefers-reduced-motion:reduce){.skf:not(.still){display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tile,ul.lst li,.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -1171,16 +1206,131 @@ function confetti(power=1){const cv=$('#confetti'),x=cv.getContext('2d');cv.widt
   const cols=['#facc15','#ef4444','#22c55e','#3b82f6','#f97316','#ec4899','#fff'];const P=Array.from({length:Math.round(140*power)},()=>({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
   let f=0;(function tick(){x.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<170)requestAnimationFrame(tick);else x.clearRect(0,0,innerWidth,innerHeight)})();}
 
+/* ====== Giao diện theo ngày lễ ======
+   Trang tự xem ngày trên máy: đổi giao diện trước ngày lễ 7 ngày, hết lễ tự về như cũ, không cần mạng.
+   Chỉ đổi màu, hình trang trí và lời chào; bài học, câu hỏi và giấy chứng nhận giữ nguyên.
+   Xem thử một ngày bất kỳ: thêm ?ngay=2027-02-01 vào sau địa chỉ trang. */
+const SK=(()=>{
+  const BEFORE=7, Y0=2026;
+  // Ngày dương (tháng, ngày) của mùng 1 Tết và rằm tháng Tám theo lịch âm Việt Nam (múi giờ +7), năm 2026 đến 2050
+  const TET='0217 0206 0126 0213 0202 0123 0211 0131 0219 0208 0128 0215 0204 0124 0212 0201 0122 0210 0130 0217 0206 0126 0214 0202 0123'.split(' ');
+  const RAM='0925 0915 1003 0922 0912 1001 0919 0908 0926 0916 1004 0924 0913 1002 0920 0909 0928 0917 1005 0925 0915 1004 0922 0911 0930'.split(' ');
+  const lunar=t=>y=>{const s=t[y-Y0];return s&&[+s.slice(0,2),+s.slice(2)]};
+
+  /* --- hình vẽ dùng chung --- */
+  const G='#f7b917',RED='#da251d',YEL='#ffde00';
+  const at=(x,y,s,b)=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;
+  const star=(r,c,x=0,y=0)=>`<path d="M${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.382:r;return (x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('L')}Z" fill="${c}"/>`;
+  const flag=(w=30)=>`<rect width="${w}" height="${w*2/3}" fill="${RED}"/>${star(w*.2,YEL,w/2,w/3)}`;
+  const pole=(h=60,w=30)=>`<rect x="-1.5" y="${-h}" width="2.5" height="${h}" rx="1" fill="#e2e8f0"/>${at(1,-h+2,1,flag(w))}`;
+  const flower=(c,m,r=5)=>[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="${-r*.8}" rx="${r*.62}" ry="${r*.8}" fill="${c}" transform="rotate(${a})"/>`).join('')+`<circle r="${r*.38}" fill="${m}"/>`;
+  const DAO=flower('#ff9fc0','#b91c4b',7),MAI=flower('#ffd83d','#b45309',7),HOA=flower('#ffc2d6','#f7b917',7);
+  const gift=(c,r)=>`<rect x="-11" y="-16" width="22" height="16" rx="2" fill="${c}"/><rect x="-13" y="-20" width="26" height="6" rx="2" fill="${c}"/><path d="M-2.5 -20h5v20h-5z" fill="${r}"/><path d="M0 -20C-10 -32 -14 -20 0 -20C14 -20 10 -32 0 -20" fill="none" stroke="${r}" stroke-width="2.5"/>`;
+  const pine=`<rect x="-3" y="-8" width="6" height="8" fill="#6b3f1d"/><path d="M0 -58L15 -36H8L20 -20H11L24 -7H-24L-11 -20H-20L-8 -36H-15Z" fill="#1f8a55"/><path d="M0 -58L8 -46Q3 -43 0 -46Q-3 -43 -8 -46Z" fill="#fff"/><g fill="${G}"><circle cx="-6" cy="-30" r="2.4"/><circle cx="9" cy="-13" r="2.4"/></g><g fill="#ef4444"><circle cx="5" cy="-25" r="2.4"/><circle cx="-10" cy="-12" r="2.4"/></g>${star(6,G,0,-60)}`;
+  const snowman=`<circle cy="-12" r="13" fill="#fff"/><circle cy="-32" r="9" fill="#fff"/><path d="M-8 -26Q0 -21 8 -26V-22Q0 -17 -8 -22Z" fill="#dc2626"/><circle cx="-3" cy="-34" r="1.3"/><circle cx="3" cy="-34" r="1.3"/><path d="M0 -31L7 -29L0 -28Z" fill="#f97316"/><path d="M-8 -39H8V-41H5V-49H-5V-41H-8Z" fill="#1e293b"/>`;
+  const lantern=(c='#e11d24')=>`<path d="M0 -20V-14" stroke="${G}" stroke-width="1.5"/><rect x="-5" y="-15" width="10" height="3" fill="${G}"/><ellipse rx="13" ry="12" fill="${c}"/><path d="M-5 -11Q-10 0 -5 11M5 -11Q10 0 5 11M0 -12V12" fill="none" stroke="${G}" stroke-width="1.2" opacity=".8"/><rect x="-5" y="11" width="10" height="3" fill="${G}"/><path d="M-3 14V22M0 14V24M3 14V22" stroke="${G}" stroke-width="1.4"/>`;
+  const starLan=`<circle r="15" fill="none" stroke="${G}" stroke-width="2"/>${star(16,'#ef4444')}${star(8,G)}`;
+  const chung=`<rect x="-15" y="-26" width="30" height="26" rx="3" fill="#2f7d3b"/><path d="M-15 -17H15M-15 -9H15" stroke="#256530" stroke-width="1"/><path d="M-6 -26V0M6 -26V0M-15 -18H15M-15 -8H15" stroke="#f5e6b3" stroke-width="1.8"/>`;
+  const book=(y,c,w=30)=>`<rect x="${-w/2}" y="${y-8}" width="${w}" height="8" rx="1.5" fill="${c}"/><rect x="${-w/2+3}" y="${y-6}" width="${w-3}" height="4" fill="#fff"/>`;
+  const drum=`<ellipse cy="-6" rx="22" ry="6" fill="#7f1d1d"/><path d="M-22 -34Q-28 -20 -22 -6H22Q28 -20 22 -34Z" fill="#c8241f"/><ellipse cy="-34" rx="22" ry="7" fill="#fdf1d3" stroke="${G}" stroke-width="2"/><path d="M-24 -26Q0 -18 24 -26M-24 -12Q0 -4 24 -12" fill="none" stroke="${G}" stroke-width="2"/><path d="M-6 -37L-24 -54M8 -37L26 -52" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/>`;
+  const bouquet=`<path d="M-12 -22L0 0L12 -22Z" fill="#fff4d6" stroke="#e7c873"/><path d="M-5 -9H5" stroke="#dc2626" stroke-width="3"/>${at(-9,-26,1,flower('#ff6f91','#ffe08a',7))}${at(9,-26,1,flower('#ffd83d','#b45309',7))}${at(0,-34,1.1,flower('#fff','#f7b917',7))}`;
+  const pot=f=>`<path d="M-12 -14H12L9 0H-9Z" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/><path d="M0 -14V-34M0 -22L-14 -38M0 -26L13 -42M0 -34L-4 -52" stroke="#6b3f1d" stroke-width="3" fill="none" stroke-linecap="round"/>${[[-15,-40],[-8,-32],[0,-38],[13,-44],[8,-33],[-5,-54],[4,-49],[-13,-50],[17,-35]].map(p=>at(p[0],p[1],.8,f)).join('')}`;
+  const branch=(f,b)=>`<path d="M190 -4Q150 20 122 22T64 48M150 16Q140 38 118 52M122 22Q110 8 90 6M178 6Q176 36 164 58" fill="none" stroke="#8a5230" stroke-width="5" stroke-linecap="round"/>${[[176,8],[160,16],[140,18],[122,24],[104,30],[84,40],[64,48],[140,38],[118,52],[104,10],[90,6],[176,34],[164,58],[128,42]].map((p,i)=>at(p[0],p[1],i%3?1.1:.8,i%4===3?b:f)).join('')}`;
+  const burst=(x,y,r,c,d)=>`<g transform="translate(${x} ${y})"><g class="skfw" style="animation-delay:-${d}s">${Array.from({length:12},(_,i)=>`<path d="M0 ${-r*.35}V${-r}" stroke="${c}" stroke-width="2.4" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}</g></g>`;
+  const fireworks=burst(140,34,30,'#ffd83d',0)+burst(70,62,22,'#ff7a90',1)+burst(168,104,20,'#8ee3ff',1.9);
+  const balloon=c=>`<svg width="22" height="40" viewBox="0 0 22 40"><ellipse cx="11" cy="12" rx="10" ry="12" fill="${c}"/><path d="M11 24L8 28H14Z" fill="${c}"/><path d="M11 28Q15 34 11 40" fill="none" stroke="#fff" opacity=".7"/></svg>`;
+  const bit=(b,w=16)=>`<svg width="${w}" height="${w}" viewBox="-8 -8 16 16">${b}</svg>`;
+  const petal=c=>bit(`<path d="M0 -6Q7 0 0 6Q-6 0 0 -6Z" fill="${c}"/>`,14);
+  const conf=c=>bit(`<rect x="-4" y="-2" width="8" height="4" fill="${c}"/>`,14);
+  const flake=bit('<circle r="4" fill="#fff"/>',12), flakeS=bit('<circle r="4" fill="#fff" opacity=".7"/>',7);
+  const wire='<path d="M0 3Q30 14 60 3T120 3" fill="none" stroke="#e2e8f0" stroke-width="1.5" opacity=".7"/>';
+  // dây cờ đuôi nheo, bóng đèn, đèn lồng... treo ngang mép trên; mỗi ô rộng 120
+  const pennant=cs=>wire+cs.map((c,i)=>{const x=6+i*24;return `<path d="M${x} ${i%2?9:6}h16l-8 17z" fill="${c}"/>`}).join('');
+  const hang=(b,s)=>wire+at(30,24,s,b)+at(90,17,s*.85,b);
+
+  /* --- danh sách ngày lễ --- */
+  const EV=[
+    {id:'nam-moi',day:()=>[1,1],name:y=>'Chào năm mới '+y,hi:'Đón giao thừa vui, đi đường chậm lại và về nhà an toàn.',
+      tips:['Chúc em năm mới bình an trên mọi nẻo đường!','Đi xem pháo hoa: đội mũ bảo hiểm, không chen lấn.'],
+      top:pennant(['#f7b917','#ff7a90','#8ee3ff','#fff','#b79bff']),back:fireworks,ground:y=>`<text x="4" y="66" font-size="58" font-weight="900" fill="${G}" stroke="#140d35" stroke-width="5" paint-order="stroke" font-family="system-ui,Arial,sans-serif" textLength="150" lengthAdjust="spacingAndGlyphs">${y}</text>`,
+      hand:gift('#6d4bd0',G),fall:[conf(G),conf('#ff7a90'),conf('#8ee3ff')]},
+    {id:'tet',day:lunar(TET),after:4,name:y=>'Chúc mừng năm mới '+y,hi:'Đã uống rượu bia, không lái xe. Chúc em và gia đình đón Tết bình an.',
+      tips:['Đã uống rượu bia, không lái xe!','Du xuân nhớ đội mũ bảo hiểm và cài quai.','Chúc em năm mới vui khỏe, đi đường an toàn!'],
+      late:n=>`Mùng ${n+1} Tết`,top:hang(lantern(),.62),back:branch(DAO,MAI),ground:()=>at(28,68,1,pot(MAI))+at(76,68,1,chung)+at(106,68,.8,chung)+at(150,68,1,pot(DAO)),
+      hand:chung,fall:[petal('#ff9fc0'),petal('#ffd83d'),bit(at(0,0,.68,DAO),15)]},
+    {id:'thong-nhat',day:()=>[4,30],after:1,name:()=>'Mừng ngày 30/4 và 1/5',hi:'Nghỉ lễ đi chơi xa, em nhớ đội mũ bảo hiểm và thắt dây an toàn.',
+      tips:['Chào mừng ngày Giải phóng miền Nam, thống nhất đất nước!','Đường đông ngày lễ: giữ khoảng cách, không chen lấn.'],
+      late:()=>'Hôm nay 1/5',top:wire+at(14,8,1,flag(30))+at(75,6,1,flag(30)),back:`<circle cx="118" cy="104" r="46" fill="#ffd27a" opacity=".35"/><circle cx="118" cy="104" r="30" fill="#ffd27a" opacity=".6"/>`,
+      ground:()=>[[14,60],[62,66],[110,60],[158,66]].map(p=>at(p[0],70,1,pole(p[1],36))).join(''),hand:pole(34,24),fall:[conf(RED),conf(YEL)]},
+    {id:'quoc-khanh',day:()=>[9,2],name:()=>'Mừng Quốc khánh 2/9',hi:'Treo cờ đón Tết Độc lập, đi đường đúng luật và nhường nhịn nhau.',
+      tips:['Chào mừng Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam!','Đi xem lễ hội: đi đúng phần đường, không dừng giữa lòng đường.'],
+      top:wire+at(14,8,1,flag(30))+at(75,6,1,flag(30)),back:burst(140,34,30,YEL,0)+burst(70,62,22,'#fff1a8',1)+burst(168,104,20,'#ffb36b',1.9),
+      ground:()=>[[14,60],[62,66],[110,60],[158,66]].map(p=>at(p[0],70,1,pole(p[1],36))).join(''),hand:pole(34,24),fall:[bit(star(7,YEL),13),conf(YEL)]},
+    {id:'khai-giang',day:()=>[9,5],name:()=>'Chào năm học mới',hi:'Ngày đầu đến trường: đi sớm hơn một chút, không tụ tập trước cổng trường.',
+      tips:['Chúc em năm học mới nhiều niềm vui!','Đi học sớm vài phút để không phải vội trên đường.'],
+      top:pennant(['#f7b917','#ef4444','#fff','#34d399','#ff9f43']),back:'',ground:()=>at(34,70,1,drum)+at(98,70,1,book(0,'#dc2626',40)+book(-9,'#f59e0b',34)+book(-18,'#16a34a',36)+at(0,-26,.7,`<circle cy="-8" r="10" fill="#ef4444"/><path d="M0 -17Q2 -24 7 -25" stroke="#5b2f16" stroke-width="2.5" fill="none"/>`))+at(150,70,1,pole(62,36)),
+      hand:book(0,'#dc2626',26)+book(-9,'#f59e0b',24),fall:[balloon('#ef4444'),balloon('#f7b917'),balloon('#34d399'),balloon('#ff9f43')],up:1,n:8},
+    {id:'trung-thu',day:lunar(RAM),name:()=>'Vui Tết Trung thu',hi:'Rước đèn trên vỉa hè hoặc trong sân, đừng chạy xuống lòng đường em nhé.',
+      tips:['Chúc em một mùa trăng thật vui!','Rước đèn buổi tối: mặc áo sáng màu để người lái xe dễ thấy.'],
+      top:hang(starLan,.62),back:`<circle cx="112" cy="68" r="62" fill="#ffe9a8" opacity=".18"/><circle cx="112" cy="68" r="48" fill="#ffe9a8"/><g fill="#f3cf74" opacity=".7"><circle cx="92" cy="54" r="8"/><circle cx="128" cy="44" r="5"/><circle cx="104" cy="92" r="6"/></g>`,
+      ground:()=>[[26,40,1.2],[78,46,1],[126,38,1.25]].map(p=>`<path d="M${p[0]} ${p[1]}V70" stroke="#c98a4b" stroke-width="3"/>`+at(p[0],p[1]-12,p[2],starLan)).join('')+at(172,70,1,`<ellipse cy="-4" rx="18" ry="4" fill="#fff"/><rect x="-13" y="-17" width="26" height="13" rx="4" fill="#c9782b"/><path d="M-8 -17v13M0 -17v13M8 -17v13" stroke="#a65c1a" stroke-width="1.5"/>`),
+      hand:`<path d="M0 0V-14" stroke="#c98a4b" stroke-width="3"/>`+at(0,-22,.85,starLan),fall:[bit(star(7,'#fff3c4'),12),bit(star(7,'#fff3c4'),8)],still:1,n:16},
+    {id:'nha-giao',day:()=>[11,20],name:()=>'Mừng ngày Nhà giáo Việt Nam',hi:'Đi thăm thầy cô nhớ đội mũ bảo hiểm, không chở quá số người quy định.',
+      tips:['Chúc thầy cô luôn mạnh khỏe và hạnh phúc!','Đi thăm thầy cô: đi đúng luật là món quà ý nghĩa.'],
+      top:wire+[[14,9],[38,11],[62,5],[86,8],[108,7]].map((p,i)=>at(p[0],p[1]+4,.95,i%2?MAI:HOA)).join(''),back:branch(HOA,MAI).replace('#8a5230','#5f9450'),
+      ground:()=>at(24,70,1.35,bouquet)+at(82,70,1,book(0,'#0f766e',44)+book(-9,'#f59e0b',38)+book(-18,'#1d4ed8',40))+at(82,45,.8,bouquet)+at(140,70,1.35,bouquet),
+      hand:bouquet,fall:[petal('#ffc2d6'),petal('#ffe08a'),petal('#fff')]},
+    {id:'noel',day:()=>[12,25],name:()=>'Giáng sinh an lành',hi:'Tối Noel đường rất đông. Em đội mũ bảo hiểm, đi chậm và không chen lấn nhé.',
+      tips:['Chúc em Giáng sinh an lành!','Đi chơi Noel: đội mũ bảo hiểm, cài quai đúng.','Trời lạnh, đường trơn: chậm lại một chút.'],
+      top:wire+[[10,7,'#ef4444'],[30,9,G],[50,7,'#5eead4'],[70,3,'#ef4444'],[90,2,G],[110,3,'#60a5fa']].map(p=>`<circle cx="${p[0]}" cy="${p[1]+7}" r="9" fill="${p[2]}" opacity=".25"/><rect x="${p[0]-2}" y="${p[1]-1}" width="4" height="4" fill="#94a3b8"/><ellipse cx="${p[0]}" cy="${p[1]+8}" rx="4" ry="5.5" fill="${p[2]}"/>`).join(''),
+      back:'',ground:()=>`<path d="M-10 70Q40 58 100 66T230 62V72H-10Z" fill="#fff"/>`+at(24,68,1,pine)+at(66,68,1,snowman)+at(104,68,.9,pine)+at(142,68,1,gift('#dc2626',G))+at(168,68,.8,gift('#2563eb','#fff')),
+      hand:gift('#dc2626',G),hat:at(41,5,1,`<g transform="rotate(-7)"><path d="M-25 0Q-20 -30 4 -32Q24 -30 31 -10Q22 -16 17 -14Q22 -8 22 0Z" fill="#dc2626"/><path d="M4 -32Q-4 -18 -2 0" fill="none" stroke="#a81616" stroke-width="1.5" opacity=".6"/><circle cx="32" cy="-7" r="6" fill="#fff"/><rect x="-29" y="-5" width="55" height="10" rx="5" fill="#fff"/></g>`),
+      fall:[flake,flakeS,flakeS],n:22}];
+
+  /* --- chọn ngày lễ đang tới --- */
+  const D=864e5, utc=(y,m,d)=>Date.UTC(y,m-1,d);
+  function pick(t){ // t: 0 giờ UTC của ngày cần xem; trả về ngày lễ gần nhất chưa qua, trong vòng 7 ngày
+    const y0=new Date(t).getUTCFullYear();let hit=null;
+    for(const y of [y0,y0+1])for(const e of EV){const md=e.day(y);if(!md)continue;const day=utc(y,...md),end=day+(e.after||0)*D;
+      if(t>=day-BEFORE*D&&t<=end&&(!hit||day<hit.day))hit={e,y,day,left:Math.round((day-t)/D)}}
+    return hit;
+  }
+  function today(){const m=/[?&]ngay=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);if(m)return utc(+m[1],+m[2],+m[3]);
+    const n=new Date();return utc(n.getFullYear(),n.getMonth()+1,n.getDate())}
+  let now=null;
+  function apply(){
+    try{now=pick(today())}catch(err){now=null}
+    const r=document.documentElement;if(now)r.dataset.sk=now.e.id;else delete r.dataset.sk;
+    const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=getComputedStyle(r).getPropertyValue('--navy2').trim()||'#0a1a35';
+    return now&&now.e.id+now.left;
+  }
+  const garland=e=>`<div class="skg" style="background-image:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="36" viewBox="0 0 120 36">${e.top}</svg>`).replace(/'/g,'%27')}&quot;)"></div>`;
+  const falling=e=>`<div class="skf${e.up?' up':e.still?' still':''}">${Array.from({length:e.n||16},(_,i)=>{const x=(i*61.8+7)%100,t=7+(i*37%60)/10;
+    return e.fall[i%e.fall.length].replace('<svg ',`<svg style="left:${x.toFixed(1)}%;${e.still?`top:${(i*29+8)%62}%;`:''}animation-duration:${e.still?(t/3).toFixed(1):t}s;animation-delay:-${(i*2.7%t).toFixed(1)}s" `)}).join('')}</div>`;
+  const wrap=(c,vb,b,a='')=>`<svg class="${c}" viewBox="${vb}" ${a} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${b}</svg>`;
+  return {
+    apply,
+    tips:()=>now?now.e.tips:[],
+    // thêm mũ và món đồ trên tay cho chú CSGT ở trang chủ và màn mở đầu
+    cop:s=>now?s.replace('</g></svg>',`${at(86,101,1,now.e.hand)}${now.e.hat||''}</g></svg>`):s,
+    hero:()=>now?garland(now.e)+falling(now.e)+wrap('skback','0 0 190 170',now.e.back)+wrap('skground','0 0 200 70',now.e.ground(now.y),'preserveAspectRatio="xMinYMax meet"'):'',
+    intro:()=>now?garland(now.e)+falling(now.e):'',
+    hello:()=>now?`<p class="skhi">${now.e.name(now.y)}</p>`:'',
+    bar:()=>{if(!now)return'';const {e,y,left}=now;
+      return `<div class="skbar"><svg viewBox="-22 -42 44 44" aria-hidden="true">${e.hand}</svg><div><span>${left>0?`Còn ${left} ngày`:left<0?e.late(-left):'Hôm nay'}</span><b>${e.name(y)}</b><p>${e.hi}</p></div></div>`}
+  };
+})();
+
 /* ====== Màn mở đầu ====== */
 function intro(){
   if(sessionStorage.getItem('hts360_intro'))return;
   const d=document.createElement('div');d.id='intro';
-  d.innerHTML=`${COP('wave')}<div class="tl"><i class="r on"></i><i class="y"></i><i class="g"></i></div>
-   <h1>Hành trình<br><span>an toàn 360°</span></h1><p>10 tình huống thường gặp trên đường đến trường. Em sẽ xử lý thế nào?</p>
+  d.innerHTML=`${SK.intro()}${SK.cop(COP('wave'))}<div class="tl"><i class="r on"></i><i class="y"></i><i class="g"></i></div>
+   <h1>Hành trình<br><span>an toàn 360°</span></h1><p>10 tình huống thường gặp trên đường đến trường. Em sẽ xử lý thế nào?</p>${SK.hello()}
    <div class="count" id="cnt"></div>
    <button class="go" id="goBtn">Bắt đầu</button>
    <label class="opts"><input type="checkbox" id="wantMusic"> Bật nhạc nền</label><div class="devc">Phát triển bởi VHĐ</div>`;
-  d.querySelector('svg').classList.add('cop');d.querySelector('svg').style.width='150px';
+  d.querySelector('svg.cop').style.width='150px';
   document.body.appendChild(d);
   $('#goBtn').onclick=()=>{
     if($('#wantMusic').checked){Snd.setMusic(true);syncBtns();}
@@ -1325,13 +1475,14 @@ function extraPage(k){
 /* ====== Trang chủ ====== */
 function home(){
   document.documentElement.style.removeProperty('--c');
+  const tips=[...SK.tips(),...TIPS];
   const best=DATA.map(d=>bestOf(d.id)), done=best.filter(b=>b!=null).length, total=best.reduce((s,b)=>s+(b||0),0);
   const lv=total>=270?['Đại sứ an toàn giao thông','🏆']:total>=180?['Hiệp sĩ đường phố','🥇']:total>=90?['Người đi đường thông thái','🥈']:total>0?['Tân binh an toàn','🥉']:['Chưa có huy hiệu','🔰'];
-  app.innerHTML=`<div class="homebar">${MBTN}<b>An toàn 360°</b><span>Lớp 8–12</span></div><header class="hero">${CITY}
+  app.innerHTML=`<div class="homebar">${MBTN}<b>An toàn 360°</b><span>Lớp 8–12</span></div><header class="hero">${CITY}${SK.hero()}
    <div class="ttl"><h1>Hành trình <b>an toàn 360°</b></h1><p>10 tình huống thực tế, 300 câu hỏi. Đọc tình huống, tìm nguy cơ, chọn cách xử lý.</p></div>
-   <div class="bub" id="bub">${TIPS[0]}</div><div class="copwrap">${COP('wave')}</div>
+   <div class="bub" id="bub">${tips[0]}</div><div class="copwrap">${SK.cop(COP('wave'))}</div>
    <div class="road"><i class="a"></i><i class="a" style="animation-duration:8s;animation-delay:-4s"></i><i class="b" style="animation-delay:-3s"></i></div></header>
-  <div class="wrap fade">
+  <div class="wrap fade">${SK.bar()}
   <div class="stats"><div class="stat"><b>10</b><span>tình huống</span></div><div class="stat"><b>300</b><span>câu hỏi</span></div><div class="stat"><b>${done}/10</b><span>em đã làm</span></div></div>
   <details class="lookhome"><summary>🔎 Tra cứu giấy chứng nhận</summary><div class="lkbody"><p class="hint">Nhập số giấy và họ tên ghi trên giấy để kiểm tra.</p>${lookupForm('')}</div></details>
   <div class="badgebar"><svg class="shield" viewBox="0 0 46 52"><path d="M23 2 L44 9 V26 Q44 42 23 50 Q2 42 2 26 V9Z" fill="#12305c" stroke="#f7b917" stroke-width="3"/><text x="23" y="33" text-anchor="middle" font-size="20">${lv[1]}</text></svg>
@@ -1345,7 +1496,7 @@ function home(){
   <div class="note copnote">${COP('calm')}<div><b>Cách học:</b> chọn một tình huống. Ở mục <i>Tìm nguy cơ</i>: chạm vào chỗ nguy hiểm trên hình. Sau đó đọc <i>Tình huống → Nguy cơ → Xử lý</i>, lật thẻ "Đúng hay sai?", rồi vào <i>Thi đấu</i> 30 câu để ghi điểm và giữ chuỗi đúng 🔥. Mỗi lần làm lại, câu hỏi được xáo trộn. Nút 🎵 ở góc màn hình để bật nhạc nền.</div></div>
   <div class="note warn"><b>Quyền riêng tư:</b> họ tên, ngày sinh, lớp, trường chỉ dùng để in giấy chứng nhận và chỉ lưu trên chính điện thoại này. Trang không gửi các thông tin này đi đâu và không có bảng xếp hạng. Riêng mục Trợ lý AI chuyển câu hỏi em gõ sang ChatGPT hoặc Google khi em bấm nút gửi, nên đừng ghi thông tin cá nhân vào câu hỏi.${done?` <br><button class="back" style="margin-top:8px;background:#f1f5f9" onclick="resetAll()">Xóa kết quả trên máy</button>`:''}</div>
   <footer>Học liệu số thuộc sáng kiến “Hành trình an toàn 360°”, Cuộc thi Sáng kiến An toàn giao thông Việt Nam 2026.<br>Phiên bản ${VERSION}. Dùng được khi không có mạng. Nhạc nền do trang tự tạo.</footer></div>`;bindLookup();dlSync();
-  let ti=0;clearInterval(window._tip);window._tip=setInterval(()=>{const b=$('#bub');if(!b){clearInterval(window._tip);return}ti=(ti+1)%TIPS.length;b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=TIPS[ti]},3800);
+  let ti=0;clearInterval(window._tip);window._tip=setInterval(()=>{const b=$('#bub');if(!b){clearInterval(window._tip);return}ti=(ti+1)%tips.length;b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=tips[ti]},3800);
   autoStrip();window.scrollTo(0,0);
 }
 function resetAll(){if(confirm('Xóa toàn bộ điểm đã lưu trên máy này?')){DATA.forEach(d=>{localStorage.removeItem('hts360_'+d.id);localStorage.removeItem('hts360_b30_'+d.id)});['profile','cert'].forEach(k=>localStorage.removeItem('hts360_'+k));home()}}
@@ -1599,8 +1750,11 @@ ${lookupForm(pre)}</div></div>`;
   bindLookup();
   window.scrollTo(0,0)}
 
-function route(){menuClose();const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(/^T\d\d$/.test(h)&&DATA.some(d=>d.id===h))situation(h);else if(h==='CHUNGNHAN')certPage();else if(h.startsWith('TRACUU'))lookupPage(h.split('=')[1]||'');else if(PAGES[h])extraPage(h);else{home();if(h==='TINHHUONG')$('#chon').scrollIntoView()}}
+let skNow=null;
+function route(){menuClose();skNow=SK.apply();const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();if(/^T\d\d$/.test(h)&&DATA.some(d=>d.id===h))situation(h);else if(h==='CHUNGNHAN')certPage();else if(h.startsWith('TRACUU'))lookupPage(h.split('=')[1]||'');else if(PAGES[h])extraPage(h);else{home();if(h==='TINHHUONG')$('#chon').scrollIntoView()}}
 window.addEventListener('hashchange',route);route();syncBtns();
+// Trang để mở qua ngày khác thì trang chủ tự cập nhật giao diện khi mở lại; trang đang học giữ nguyên bài
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('.homebar')&&!$('#menu.on')){const k=SK.apply();if(k!==skNow)route()}});
 if(!/^T\d\d$/.test(pageKey())&&pageKey()!=='TINHHUONG'&&!PAGES[pageKey()])intro();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
