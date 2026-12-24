@@ -1,8 +1,10 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v18';
+const CACHE = 'atgt360-v19';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+// Các trang mở từ menu, mỗi trang một tệp. Thiếu tệp nào thì bỏ qua, không làm hỏng việc lưu trang chính
+const EXTRA = ['./diem-nguy-hiem.js', './tro-ly.js', './bien-bao.js'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VCACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -37,7 +39,15 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match('./index.html')));
     return;
   }
+  // Trang trong menu: có mạng thì lấy bản mới, mất mạng thì dùng bản đã lưu
+  const path = new URL(e.request.url).pathname;
+  if (EXTRA.some(f => path.endsWith(f.slice(1)))) {
+    e.respondWith(fetch(e.request).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return res;
+    }).catch(() => caches.match(e.request, {ignoreSearch: true}).then(hit => hit || Response.error())));
+    return;
+  }
   e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(hit => hit || fetch(e.request).then(res => {
-    const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res;
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return res;
   }).catch(() => caches.match('./index.html'))));
 });
