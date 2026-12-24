@@ -1,5 +1,5 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v21';
+const CACHE = 'atgt360-v22';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Các trang mở từ menu, mỗi trang một tệp. Thiếu tệp nào thì bỏ qua, không làm hỏng việc lưu trang chính
 const EXTRA = ['./diem-nguy-hiem.js', './tro-ly.js', './bien-bao.js'];
