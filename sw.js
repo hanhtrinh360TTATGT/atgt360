@@ -1,8 +1,8 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v23';
+const CACHE = 'atgt360-v24';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-// Các trang mở từ menu, mỗi trang một tệp. Thiếu tệp nào thì bỏ qua, không làm hỏng việc lưu trang chính
-const EXTRA = ['./diem-nguy-hiem.js', './tro-ly.js', './bien-bao.js'];
+// Các trang mở từ menu nay nằm chung trong index.html đã mã hóa, không còn tệp riêng
+const EXTRA = [];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
