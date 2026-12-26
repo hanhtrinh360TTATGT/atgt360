@@ -1,8 +1,8 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v25';
+const CACHE = 'atgt360-v26';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-// Các trang mở từ menu nay nằm chung trong index.html đã mã hóa, không còn tệp riêng
-const EXTRA = [];
+// Các trang mở từ menu, mỗi trang một tệp. Thiếu tệp nào thì bỏ qua, không làm hỏng việc lưu trang chính
+const EXTRA = ['./diem-nguy-hiem.js', './tro-ly.js', './bien-bao.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'}))).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
   if (/\/video\/T\d\d\.mp4$/.test(new URL(e.request.url).pathname)) { e.respondWith(videoResponse(e.request)); return; }
   // Trang chính: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
   if (e.request.mode === 'navigate') {
-    // no-cache: luôn hỏi lại máy chủ để thay đổi về khóa trang có hiệu lực ngay
+    // no-cache: luôn hỏi lại máy chủ để bản mới có hiệu lực ngay
     e.respondWith(fetch(e.request.url, {cache: 'no-cache'}).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res;
     }).catch(() => caches.match('./index.html')));
