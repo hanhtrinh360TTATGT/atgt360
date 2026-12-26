@@ -1,10 +1,10 @@
 // Lưu toàn bộ nền tảng vào máy để dùng khi không có mạng
-const CACHE = 'atgt360-v24';
+const CACHE = 'atgt360-v25';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // Các trang mở từ menu nay nằm chung trong index.html đã mã hóa, không còn tệp riêng
 const EXTRA = [];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'}))).then(() => Promise.all(EXTRA.map(f => c.add(f).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VCACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -34,7 +34,8 @@ self.addEventListener('fetch', e => {
   if (/\/video\/T\d\d\.mp4$/.test(new URL(e.request.url).pathname)) { e.respondWith(videoResponse(e.request)); return; }
   // Trang chính: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(res => {
+    // no-cache: luôn hỏi lại máy chủ để thay đổi về khóa trang có hiệu lực ngay
+    e.respondWith(fetch(e.request.url, {cache: 'no-cache'}).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res;
     }).catch(() => caches.match('./index.html')));
     return;
